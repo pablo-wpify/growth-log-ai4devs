@@ -1,0 +1,26 @@
+<% content_for :title, "Confirmar la invitación · Administración · Growth Log" %>
+
+<%# Sin Turbo Drive (M444): la confirmación y la vuelta al formulario responden 200 a un envío, que Turbo no muestra. %>
+<%# Confirmación antes de enviar (P-68): todavía no se creó la cuenta ni se envió el correo. %>
+<h1>Confirmar la invitación</h1>
+
+<div class="entry-card">
+  <p>Todavía no se creó la cuenta ni se envió el correo. Revisá los datos:</p>
+  <dl class="entry-fields">
+    <dt>Nombre</dt>
+    <dd><%= @form.name %></dd>
+    <dt>Rol</dt>
+    <dd><%= @form.role_label %></dd>
+    <dt>Correo</dt>
+    <dd><%= @form.email_address %></dd>
+  </dl>
+
+  <%= form_with url: administration_accounts_path, scope: :account, class: "actions", data: { turbo: false } do |form| %>
+    <%= form.hidden_field :name, value: @form.name %>
+    <%= form.hidden_field :email_address, value: @form.email_address %>
+    <%= form.hidden_field :role, value: @form.role %>
+    <%= hidden_field_tag :confirmed, "1" %>
+    <%= form.button "Confirmar e invitar", class: "button-primary" %>
+    <%= form.button "Corregir los datos", name: "revise", value: "1" %>
+  <% end %>
+</div>

@@ -91,6 +91,8 @@ mano y poner como `DATABASE_PASSWORD` una cadena aleatoria larga.
 | `DATABASE_PASSWORD` | contraseña local generada; nunca se versiona |
 | `GROWTH_LOG_PG_CONTAINER` | nombre del contenedor; `growthlog-pg` |
 | `GROWTH_LOG_PG_VOLUME` | volumen de datos; `growthlog-pgdata` |
+| `GROWTH_LOG_INVITATION_DOMAINS` | dominios permitidos para invitar, separados por comas (sección 13); en local, `example.test` |
+| `GROWTH_LOG_MAIL_FROM` | remitente del correo de invitación; opcional en local |
 
 Si el puerto `55440` está ocupado, cambiá `DATABASE_PORT` en `.env` antes de
 crear el contenedor.
@@ -407,8 +409,31 @@ Detalle y decisiones (P-27 a P-31) en el
 La tarea de datos ficticios de la sección 4c no cambia y sigue siendo solo
 para desarrollo.
 
+## 13. Invitaciones de cuentas (T1.2 de GL-04)
+
+Una administradora activa invita cuentas desde «Administración» › «Cuentas»
+(`/administracion/cuentas`). La cuenta queda invitada, sin contraseña, y la
+persona la activa con el enlace del correo (`/invitaciones/aceptar`), que
+vence a las 72 horas y sirve una sola vez.
+
+- **Dominios:** `GROWTH_LOG_INVITATION_DOMAINS` en `.env`, por ejemplo
+  `example.test`. Sin la variable, vacía o con una entrada inválida, la
+  configuración es inválida y no se puede invitar, reenviar, corregir ni
+  aceptar. `ninguno` como valor único retira todos los dominios y revoca
+  para siempre las invitaciones pendientes. Después de cambiarla, reiniciá
+  el servidor y abrí «Cuentas», que reconcilia la lista.
+- **Correo en local:** no sale de la máquina. Queda en `tmp/mails/`, un
+  archivo por destinatario, con el enlace de aceptación. `tmp/` no se
+  versiona.
+- **Producción:** bloqueada (`config.x.invitations.delivery_ready = false`)
+  hasta resolver ADR-8, configurar el remitente y el dominio de los enlaces,
+  y revisar los logs del proxy de Render (tareas 4.3 y 4.4 de
+  `gl-04-invitaciones-cuentas`). El procedimiento en Render para la lista de
+  dominios se documenta en la tarea 4.3.
+
 ## Lo que todavía no hay
 
-Filtros y entradas compartidas, invitaciones y administración.
+Filtros y entradas compartidas, y la administración de personas y
+asignaciones (T1.3 de GL-04).
 Qué llega, en qué orden y qué queda diferido está en el
 [plan de la entrega 2](plan-entrega-2.md).

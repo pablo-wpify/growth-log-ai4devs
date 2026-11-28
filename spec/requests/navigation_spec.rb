@@ -97,4 +97,31 @@ RSpec.describe "Navegación con sesión", type: :request do
     expect(complete.first["class"].split).not_to include("button-primary")
     expect(page.text).not_to match(/compartir|filtr|limpiar|administr|asignar|nueva persona/i)
   end
+
+  # T1.2 de GL-04 (P-56 de T1.3, ajuste de M440; tarea 1.7): el enlace
+  # «Administración» solo para administradoras activas, hacia «Cuentas».
+  describe "enlace «Administración»" do
+    it "una administradora lo ve, lleva al listado de cuentas y queda marcado allí" do
+      admin = create_admin
+      sign_in_as(admin)
+
+      get people_path
+      link = header.css("a").find { |a| a.text.strip == "Administración" }
+      expect(link["href"]).to eq("/administracion/cuentas")
+      expect(link["aria-current"]).to be_nil
+      expect(header.text).to include("Personas", "Administración", "Sesión iniciada como Ana Admin", "Cerrar sesión")
+
+      get link["href"]
+      current = header.at_css("a[aria-current='page']")
+      expect(current.text.strip).to eq("Administración")
+      expect(header.css("a").find { |a| a.text.strip == "Personas" }["aria-current"]).to be_nil
+    end
+
+    it "un líder sin rol de administrador no lo ve" do
+      sign_in_as(leader)
+      get people_path
+
+      expect(header.text).not_to include("Administración")
+    end
+  end
 end

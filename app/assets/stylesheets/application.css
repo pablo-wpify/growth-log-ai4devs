@@ -510,6 +510,47 @@ turbo-frame#feedback_form { display: block; }
   white-space: nowrap; /* el radio va dentro de la etiqueta: se ajustan juntos */
 }
 
+/* Administración de cuentas (T1.2 de GL-04). Mismos tokens, tarjetas,
+   campos y botón común de GL-13; sin colores nuevos. */
+.account-list {
+  list-style: none;
+  margin: 1rem 0 1.5rem;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.account-row { padding: 0.875rem 1rem; }
+
+.account-row + .account-row { border-top: 1px solid var(--line); }
+
+.account-name { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+
+.account-meta, .account-invitation { margin: 0.125rem 0 0; color: var(--muted); overflow-wrap: anywhere; }
+
+.account-actions { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; margin-top: 0.5rem; }
+
+.retired-domains {
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.retired-domains ul { margin: 0.75rem 0 0; padding-left: 1.25rem; }
+
+.admin-form input[type="text"], .admin-form input[type="email"], .admin-form select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
 @media (max-width: 30rem) {
   body.app h1 { font-size: 1.75rem; }
   /* Cabecera en dos filas como máximo (visual-language «Pantallas
@@ -517,6 +558,12 @@ turbo-frame#feedback_form { display: block; }
      sesión» abajo. Un nombre largo se ajusta dentro de su celda. */
   .site-nav { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.25rem 0.5rem; }
   .site-account { margin-left: 0; font-size: 0.875rem; line-height: 1.3; overflow-wrap: anywhere; }
+  /* T1.2 de GL-04 (M444): con «Administración», tres columnas: arriba el
+     nombre y los dos destinos; abajo la cuenta y «Cerrar sesión». La
+     cabecera de un líder, con un solo destino, no cambia. */
+  .site-nav:has(> a + a) { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .site-nav:has(> a + a) a { padding: 0 0.5rem; }
+  .site-nav:has(> a + a) .site-account { grid-column: 1 / 3; }
   /* GL-15: en el formulario completo, cada acción ocupa su fila con el mismo
      ancho y 44 px de alto; «Cancelar» sigue siendo un enlace. */
   .entry-form-panel .actions { display: grid; grid-template-columns: minmax(0, 1fr); }

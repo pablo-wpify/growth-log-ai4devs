@@ -28,8 +28,13 @@ Rails.application.configure do
   # Change to :null_store to avoid any caching.
   config.cache_store = :memory_store
 
-  # Don't care if the mailer can't send.
-  config.action_mailer.raise_delivery_errors = false
+  # T1.2 de GL-04 (P-71): el correo queda capturado en tmp/mails, uno por
+  # destinatario, sin salir de la máquina. Ese archivo contiene el enlace de
+  # la invitación; tmp/ no se versiona. Un fallo de envío se informa.
+  config.action_mailer.delivery_method = :file
+  config.action_mailer.file_settings = { location: Rails.root.join("tmp/mails") }
+  config.action_mailer.raise_delivery_errors = true
+  config.x.invitations.delivery_ready = true
 
   # Make template changes take effect immediately.
   config.action_mailer.perform_caching = false

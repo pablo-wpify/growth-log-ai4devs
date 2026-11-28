@@ -75,6 +75,11 @@ class DevelopmentSampleData
         created << person[:key]
       end
 
+      # P-73 (M443): solo una cuenta activa recibe una asignación nueva. La
+      # cuenta que el conjunto define desactivada se crea activa, recibe sus
+      # asignaciones y se desactiva al final de esta misma ejecución, como
+      # en el uso real; esas asignaciones se conservan.
+      to_deactivate = []
       ACCOUNTS.each do |account|
         next existing << account[:key] if marks.key?(account[:key])
 
@@ -82,9 +87,9 @@ class DevelopmentSampleData
           email_address: account[:email],
           name: account[:name],
           password: @password_generator.call,
-          admin: false,
-          deactivated_at: (account[:active] ? nil : Time.current)
+          admin: false
         )
+        to_deactivate << record unless account[:active]
         marks[account[:key]] = SampleDataRecord.create!(key: account[:key], user: record)
         created << account[:key]
       end
@@ -101,6 +106,8 @@ class DevelopmentSampleData
         marks[assignment[:key]] = SampleDataRecord.create!(key: assignment[:key], assignment: record)
         created << assignment[:key]
       end
+
+      to_deactivate.each { |user| user.update!(deactivated_at: Time.current) }
     end
 
     Result.new(status: :created, created: created, existing: existing, conflicts: [])
@@ -124,9 +131,14 @@ class DevelopmentSampleData
         leader = marks[assignment[:leader]]&.user
         person = marks[assignment[:person]]&.person
         next unless leader && person
-        next unless Assignment.active.exists?(leader: leader, person: person)
 
-        "#{assignment[:key]}: ya existe una asignación activa de ese par que la tarea no creó"
+        if Assignment.active.exists?(leader: leader, person: person)
+          "#{assignment[:key]}: ya existe una asignación activa de ese par que la tarea no creó"
+        elsif !leader.active?
+          # P-73 (M443): no se puede reactivar la cuenta ni asignarla
+          # desactivada.
+          "#{assignment[:key]}: la cuenta #{assignment[:leader]} está desactivada y una asignación nueva exige una cuenta activa (P-73)"
+        end
       end
 
       account_conflicts + assignment_conflicts

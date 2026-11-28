@@ -91,4 +91,46 @@ RSpec.describe Assignment, type: :model do
       expect(assignment.reload.ended_at).to be_nil
     end
   end
+
+  # T1.2 de GL-04 (P-73, tarea 1.5): solo se asignan cuentas que aceptaron
+  # su invitación. La regla es al crear y no cambia asignaciones existentes.
+  describe "cuenta invitada" do
+    let(:admin) { create_admin }
+
+    it "no está entre las cuentas activas y una asignación nueva con ella no se guarda" do
+      invited, = create_invited_account(invited_by: admin)
+      assignment = Assignment.new(leader: invited, person: person, started_at: Time.current)
+
+      expect(User.active).not_to include(invited)
+      expect(assignment).not_to be_valid
+      expect(assignment.errors[:leader]).to include("Esa cuenta todavía no aceptó su invitación.")
+      expect { assignment.save }.not_to change(Assignment, :count)
+    end
+
+    it "después de aceptar sí se puede asignar" do
+      invited, = create_invited_account(invited_by: admin)
+      invited.update!(password: generated_password)
+
+      expect(assign(invited, person)).to be_persisted
+    end
+
+    # M443: P-73 admite solo cuentas activas; una desactivada tampoco
+    # recibe una asignación nueva.
+    it "una cuenta desactivada no recibe una asignación nueva" do
+      leader.update!(deactivated_at: Time.current)
+      assignment = Assignment.new(leader: leader, person: person, started_at: Time.current)
+
+      expect(assignment).not_to be_valid
+      expect(assignment.errors[:leader]).to include("Esa cuenta está desactivada.")
+      expect { assignment.save }.not_to change(Assignment, :count)
+    end
+
+    it "las asignaciones existentes de cuentas desactivadas no cambian" do
+      assignment = assign(leader, person)
+      leader.update!(deactivated_at: Time.current)
+
+      expect(assignment.reload).to be_valid
+      expect(assignment.update(ended_at: Time.current)).to be(true)
+    end
+  end
 end

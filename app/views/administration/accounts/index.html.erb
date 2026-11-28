@@ -1,0 +1,47 @@
+<% content_for :title, "Cuentas · Administración · Growth Log" %>
+<% content_for :main_class, "container-wide" %>
+
+<%# Cuentas en la vista de administración (T1.2 de GL-04; requisito «Cuentas en la vista de administración»). Sin contraseñas, tokens ni feedback. %>
+<h1>Cuentas</h1>
+
+<% if @configuration.invalid? %>
+  <div class="error-summary" role="alert"><%= AccountInvitationForm::INVALID_CONFIGURATION %></div>
+<% elsif @configuration.none? %>
+  <div class="error-summary" role="alert"><%= AccountInvitationForm::NO_DOMAINS %></div>
+<% end %>
+
+<% if @alerts.present? %>
+  <div class="error-summary" role="alert">
+    <ul><% @alerts.each do |message| %><li><%= message %></li><% end %></ul>
+  </div>
+<% end %>
+
+<p class="primary-action"><%= link_to "Invitar una cuenta", administration_new_account_path, class: "button button-primary" %></p>
+
+<ul class="account-list">
+  <% @accounts.each do |account| %>
+    <li class="account-row">
+      <p class="account-name"><%= account.name %></p>
+      <p class="account-meta"><%= account.email_address %> · <%= account_role_label(account) %> · <%= account_status_label(account) %></p>
+      <% if account.invited? %>
+        <p class="account-invitation"><%= invitation_status_label(account) %></p>
+        <div class="account-actions">
+          <%= button_to "Reenviar invitación", administration_account_invitation_path(account), form_class: "inline-form" %>
+          <%= link_to "Corregir correo", administration_edit_account_path(account), class: "button" %>
+        </div>
+      <% end %>
+    </li>
+  <% end %>
+</ul>
+
+<% if @retired_periods.any? %>
+  <section class="retired-domains" aria-labelledby="retired-domains-title">
+    <h2 id="retired-domains-title">Dominios retirados</h2>
+    <p class="privacy-note">Las invitaciones pendientes de un dominio retirado quedan revocadas para siempre, aunque el dominio vuelva a la lista.</p>
+    <ul>
+      <% @retired_periods.each do |period| %>
+        <li><%= period.domain %>: retirado el <%= period.allowed_until.in_time_zone.strftime("%d/%m/%Y") %>, <%= revoked_invitations_label(period.revoked_invitations_count) %></li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>

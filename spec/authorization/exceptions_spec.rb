@@ -10,6 +10,12 @@ RSpec.describe "Excepciones de autorización" do
     [ "SessionsController", "new", "verify_policy_scoped" ],
     [ "SessionsController", "create", "verify_authorized" ],
     [ "SessionsController", "create", "verify_policy_scoped" ],
+    # T1.2 de GL-04: la aceptación de una invitación, sin cuenta
+    # identificada; la regla es el token, no una política.
+    [ "InvitationAcceptancesController", "show", "verify_authorized" ],
+    [ "InvitationAcceptancesController", "show", "verify_policy_scoped" ],
+    [ "InvitationAcceptancesController", "update", "verify_authorized" ],
+    [ "InvitationAcceptancesController", "update", "verify_policy_scoped" ],
     # Autorizadas, pero sin leer registros.
     [ "SessionsController", "destroy", "verify_policy_scoped" ]
   ].freeze

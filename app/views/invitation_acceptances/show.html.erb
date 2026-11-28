@@ -1,0 +1,31 @@
+<% content_for :title, "Activar tu cuenta · Growth Log" %>
+
+<%# Aceptar una invitación (T1.2 de GL-04; P-69). Sin sesión: la cuenta elige su contraseña y después inicia sesión. %>
+<h1>Activar tu cuenta</h1>
+
+<p>Te invitaron a Growth Log como <strong><%= @user.name %></strong>, con el correo <strong><%= @user.email_address %></strong>.</p>
+<p>Elegí tu contraseña: al menos <%= User::PASSWORD_MIN_LENGTH %> caracteres, sin otras reglas. Después vas a iniciar sesión con ese correo y esa contraseña.</p>
+
+<%= form_with url: invitation_acceptance_path, method: :patch, class: "sign-in-form" do |form| %>
+  <% if @user.errors.any? %>
+    <div class="error-summary" role="alert">
+      <ul><% @user.errors.map(&:message).uniq.each do |message| %><li><%= message %></li><% end %></ul>
+    </div>
+  <% end %>
+  <%= hidden_field_tag :token, @token %>
+  <div class="field">
+    <%= form.label :password, "Contraseña" %>
+    <%= form.password_field :password, required: true, autofocus: true, autocomplete: "new-password", minlength: User::PASSWORD_MIN_LENGTH, maxlength: User::PASSWORD_MAX_BYTES, "aria-describedby": (@user.errors[:password].any? ? "password-error" : nil) %>
+    <% if @user.errors[:password].any? %>
+      <p class="field-error" id="password-error"><%= @user.errors.messages_for(:password).to_sentence %></p>
+    <% end %>
+  </div>
+  <div class="field">
+    <%= form.label :password_confirmation, "Repetí la contraseña" %>
+    <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", maxlength: User::PASSWORD_MAX_BYTES, "aria-describedby": (@user.errors[:password_confirmation].any? ? "password_confirmation-error" : nil) %>
+    <% if @user.errors[:password_confirmation].any? %>
+      <p class="field-error" id="password_confirmation-error"><%= @user.errors.messages_for(:password_confirmation).to_sentence %></p>
+    <% end %>
+  </div>
+  <%= form.submit "Activar mi cuenta" %>
+<% end %>

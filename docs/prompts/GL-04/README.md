@@ -1,0 +1,28 @@
+# Prompts: GL-04. Administración de personas y asignaciones
+
+> Índice general: [prompts.md](../../../prompts.md), sección «Entrega
+> final». Cada archivo separa los metadatos, el **texto original** del
+> pedido y el **resultado registrado**, que no forma parte del pedido.
+
+## Pedidos enviados a Claude Code
+
+| Mensaje | Fecha y hora (UTC) | Tipo | Archivo |
+|---|---|---|---|
+| M431 | 2026-11-23 13:27:11 | fase documental (SDD) | [Borrador SDD de T1.2: invitaciones y alta de cuentas](M431-2026-11-23-borrador-gl-04-t1-2-invitaciones.md) |
+| M432 | 2026-11-23 14:26:39 | fase documental (SDD): decisiones | [Decisiones de producto sobre T1.2](M432-2026-11-23-decisiones-t1-2.md) |
+| M433 | 2026-11-24 12:26:12 | fase documental (SDD): decisiones | [Decisiones sobre P-64, P-70 y P-72](M433-2026-11-24-decisiones-p70-p72.md) |
+| M434 | 2026-11-24 22:09:17 | fase documental (SDD): decisión | [Revocación permanente al retirar un dominio](M434-2026-11-24-revocacion-dominio-retirado.md) |
+| M435 | 2026-11-24 22:14:56 | fase documental (SDD): análisis sin ediciones | [Análisis de la lista de dominios vacía](M435-2026-11-24-analisis-lista-dominios-vacia.md) |
+| M436 | 2026-11-24 22:18:07 | fase documental (SDD): decisión | [Estados de la configuración de dominios](M436-2026-11-24-estados-configuracion-dominios.md) |
+| M442 | 2026-11-28 13:55:45 | implementación (SDD): autorización de T1.2 | [Implementación de T1.2: invitaciones de cuentas](M442-2026-11-28-implementacion-t1-2.md) |
+| M443 | 2026-11-28 15:56:47 | implementación (SDD): corrección y verificación | [P-73 y `bin/ci` de T1.2 (puma y Chrome 158)](M443-2026-11-28-p73-y-ci-t1-2.md) |
+| M444 | 2026-11-28 17:08:54 | decisión y verificación visual | [Conflicto de GL-08 aprobado y capturas de T1.2](M444-2026-11-28-conflicto-gl08-y-capturas-t1-2.md) |
+| M445 | 2026-11-28 17:37:47 | conformidad visual | [Conformidad visual de T1.2 (tarea 3.2)](M445-2026-11-28-conformidad-visual-t1-2.md) |
+| M446 | 2026-11-28 18:00:18 | publicación: commit local (detenido antes del stage) | [Commit local de T1.2, detenido](M446-2026-11-28-commit-local-t1-2.md) |
+| M447 | 2026-11-28 22:27:43 | publicación: commit local (opción B) | [Commit local de T1.2 con la opción B](M447-2026-11-28-commit-local-t1-2-opcion-b.md) |
+
+GL-04 es el ID reservado desde la entrega 2 para la administración. Este
+índice registra los pedidos de su tarea T1.2 (invitaciones y alta de
+cuentas). Los de T1.3 (M429, M430 y M437 a M441) se agregan con su cambio,
+incluidas las decisiones de M440 y M441, que también sumaron dependencias a
+T1.2.

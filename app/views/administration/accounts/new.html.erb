@@ -1,0 +1,41 @@
+<% content_for :title, "Invitar una cuenta · Administración · Growth Log" %>
+
+<%# Sin Turbo Drive (M444): la confirmación y la vuelta al formulario responden 200 a un envío, que Turbo no muestra. %>
+<%# Invitar (T1.2 de GL-04; P-64 y P-68): el primer envío solo muestra la confirmación. %>
+<p class="back-link"><%= link_to "← Volver a cuentas", administration_accounts_path %></p>
+
+<h1>Invitar una cuenta</h1>
+
+<%= render "blocker", blocker: @blocker %>
+
+<%= form_with url: administration_accounts_path, scope: :account, class: "entry-form admin-form", data: { turbo: false } do |form| %>
+  <%= form_error_summary(@form, @errors) %>
+
+  <div class="field">
+    <%= form.label :name, "Nombre" %>
+    <%= form.text_field :name, value: @form.name, required: true, autocomplete: "off", "aria-describedby": (@form.errors[:name].any? ? "name-error" : nil) %>
+    <%= form_field_errors(@form, :name) %>
+  </div>
+
+  <div class="field">
+    <%= form.label :email_address, "Correo" %>
+    <%= form.email_field :email_address, value: @form.email_address, required: true, autocomplete: "off", "aria-describedby": (@form.errors[:email_address].any? ? "email_address-error" : nil) %>
+    <%= form_field_errors(@form, :email_address) %>
+  </div>
+
+  <div class="field">
+    <%= form.label :role, "Rol" %>
+    <%= form.select :role, AccountInvitationForm::ROLES.map { |value, label| [ label, value ] }, { selected: @form.role }, "aria-describedby": (@form.errors[:role].any? ? "role-error" : nil) %>
+    <%= form_field_errors(@form, :role) %>
+  </div>
+
+  <div class="actions">
+    <%= form.button "Revisar la invitación", class: "button-primary" %>
+  </div>
+<% end %>
+
+<% if @form.existing_invited_account %>
+  <div class="actions">
+    <%= button_to "Reenviar invitación", administration_account_invitation_path(@form.existing_invited_account), form_class: "inline-form" %>
+  </div>
+<% end %>

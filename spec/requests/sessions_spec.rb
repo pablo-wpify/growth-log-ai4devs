@@ -79,6 +79,19 @@ RSpec.describe "Inicio y cierre de sesión", type: :request do
       expect(responses.values.map { |r| r[:alert] }.uniq).to eq([ generic_failure ])
       expect(responses.values.map { |r| r[:sessions] }.uniq).to eq([ 0 ])
     end
+
+    # T1.2 de GL-04: la cuenta invitada que todavía no aceptó responde igual.
+    it "responde igual ante una cuenta invitada, con cualquier contraseña" do
+      invited, = create_invited_account(invited_by: create_admin, email_address: "lara.lider@example.test")
+
+      attempt(:contraseña_incorrecta, user.email_address, generated_password)
+      attempt(:cuenta_invitada, invited.email_address, generated_password)
+      attempt(:cuenta_invitada_vacia, invited.email_address, "")
+
+      expect(responses.values.map { |r| r[:status] }.uniq).to eq([ 422 ])
+      expect(responses.values.map { |r| r[:alert] }.uniq).to eq([ generic_failure ])
+      expect(responses.values.map { |r| r[:sessions] }.uniq).to eq([ 0 ])
+    end
   end
 
   describe "cierre de sesión" do

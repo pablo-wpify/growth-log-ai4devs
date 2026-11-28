@@ -56,6 +56,13 @@ Rails.application.configure do
   # Set host to be used by links generated in mailer templates.
   config.action_mailer.default_url_options = { host: "example.com" }
 
+  # T1.2 de GL-04 (P-70 y P-71): bloqueo de producción. Sin proveedor de
+  # correo (ADR-8 abierta), sin el dominio de los enlaces configurado y sin
+  # revisar los logs del proxy de Render, no se invita, no se reenvía ni se
+  # corrige el correo. Se habilita solo con esos tres pasos resueltos y
+  # autorizados (tareas 4.3 y 4.4 de gl-04-invitaciones-cuentas).
+  config.x.invitations.delivery_ready = false
+
   # Specify outgoing SMTP server. Remember to add smtp/* credentials via bin/rails credentials:edit.
   # config.action_mailer.smtp_settings = {
   #   user_name: Rails.application.credentials.dig(:smtp, :user_name),

@@ -11,7 +11,10 @@ RSpec.describe "Cobertura de autorización con sesión", type: :request do
   EXEMPT_ROUTES = [
     [ "GET", "/up" ],
     [ "GET", "/session/new" ],
-    [ "POST", "/session" ]
+    [ "POST", "/session" ],
+    # T1.2 de GL-04: la aceptación de una invitación, sin sesión (P-72).
+    [ "GET", "/invitaciones/aceptar" ],
+    [ "PATCH", "/invitaciones/aceptar" ]
   ].freeze
 
   # Para cada ruta: cómo pedirla y qué esperar de cada actor. En cada
@@ -36,6 +39,15 @@ RSpec.describe "Cobertura de autorización con sesión", type: :request do
     spec.expect(spec.response.body).not_to spec.include(spec.entry.context)
   end
   ASSIGN_TO_ADA = ->(spec, actor) { spec.assign(actor, spec.person) }
+
+  # Administración de cuentas (T1.2 de GL-04): el actor autorizado es una
+  # administradora sin asignaciones; el actor sin permisos, un líder, que
+  # recibe 404 sin cambios en cuentas, invitaciones ni correos.
+  ADMIN = ->(spec) { spec.admin_actor }
+  ADMIN_DENIED = ->(spec) do
+    spec.expect(spec.response).to spec.have_http_status(:not_found)
+    spec.expect(spec.invitation_mails).to spec.be_empty
+  end
 
   ROUTES = {
     [ "GET", "/personas/:person_id/entradas/nueva" ] => {
@@ -134,6 +146,67 @@ RSpec.describe "Cobertura de autorización con sesión", type: :request do
         spec.expect(spec.response.body).not_to spec.include("Ada Ejemplo")
       end
     },
+    [ "GET", "/administracion/cuentas" ] => {
+      request: ->(spec) { spec.get "/administracion/cuentas" },
+      authorized_actor: ADMIN,
+      authorized: ->(spec) do
+        spec.expect(spec.response).to spec.have_http_status(:ok)
+        spec.expect(spec.response.body).to spec.include("luis.lider@example.test")
+      end,
+      unauthorized: ADMIN_DENIED
+    },
+    [ "GET", "/administracion/cuentas/nueva" ] => {
+      request: ->(spec) { spec.get "/administracion/cuentas/nueva" },
+      authorized_actor: ADMIN,
+      authorized: ->(spec) { spec.expect(spec.response).to spec.have_http_status(:ok) },
+      unauthorized: ADMIN_DENIED
+    },
+    [ "POST", "/administracion/cuentas" ] => {
+      request: ->(spec) do
+        spec.post "/administracion/cuentas", params: { account: { name: "Cobertura", email_address: "cobertura@example.test", role: "leader" }, confirmed: "1" }
+      end,
+      authorized_actor: ADMIN,
+      authorized: ->(spec) do
+        spec.expect(spec.response).to spec.redirect_to("/administracion/cuentas")
+        spec.expect(User.where(email_address: "cobertura@example.test").count).to spec.eq(1)
+      end,
+      unauthorized: ->(spec) do
+        ADMIN_DENIED.call(spec)
+        spec.expect(User.where(email_address: "cobertura@example.test")).to spec.be_empty
+      end
+    },
+    [ "GET", "/administracion/cuentas/:id/editar" ] => {
+      request: ->(spec) { spec.get "/administracion/cuentas/#{spec.invited_target.id}/editar" },
+      authorized_actor: ADMIN,
+      authorized: ->(spec) { spec.expect(spec.response).to spec.have_http_status(:ok) },
+      unauthorized: ADMIN_DENIED
+    },
+    [ "PATCH", "/administracion/cuentas/:id" ] => {
+      request: ->(spec) do
+        spec.patch "/administracion/cuentas/#{spec.invited_target.id}", params: { account: { email_address: "corregida@example.test" }, confirmed: "1" }
+      end,
+      authorized_actor: ADMIN,
+      authorized: ->(spec) do
+        spec.expect(spec.response).to spec.redirect_to("/administracion/cuentas")
+        spec.expect(spec.invited_target.reload.email_address).to spec.eq("corregida@example.test")
+      end,
+      unauthorized: ->(spec) do
+        ADMIN_DENIED.call(spec)
+        spec.expect(spec.invited_target.reload.email_address).to spec.eq("previa@example.test")
+      end
+    },
+    [ "POST", "/administracion/cuentas/:id/invitacion" ] => {
+      request: ->(spec) { spec.post "/administracion/cuentas/#{spec.invited_target.id}/invitacion" },
+      authorized_actor: ADMIN,
+      authorized: ->(spec) do
+        spec.expect(spec.response).to spec.redirect_to("/administracion/cuentas")
+        spec.expect(spec.invited_target.invitations.count).to spec.eq(2)
+      end,
+      unauthorized: ->(spec) do
+        ADMIN_DENIED.call(spec)
+        spec.expect(spec.invited_target.invitations.count).to spec.eq(1)
+      end
+    },
     [ "DELETE", "/session" ] => {
       request: ->(spec) { spec.delete "/session" },
       authorized: ->(spec) { spec.expect(spec.response).to spec.redirect_to(spec.new_session_path) },
@@ -160,6 +233,15 @@ RSpec.describe "Cobertura de autorización con sesión", type: :request do
 
   before { assign(leader, person) }
 
+  def admin_actor
+    @admin_actor ||= create_admin
+  end
+
+  # Una cuenta invitada por la administradora, para corregir y reenviar.
+  def invited_target
+    @invited_target ||= create_invited_account(invited_by: admin_actor, email_address: "previa@example.test", name: "Previa").first
+  end
+
   # Borrador completo de `leader` sobre Ada, para las rutas de entradas.
   let!(:entry) do
     FeedbackEntry.create!(author: leader, person: person, occurred_on: Date.new(2026, 11, 12),
@@ -169,7 +251,9 @@ RSpec.describe "Cobertura de autorización con sesión", type: :request do
   ROUTES.each do |(verb, path), setup|
     describe "#{verb} #{path}" do
       it "con un actor autorizado termina sin omisiones de autorización" do
-        sign_in_as(leader)
+        actor = setup[:authorized_actor]&.call(self) || leader
+        invited_target if path.start_with?("/administracion/cuentas/:id")
+        sign_in_as(actor)
 
         setup[:request].call(self)
 
@@ -178,6 +262,7 @@ RSpec.describe "Cobertura de autorización con sesión", type: :request do
 
       it "con un actor sin permisos no expone recursos" do
         actor = create_user(email_address: "lia.sinpermisos@example.test", name: "Lía Sinpermisos")
+        invited_target if path.start_with?("/administracion/cuentas/:id")
         setup[:prepare_unauthorized]&.call(self, actor)
         sign_in_as(actor)
 

@@ -20,6 +20,24 @@ Rails.application.routes.draw do
   get "entradas/:id/editar", to: "feedback_entries#edit", as: :edit_feedback_entry
   patch "entradas/:id", to: "feedback_entries#update"
   patch "entradas/:id/marcar-lista", to: "feedback_entries#mark_ready", as: :mark_ready_feedback_entry
+
+  # T1.2 de GL-04 (P-72): cuentas en la vista de administración, en español y
+  # bajo /administracion como la administración de personas de T1.3. Rutas
+  # explícitas para no exponer PUT. Reenviar es una acción propia, como
+  # marcar-lista.
+  scope "administracion", module: "administration", as: "administration" do
+    get "cuentas", to: "accounts#index", as: :accounts
+    get "cuentas/nueva", to: "accounts#new", as: :new_account
+    post "cuentas", to: "accounts#create"
+    get "cuentas/:id/editar", to: "accounts#edit", as: :edit_account
+    patch "cuentas/:id", to: "accounts#update", as: :account
+    post "cuentas/:id/invitacion", to: "invitations#create", as: :account_invitation
+  end
+
+  # T1.2 de GL-04 (P-70 y P-72): aceptación pública de una invitación. El
+  # token va en la consulta, que el log escribe filtrada.
+  get "invitaciones/aceptar", to: "invitation_acceptances#show", as: :invitation_acceptance
+  patch "invitaciones/aceptar", to: "invitation_acceptances#update"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

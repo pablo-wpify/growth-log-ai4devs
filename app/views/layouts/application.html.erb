@@ -32,6 +32,10 @@
           <span class="site-name">Growth Log</span>
           <%# GL-15: la ficha declara su sección, así también la ficha con errores del formulario completo, que responde otro controlador, marca «Personas». %>
           <%= link_to "Personas", people_path, "aria-current": (controller_name == "people" || content_for(:nav_section) == "people" ? "page" : nil) %>
+          <%# T1.2 de GL-04 (P-56 de T1.3, ajuste de M440): solo para administradoras activas, hacia «Cuentas». %>
+          <% if Current.user.admin? %>
+            <%= link_to "Administración", administration_accounts_path, "aria-current": (controller_path.start_with?("administration/") ? "page" : nil) %>
+          <% end %>
           <span class="site-account">Sesión iniciada como <%= Current.user.name %></span>
           <%= button_to "Cerrar sesión", session_path, method: :delete, form_class: "sign-out" %>
         </nav>

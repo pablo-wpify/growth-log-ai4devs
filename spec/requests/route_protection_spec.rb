@@ -7,7 +7,10 @@ RSpec.describe "Rutas protegidas por defecto", type: :request do
   PUBLIC_ROUTES = [
     [ "GET", "/up" ],
     [ "GET", "/session/new" ],
-    [ "POST", "/session" ]
+    [ "POST", "/session" ],
+    # T1.2 de GL-04 (P-72): la aceptación de una invitación, sin sesión.
+    [ "GET", "/invitaciones/aceptar" ],
+    [ "PATCH", "/invitaciones/aceptar" ]
   ].freeze
 
   def app_routes
@@ -19,7 +22,7 @@ RSpec.describe "Rutas protegidas por defecto", type: :request do
   end
 
   def database_snapshot
-    [ User.count, Session.count, LoginAttemptCounter.count, FeedbackEntry.count ]
+    [ User.count, Session.count, LoginAttemptCounter.count, FeedbackEntry.count, Invitation.count, InvitationDomainPeriod.count ]
   end
 
   it "declara exactamente las rutas esperadas" do
@@ -40,7 +43,17 @@ RSpec.describe "Rutas protegidas por defecto", type: :request do
       [ "GET", "/entradas/1" ],
       [ "GET", "/entradas/1/editar" ],
       [ "PATCH", "/entradas/1" ],
-      [ "PATCH", "/entradas/1/marcar-lista" ]
+      [ "PATCH", "/entradas/1/marcar-lista" ],
+      # T1.2 de GL-04 (P-72): cuentas en la vista de administración y la
+      # aceptación pública de una invitación.
+      [ "GET", "/administracion/cuentas" ],
+      [ "GET", "/administracion/cuentas/nueva" ],
+      [ "POST", "/administracion/cuentas" ],
+      [ "GET", "/administracion/cuentas/1/editar" ],
+      [ "PATCH", "/administracion/cuentas/1" ],
+      [ "POST", "/administracion/cuentas/1/invitacion" ],
+      [ "GET", "/invitaciones/aceptar" ],
+      [ "PATCH", "/invitaciones/aceptar" ]
     )
   end
 
@@ -58,6 +71,10 @@ RSpec.describe "Rutas protegidas por defecto", type: :request do
 
     get "/session/new"
     expect(response).to have_http_status(:ok)
+
+    # Sin token válido responde el 404 genérico de P-70, no una redirección.
+    get "/invitaciones/aceptar"
+    expect(response).to have_http_status(:not_found)
   end
 
   it "redirige al inicio de sesión antes de ejecutar cualquier otra acción y sin efectos" do

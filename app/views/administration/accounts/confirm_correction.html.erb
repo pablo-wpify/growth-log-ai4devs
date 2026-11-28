@@ -1,0 +1,26 @@
+<% content_for :title, "Confirmar la corrección · Administración · Growth Log" %>
+
+<%# Sin Turbo Drive (M444): la confirmación y la vuelta al formulario responden 200 a un envío, que Turbo no muestra. %>
+<%# Confirmación antes de corregir y reenviar (P-68). %>
+<h1>Confirmar la corrección</h1>
+
+<div class="entry-card">
+  <p>Todavía no se cambió el correo ni se envió la invitación. Revisá los datos:</p>
+  <dl class="entry-fields">
+    <dt>Nombre</dt>
+    <dd><%= @account.name %></dd>
+    <dt>Rol</dt>
+    <dd><%= account_role_label(@account) %></dd>
+    <dt>Correo actual</dt>
+    <dd><%= @account.email_address %></dd>
+    <dt>Correo corregido</dt>
+    <dd><%= @form.email_address %></dd>
+  </dl>
+
+  <%= form_with url: administration_account_path(@account), method: :patch, scope: :account, class: "actions", data: { turbo: false } do |form| %>
+    <%= form.hidden_field :email_address, value: @form.email_address %>
+    <%= hidden_field_tag :confirmed, "1" %>
+    <%= form.button "Confirmar y enviar", class: "button-primary" %>
+    <%= form.button "Corregir los datos", name: "revise", value: "1" %>
+  <% end %>
+</div>

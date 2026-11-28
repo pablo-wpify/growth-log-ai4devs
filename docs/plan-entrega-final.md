@@ -36,6 +36,11 @@
 > corregido y validado en M410, revisado por Pablo, que aprobó P-54 y
 > P-55 (M415), implementado en local (M417), publicado en `1c2f513` (M424)
 > y archivado el 22/11/2026 (M425).
+> El 23/11/2026 se agregó el borrador documental de T1.2 de GL-04
+> (invitaciones y alta de cuentas de líderes y administradoras), con P-64
+> a P-73 (M431; sección 5.6). Pablo las decidió entre M432 y M436, autorizó
+> implementar en M442, y T1.2 quedó implementada en local, con `bin/ci` en
+> código 0 desde M443 y su conformidad visual en M445.
 
 ## 1. Punto de partida
 
@@ -51,7 +56,8 @@
     (M245), cuando la interfaz sea definitiva.
   - GL-10 cerrado con la comprobación manual en Render parcial (CA8).
   - Lo diferido sigue pendiente: GL-04, I4, I5, I6, I7, I8 e I9 (plan de la
-    entrega 2, sección 5, «Diferido»).
+    entrega 2, sección 5, «Diferido»). De GL-04, las invitaciones (T1.2)
+    tienen su cambio de OpenSpec desde el 23/11/2026 (M431).
 
 ### 1.1. Estado al 21/11/2026
 
@@ -104,7 +110,8 @@
 | 3 | [GL-16](tickets/GL-16-ruby-4-0-10.md) | Ruby 4.0.10, la versión que pide Brakeman 8.1.1 por CVE-2026-132825 | **publicado y archivado** el 21/11/2026: commit `d2c6db4`, CI [44938564609](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/44938564609) en verde (M398 y M401) | — | — |
 | 4 | [GL-14](tickets/GL-14-mejoras-listado-personas.md) | Mejoras funcionales del listado «Personas» | **publicado y archivado** el 21/11/2026: commit `ca2d5da`, CI [44938564609](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/44938564609) en verde (M395 y M401); decisiones P-41 a P-53 aprobadas (M257 y M258) | GL-05, GL-06, GL-07; GL-13 para los tokens y componentes; GL-16 para publicar (`bin/ci`) | — |
 | 5 | [GL-17](tickets/GL-17-presentacion-listado-personas.md) | Presentación del listado «Personas»: total y aviso en dos líneas, y «Registrar la primera» como acción secundaria (alternativa B de M405) | **publicado y archivado**: commit `1c2f513`, CI [45026017961](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/45026017961) en verde (M424) y archivo el 22/11/2026 en [`2026-11-22-gl-17-presentacion-listado-personas`](../openspec/changes/archive/2026-11-22-gl-17-presentacion-listado-personas/) (M425); borrador en M408, P-54 y P-55 aprobadas (M415), implementado en M417 con `bin/ci` en código 0 y conformidad visual de Pablo (M420) | GL-14 y GL-13, archivados | — |
-| — | GL-11, tarea 3.3 | Comprobación manual de Pablo y archivo | pendiente (M245) | GL-13, GL-15, GL-14 y GL-17, si se implementan | — |
+| 6 | [GL-04](tickets/GL-04-administracion-personas-asignaciones.md) | Invitaciones y alta de cuentas (T1.2 del Anexo G): invitar líderes y administradoras, aceptar con contraseña propia y administrar las cuentas invitadas, solo con el rol administrativo | **T1.2 implementada en local** (cambio `gl-04-invitaciones-cuentas`; borrador en M431, decisiones en M432 a M436, implementación en M442, `bin/ci` en código 0 desde M443 y conformidad visual en M445), sin push ni despliegue | GL-02, GL-03, GL-05 y GL-13, archivados; para desplegar en producción, ADR-8 resuelta y el correo verificado (P-71), y los logs del proxy de Render revisados (P-70) | P-64 a P-73 (aprobadas, M432 y M433) |
+| — | GL-11, tarea 3.3 | Comprobación manual de Pablo y archivo | pendiente (M245) | GL-13, GL-15, GL-14, GL-17 y GL-04, si se implementan | — |
 
 **El orden de lo diferido lo decide Pablo:** GL-04, compartir y revocar
 (I4), el autor sin asignación (I5), el feed y los filtros (I6), y I7, I8 e
@@ -129,7 +136,9 @@ otro GL-14 en el repositorio, los cambios de OpenSpec ni las ramas. GL-16
 es el siguiente después de GL-15 (M399): no aparece en el repositorio, y
 GL-04 sigue reservado para lo diferido. GL-17 es el siguiente después de
 GL-16 (M408): no hay otro GL-17 en el repositorio, los cambios de
-OpenSpec ni las ramas.
+OpenSpec ni las ramas. GL-04 no es un ID nuevo: es el reservado desde la
+entrega 2 para la administración. En M431, su tarea T1.2 recibió el cambio
+de OpenSpec `gl-04-invitaciones-cuentas`.
 
 ## 3. GL-13. Dirección visual (implementado y archivado)
 
@@ -272,6 +281,37 @@ implementar (tarea 0.4). Detalle en el
 | P-54 | El total y el aviso de privacidad de P-53, en líneas apiladas: el total arriba y el aviso debajo, sin el separador «·». Los textos no cambian | aprobada (M415) |
 | P-55 | «Registrar la primera» como acción secundaria pequeña, con el borde del botón común de GL-13, distinta de la fila y de la píldora del conteo, y con 44 px de alto. Desde 40 rem, la fecha, el conteo y la acción van a la derecha del nombre y de «rol · equipo»; más angosto, debajo. Los selects siguen apilados a 375 px. Mejora la señal visual, pero no elimina que un toque fuera del botón pueda abrir la ficha | aprobada (M415) |
 
+### 5.6. GL-04, T1.2 (M431; decisiones de Pablo en M432 y M433)
+
+Surgen de AM-5, D1, PP-1, PP-8, los criterios 1.1 a 1.3, PT-7, PT-8 y E4,
+y de la elección de Pablo en M431 de limitar T1.2 a las cuentas de líderes
+y administradoras (la cuenta de la persona acompañada queda en D4). En
+M432 Pablo decidió ocho de las diez, y en M433, las dos restantes. En M434
+precisó la revocación permanente al retirar un dominio (P-67 y P-70), y en
+M436, los estados de la configuración de dominios, con `ninguno` para el
+retiro intencional de todos. En M440, las decisiones de T1.3 sumaron dos
+dependencias a T1.2, sin cambiar P-64 a P-73:
+
+- cada invitación registra la administradora que la emitió, y no se borra
+  (P-58 de T1.3);
+- el enlace «Administración» lleva a «Cuentas» (P-56 de T1.3).
+
+Detalle en el
+[diseño de T1.2](../openspec/changes/gl-04-invitaciones-cuentas/design.md).
+
+| # | Decisión | Estado |
+|---|---|---|
+| P-64 | Se invita a líderes y administradoras; la cuenta se crea en estado invitado antes de enviar el enlace, y la persona acepta y establece su propia contraseña. Sin autorregistro público ni cuentas de personas acompañadas en el MVP. Quien invita elige «Líder» o «Administradora», y la cuenta no puede usar ese rol hasta aceptar (M433). Cambiar el rol de una cuenta existente sigue en I7 | **aprobada** (M432; rol confirmado en M433) |
+| P-65 | Cuenta invitada en `users`, con `password_digest` nulo, y tabla `invitations` con una vigente por cuenta; «activa» exige contraseña; sin vínculo con `people` | **aprobada** (M432) |
+| P-66 | El enlace vence a las 72 horas; reenviar genera un token nuevo e invalida el anterior; la base guarda solo el resumen del token | **aprobada** (M432) |
+| P-67 | Solo dominios corporativos incluidos en la configuración; sin dominios configurados no se envían invitaciones; no se exige Google Workspace (ADR-2 abierta). Retirar un dominio revoca para siempre sus invitaciones pendientes, que no reviven si vuelve (M434). Mecanismo: la base recuerda los períodos de cada dominio y reconcilia antes de cada operación; un retiro no observado depende de pasos operativos documentados. Estados (M436): lista válida; `ninguno` como valor único, retiro intencional de todos, que revoca todo para siempre; configuración inválida (ausente, vacía, solo espacios, entradas inválidas o `ninguno` mezclado), que bloquea sin reconciliar ni revocar, y al corregirse vuelven a funcionar las no revocadas ni vencidas. Quitar por error un dominio de una lista válida también lo revoca | **aprobada** (M432; revocación en M434; estados en M436) |
+| P-68 | Confirmar el correo antes de enviar; con sesión de otra cuenta, pedir que la cierre; corregir el correo de una cuenta invitada invalida el enlace anterior y emite uno nuevo | **aprobada** (M432) |
+| P-69 | Después de aceptar se vuelve al inicio de sesión, sin iniciar sesión automáticamente | **aprobada** (M432) |
+| P-70 | Enlace inválido: misma respuesta 404 y mensaje para inexistentes, usados, vencidos o reemplazados; límite por IP; token en la consulta filtrada; `no-referrer` y `no-store`. Si un dominio deja de estar permitido, sus invitaciones pendientes dejan de poder aceptarse, y en M434, quedan revocadas para siempre. Con configuración inválida, los enlaces responden con el mismo 404, sin revocar (M436). Revisar los logs del proxy de Render antes del despliegue: bloqueo de producción hasta confirmar que el token no queda expuesto | **aprobada con condiciones** (M433) |
+| P-71 | T1.2 no se publica en producción hasta que ADR-8 esté resuelta y el envío de correo esté configurado y verificado | **aprobada** (M432) |
+| P-72 | Rutas `/administracion/cuentas` (listado, nueva, invitar con confirmación, reenviar, y editar y corregir el correo de una invitada) y `/invitaciones/aceptar` (GET y PATCH, públicas y declaradas); revisadas sin conflictos en M432 | **aprobada** (M433) |
+| P-73 | No se asignan cuentas invitadas, solo las que aceptaron; T1.2 se implementa antes que T1.3 | **aprobada** (M432) |
+
 ## 6. Próximo paso
 
 1. GL-13: cerrado. Implementado, verificado y archivado, con el archivo
@@ -295,6 +335,26 @@ implementar (tarea 0.4). Detalle en el
    22/11/2026 (M425). Cerrado. El
    listado que empieza bajo en móvil y el quiebre de la cabecera entre
    unos 600 y 767 px quedan como hallazgos separados, fuera de GL-17.
+8. GL-04 (T1.2): Pablo decidió P-64 a P-73 (M432 y M433; tarea 0.3
+   completa). En M440 sumó las dependencias de T1.3: la atribución de
+   invitaciones y el enlace a «Cuentas». En M442 autorizó implementar, y
+   quedó implementada en local.
+   - **M443:** se corrigió el desvío de P-73, se actualizó puma a 8.0.4 y
+     se ajustó Capybara para Chrome 158. `bin/ci` terminó en código 0
+     (tarea 3.1).
+   - **M444:** Pablo aprobó el conflicto de GL-08 para la cuenta
+     desactivada sin su asignación. Se prepararon las capturas de la tarea
+     3.2.
+   - **M445:** Pablo dio su conformidad visual (tarea 3.2). Queda
+     pendiente el grupo 4: commit, push y CI remoto, archivo y producción,
+     cada paso con su autorización.
+   - **M446 y M447:** Pablo autorizó un commit local solo de T1.2, sin
+     push. **Pendiente:** el push y el CI remoto, con su autorización.
+   - **Producción:** no se despliega hasta resolver ADR-8 (P-71) y
+     revisar los logs del proxy de Render (P-70). Mientras tanto,
+     `config.x.invitations.delivery_ready` la bloquea.
+   - Por P-73, T1.3 va después.
 
-GL-13 (M264), GL-15 (18/11/2026, pedido sin número), GL-14 (M395) y
-GL-17 (M417, grupos 1 a 3) tienen autorización para implementar.
+GL-13 (M264), GL-15 (18/11/2026, pedido sin número), GL-14 (M395),
+GL-17 (M417, grupos 1 a 3) y T1.2 de GL-04 (M442) tienen autorización
+para implementar.

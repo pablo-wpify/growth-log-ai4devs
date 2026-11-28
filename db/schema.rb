@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_14_233500) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_28_140000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -66,6 +66,35 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_14_233500) do
     t.check_constraint "status::text = ANY (ARRAY['draft'::character varying, 'ready'::character varying]::text[])", name: "feedback_entries_status_allowed"
   end
 
+  create_table "invitation_domain_periods", force: :cascade do |t|
+    t.string "domain", null: false
+    t.datetime "allowed_from", null: false
+    t.datetime "allowed_until"
+    t.index ["domain"], name: "index_invitation_domain_periods_one_open_per_domain", unique: true, where: "(allowed_until IS NULL)"
+    t.check_constraint "allowed_until IS NULL OR allowed_until >= allowed_from", name: "invitation_domain_periods_until_not_before_from"
+  end
+
+  create_table "invitations", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "invited_by_id", null: false
+    t.string "token_digest", null: false
+    t.string "email_domain", null: false
+    t.datetime "expires_at", null: false
+    t.datetime "used_at"
+    t.datetime "revoked_at"
+    t.string "revocation_reason"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email_domain", "revoked_at"], name: "index_invitations_on_email_domain_and_revoked_at"
+    t.index ["invited_by_id"], name: "index_invitations_on_invited_by_id"
+    t.index ["token_digest"], name: "index_invitations_on_token_digest", unique: true
+    t.index ["user_id"], name: "index_invitations_on_user_id"
+    t.index ["user_id"], name: "index_invitations_one_pending_per_user", unique: true, where: "((used_at IS NULL) AND (revoked_at IS NULL))"
+    t.check_constraint "(revoked_at IS NULL) = (revocation_reason IS NULL)", name: "invitations_revocation_with_reason"
+    t.check_constraint "NOT (used_at IS NOT NULL AND revoked_at IS NOT NULL)", name: "invitations_used_or_revoked"
+    t.check_constraint "revocation_reason IS NULL OR (revocation_reason::text = ANY (ARRAY['reenviada'::character varying, 'correo_corregido'::character varying, 'envio_fallido'::character varying, 'dominio_retirado'::character varying]::text[]))", name: "invitations_revocation_reason_allowed"
+  end
+
   create_table "login_attempt_counters", primary_key: "key", id: :string, force: :cascade do |t|
     t.integer "count", null: false
     t.datetime "expires_at", null: false
@@ -108,7 +137,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_14_233500) do
   create_table "users", force: :cascade do |t|
     t.string "email_address", null: false
     t.string "name", null: false
-    t.string "password_digest", null: false
+    t.string "password_digest"
     t.boolean "admin", default: false, null: false
     t.datetime "deactivated_at"
     t.datetime "created_at", null: false
@@ -124,6 +153,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_14_233500) do
   add_foreign_key "demo_data_records", "users"
   add_foreign_key "feedback_entries", "people"
   add_foreign_key "feedback_entries", "users", column: "author_id"
+  add_foreign_key "invitations", "users"
+  add_foreign_key "invitations", "users", column: "invited_by_id"
   add_foreign_key "sample_data_records", "assignments"
   add_foreign_key "sample_data_records", "people"
   add_foreign_key "sample_data_records", "users"
