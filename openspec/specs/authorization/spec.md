@@ -59,10 +59,11 @@ MUST declararlo de forma explícita.
 
 ### Requirement: Excepciones declaradas por acción
 Solo las acciones sin cuenta identificada, el formulario y el envío del
-inicio de sesión, y el chequeo de salud SHALL quedar fuera de las
-verificaciones de autorización. Cada omisión MUST declararse por acción
-concreta en una lista, nunca para un controlador completo, y una prueba
-MUST fallar si aparece una omisión que no está en la lista.
+inicio de sesión, el formulario y el envío de la aceptación de una
+invitación, y el chequeo de salud SHALL quedar fuera de las verificaciones
+de autorización. Cada omisión MUST declararse por acción concreta en una
+lista, nunca para un controlador completo, y una prueba MUST fallar si
+aparece una omisión que no está en la lista.
 
 #### Scenario: Omisión no declarada
 - **WHEN** una acción del producto omite la verificación de autorización o de alcance sin figurar en la lista declarada

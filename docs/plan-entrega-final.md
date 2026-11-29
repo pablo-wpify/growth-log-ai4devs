@@ -40,7 +40,8 @@
 > (invitaciones y alta de cuentas de líderes y administradoras), con P-64
 > a P-73 (M431; sección 5.6). Pablo las decidió entre M432 y M436, autorizó
 > implementar en M442, y T1.2 quedó implementada en local, con `bin/ci` en
-> código 0 desde M443 y su conformidad visual en M445.
+> código 0 desde M443 y su conformidad visual en M445. Se publicó en
+> `5ff4380` (M452) y se archivó el 29/11/2026 (M454).
 
 ## 1. Punto de partida
 
@@ -110,7 +111,7 @@
 | 3 | [GL-16](tickets/GL-16-ruby-4-0-10.md) | Ruby 4.0.10, la versión que pide Brakeman 8.1.1 por CVE-2026-132825 | **publicado y archivado** el 21/11/2026: commit `d2c6db4`, CI [44938564609](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/44938564609) en verde (M398 y M401) | — | — |
 | 4 | [GL-14](tickets/GL-14-mejoras-listado-personas.md) | Mejoras funcionales del listado «Personas» | **publicado y archivado** el 21/11/2026: commit `ca2d5da`, CI [44938564609](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/44938564609) en verde (M395 y M401); decisiones P-41 a P-53 aprobadas (M257 y M258) | GL-05, GL-06, GL-07; GL-13 para los tokens y componentes; GL-16 para publicar (`bin/ci`) | — |
 | 5 | [GL-17](tickets/GL-17-presentacion-listado-personas.md) | Presentación del listado «Personas»: total y aviso en dos líneas, y «Registrar la primera» como acción secundaria (alternativa B de M405) | **publicado y archivado**: commit `1c2f513`, CI [45026017961](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/45026017961) en verde (M424) y archivo el 22/11/2026 en [`2026-11-22-gl-17-presentacion-listado-personas`](../openspec/changes/archive/2026-11-22-gl-17-presentacion-listado-personas/) (M425); borrador en M408, P-54 y P-55 aprobadas (M415), implementado en M417 con `bin/ci` en código 0 y conformidad visual de Pablo (M420) | GL-14 y GL-13, archivados | — |
-| 6 | [GL-04](tickets/GL-04-administracion-personas-asignaciones.md) | Invitaciones y alta de cuentas (T1.2 del Anexo G): invitar líderes y administradoras, aceptar con contraseña propia y administrar las cuentas invitadas, solo con el rol administrativo | **T1.2 implementada en local** (cambio `gl-04-invitaciones-cuentas`; borrador en M431, decisiones en M432 a M436, implementación en M442, `bin/ci` en código 0 desde M443 y conformidad visual en M445), sin push ni despliegue | GL-02, GL-03, GL-05 y GL-13, archivados; para desplegar en producción, ADR-8 resuelta y el correo verificado (P-71), y los logs del proxy de Render revisados (P-70) | P-64 a P-73 (aprobadas, M432 y M433) |
+| 6 | [GL-04](tickets/GL-04-administracion-personas-asignaciones.md) | Invitaciones y alta de cuentas (T1.2 del Anexo G): invitar líderes y administradoras, aceptar con contraseña propia y administrar las cuentas invitadas, solo con el rol administrativo | **T1.2 publicada y archivada** (cambio `gl-04-invitaciones-cuentas`; borrador en M431, decisiones en M432 a M436, implementación en M442, `bin/ci` en código 0 desde M443, conformidad visual en M445, publicada en `5ff4380` con el CI en verde en M452 y archivada en M454), sin despliegue | GL-02, GL-03, GL-05 y GL-13, archivados; para desplegar en producción, ADR-8 resuelta y el correo verificado (P-71), y los logs del proxy de Render revisados (P-70) | P-64 a P-73 (aprobadas, M432 y M433) |
 | — | GL-11, tarea 3.3 | Comprobación manual de Pablo y archivo | pendiente (M245) | GL-13, GL-15, GL-14, GL-17 y GL-04, si se implementan | — |
 
 **El orden de lo diferido lo decide Pablo:** GL-04, compartir y revocar
@@ -297,7 +298,7 @@ dependencias a T1.2, sin cambiar P-64 a P-73:
 - el enlace «Administración» lleva a «Cuentas» (P-56 de T1.3).
 
 Detalle en el
-[diseño de T1.2](../openspec/changes/gl-04-invitaciones-cuentas/design.md).
+[diseño de T1.2](../openspec/changes/archive/2026-11-29-gl-04-invitaciones-cuentas/design.md).
 
 | # | Decisión | Estado |
 |---|---|---|
@@ -348,8 +349,12 @@ Detalle en el
    - **M445:** Pablo dio su conformidad visual (tarea 3.2). Queda
      pendiente el grupo 4: commit, push y CI remoto, archivo y producción,
      cada paso con su autorización.
-   - **M446 y M447:** Pablo autorizó un commit local solo de T1.2, sin
-     push. **Pendiente:** el push y el CI remoto, con su autorización.
+   - **M446 a M452:** commit `5ff4380`, solo de T1.2, publicado con
+     push fast-forward. CI [46270637774](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46270637774) en verde (tarea 4.1).
+   - **M454:** archivado en
+     `openspec/changes/archive/2026-11-29-gl-04-invitaciones-cuentas`, con
+     los deltas aplicados a las specs principales (tarea 4.2).
+     **Pendiente:** producción (4.3 y 4.4), cada paso con su autorización.
    - **Producción:** no se despliega hasta resolver ADR-8 (P-71) y
      revisar los logs del proxy de Render (P-70). Mientras tanto,
      `config.x.invitations.delivery_ready` la bloquea.

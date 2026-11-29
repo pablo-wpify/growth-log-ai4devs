@@ -20,6 +20,14 @@
 | M445 | 2026-11-28 17:37:47 | conformidad visual | [Conformidad visual de T1.2 (tarea 3.2)](M445-2026-11-28-conformidad-visual-t1-2.md) |
 | M446 | 2026-11-28 18:00:18 | publicación: commit local (detenido antes del stage) | [Commit local de T1.2, detenido](M446-2026-11-28-commit-local-t1-2.md) |
 | M447 | 2026-11-28 22:27:43 | publicación: commit local (opción B) | [Commit local de T1.2 con la opción B](M447-2026-11-28-commit-local-t1-2-opcion-b.md) |
+| M448 | 2026-11-28 23:10:28 | publicación: auditoría de solo lectura | [Auditoría de solo lectura del commit de T1.2](M448-2026-11-28-auditoria-commit-t1-2.md) |
+| M449 | 2026-11-28 23:46:50 | publicación: propuesta de amend | [Propuesta de amend de T1.2](M449-2026-11-28-propuesta-amend-t1-2.md) |
+| M450 | 2026-11-29 12:38:13 | publicación: revisión del diff staged | [Diff staged de la propuesta de amend](M450-2026-11-29-diff-staged-amend-t1-2.md) |
+| M451 | 2026-11-29 13:22:15 | publicación: amend | [Amend del commit de T1.2](M451-2026-11-29-amend-t1-2.md) |
+| M452 | 2026-11-29 14:02:06 | publicación: push y CI remoto | [Push y CI remoto de T1.2](M452-2026-11-29-push-ci-t1-2.md) |
+| M453 | 2026-11-29 14:33:51 | documentación: registros y tarea 4.1 | [Documentación del commit publicado de T1.2](M453-2026-11-29-documentacion-cierre-t1-2.md) |
+| M454 | 2026-11-29 14:37:00 | archivo del cambio (tarea 4.2) | [Archivo local de T1.2](M454-2026-11-29-archivo-t1-2.md) |
+| M455 | 2026-11-29 14:50:01 | publicación: commit local del archivo | [Commit local del archivo de T1.2](M455-2026-11-29-commit-archivo-t1-2.md) |
 
 GL-04 es el ID reservado desde la entrega 2 para la administración. Este
 índice registra los pedidos de su tarea T1.2 (invitaciones y alta de

@@ -4,13 +4,14 @@
 > la entrega final](../plan-entrega-final.md), única fuente de la secuencia
 > de esta entrega. GL-04 reúne las tareas T1.2 y T1.3 del Anexo G. Esta
 > versión contiene T1.2 (invitaciones y alta de cuentas), implementada en
-> local en M442 (28/11/2026), con un commit local autorizado en M446 y M447
-> y sin push. La sección de T1.3 se agrega con su propio cambio.
+> local en M442 (28/11/2026), publicada en `5ff4380` (M452) y archivada el
+> 29/11/2026 (M454), sin despliegue. La sección de T1.3 se agrega con su
+> propio cambio.
 
 ## T1.2. Invitaciones y alta de cuentas (borrador, M431; decisiones en M432 y M433)
 
 > Borrador documental del 23/11/2026. Cambio de OpenSpec:
-> [`gl-04-invitaciones-cuentas`](../../openspec/changes/gl-04-invitaciones-cuentas/proposal.md).
+> [`gl-04-invitaciones-cuentas`](../../openspec/changes/archive/2026-11-29-gl-04-invitaciones-cuentas/proposal.md).
 > En M432 Pablo aprobó P-64 a P-69, P-71 y P-73, y en M433, P-70 y P-72
 > (plan, sección 5.6). Autorizó implementar en M442; ver
 > «Implementación».
@@ -157,9 +158,12 @@ Son los escenarios de los deltas del cambio:
 - **Conformidad visual de Pablo (M445, 28/11/2026):** sobre las 12
   capturas a 1280 y 375 px. El correo sin estilos propios es una
   limitación aceptada y no bloqueante.
-- **Pendiente:**
-  - commit y push, cada uno con su autorización;
-  - el archivo.
+- **Publicado (M452):** commit `5ff4380`, con el CI remoto en verde.
+- **Archivado (M454, 29/11/2026):** en
+  `openspec/changes/archive/2026-11-29-gl-04-invitaciones-cuentas`, con los
+  deltas aplicados a las specs principales.
+- **Pendiente:** producción (4.3 y 4.4), bloqueada por ADR-8 y por la
+  revisión de los logs del proxy de Render.
 - **Correcciones de M443:**
   - **P-73:** una asignación nueva exige una cuenta activa, y GL-08 crea la
     asignación de su cuenta desactivada antes de desactivarla.

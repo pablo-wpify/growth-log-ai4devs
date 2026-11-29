@@ -5,9 +5,10 @@
 > en M433, cuando también confirmó la interpretación de P-64
 > (`docs/plan-entrega-final.md`, sección 5.6). Autorizó implementar en M442.
 > En M443 se corrigió el desvío de P-73 y `bin/ci` terminó en código 0.
-> Pablo dio su conformidad visual en M445 (tarea 3.2). Pendiente: commit,
-> push y CI remoto (4.1), archivo (4.2), y producción bloqueada por ADR-8 y
-> el proxy de Render (4.3 y 4.4). Ver «Registro», M442 a M445.
+> Pablo dio su conformidad visual en M445 (tarea 3.2). Publicado en
+> `5ff4380` con el CI remoto en verde (M451 y M452, tarea 4.1). Pendiente:
+> producción, bloqueada por ADR-8 y el proxy de Render (4.3 y 4.4). Archivado
+> el 29/11/2026 (M454, tarea 4.2). Ver «Registro», M442 a M454.
 
 ## Context
 
@@ -907,3 +908,33 @@ cambiar los datos de T1.2. Falta la autorización para implementar (tarea
     la considera bloqueante.
   - **Tareas:** la 3.2 queda completa. Siguen pendientes la 4.1, la 4.2,
     la 4.3 y la 4.4, cada una con su autorización.
+- **M446 a M453 (28 y 29/11/2026):** publicación de T1.2.
+  - **M446:** el commit local se detuvo antes del stage, porque el plan,
+    `prompts.md`, el ticket y el índice de GL-04 mezclaban T1.2 y T1.3.
+  - **M447 (opción B):** commit local `d91cd05`, solo de T1.2, con
+    versiones redactadas de esos cuatro documentos.
+  - **M448 a M451:** auditoría de solo lectura, propuesta de amend, revisión
+    del diff staged y amend con M447 y sus índices, que dejó el commit
+    `5ff4380c51150e40126f7cceea0f2ff5db0efa7c`.
+  - **M452:** push fast-forward con la cuenta `pablo-wpify`, y el CI
+    [46270637774](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46270637774) en `success`, con 568 ejemplos y 0 fallas.
+  - **M453:** registros y evidencia de la tarea 4.1.
+  - **Pendiente:** 4.2 (archivo), y 4.3 y 4.4 (producción), cada uno con
+    su autorización.
+- **M454 (29/11/2026):** Pablo autorizó archivar el cambio en local.
+  - **Archivo:** `openspec archive --yes` lo movió a
+    `openspec/changes/archive/2026-11-29-gl-04-invitaciones-cuentas`.
+  - **Specs principales:**
+    - spec nueva `account-invitations`, con 14 requisitos;
+    - deltas aplicados a `authentication`, `authorization`,
+      `development-sample-data`, `people-browsing` y `user-accounts`.
+  - **«Purpose»:** se reemplazó el provisorio de `account-invitations` y
+    se actualizó el de `user-accounts`, que decía que las cuentas solo las
+    crean procedimientos internos.
+  - **Validación:** `openspec validate --all --strict`, 23 de 23.
+  - **Tareas abiertas:** la 4.3 y la 4.4, de producción. El archivo no
+    depende de ellas, y el plan y el ticket siguen su seguimiento.
+  - **Pendiente de revisar:** el cambio de T1.3
+    (`gl-04-administracion-personas-asignaciones`) todavía enlaza la ruta
+    anterior de este cambio. No se modificó por estar fuera del alcance.
+  - Sin commit ni push.

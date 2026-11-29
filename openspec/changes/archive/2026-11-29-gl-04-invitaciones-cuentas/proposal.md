@@ -4,7 +4,8 @@
 > Pablo decidió P-64 a P-73 (`docs/plan-entrega-final.md`, sección 5.6).
 > En M440 se sumaron dos dependencias de decisiones de T1.3: la
 > atribución de cada invitación y el enlace «Administración». Implementado
-> en local en M442, sin commit, despliegue ni archivo (diseño, «Registro»). Es la tarea T1.2
+> en local en M442, publicado en `5ff4380` (M452) y archivado el
+> 29/11/2026 (M454), sin despliegue (diseño, «Registro»). Es la tarea T1.2
 > del Anexo G dentro de GL-04; T1.3 tiene su propio cambio,
 > `gl-04-administracion-personas-asignaciones`.
 

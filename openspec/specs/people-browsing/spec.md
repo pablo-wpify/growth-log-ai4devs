@@ -10,8 +10,10 @@ fuera del alcance, de solo lectura y sin funciones que todavía no existen.
 ### Requirement: Navegación con sesión
 Toda página con sesión SHALL mostrar una cabecera con el nombre de la
 aplicación, el enlace «Personas», el nombre de la cuenta y la acción
-«Cerrar sesión». Las páginas sin sesión MUST NOT mostrarla. Tras iniciar
-sesión, la página de inicio SHALL ser el listado «Personas».
+«Cerrar sesión». Solo para una cuenta administradora activa, la cabecera
+SHALL mostrar además el enlace «Administración», que lleva al listado de
+cuentas. Las páginas sin sesión MUST NOT mostrarla. Tras iniciar sesión,
+la página de inicio SHALL ser el listado «Personas».
 
 #### Scenario: Después de iniciar sesión
 - **WHEN** una cuenta activa inicia sesión
@@ -20,6 +22,14 @@ sesión, la página de inicio SHALL ser el listado «Personas».
 #### Scenario: Página de inicio de sesión
 - **WHEN** se pide el formulario de inicio de sesión sin sesión
 - **THEN** la página no muestra la cabecera de navegación
+
+#### Scenario: Cabecera de una administradora
+- **WHEN** una administradora abre «Personas» y sigue el enlace «Administración»
+- **THEN** la cabecera muestra «Personas», «Administración», su nombre y «Cerrar sesión», y el enlace lleva al listado de cuentas
+
+#### Scenario: Cabecera de un líder
+- **WHEN** un líder sin rol de administrador abre «Personas»
+- **THEN** la cabecera no muestra «Administración»
 
 ### Requirement: Listado de personas asignadas
 El listado «Personas» SHALL mostrar exactamente las personas del alcance de
@@ -103,10 +113,9 @@ El listado «Personas» MUST NOT ofrecer formularios ni acciones salvo
 «Cerrar sesión», la búsqueda, el filtro, el orden, «Limpiar filtros» y
 «Registrar la primera». La ficha MUST NOT ofrecer más acciones que
 «Cerrar sesión», «Captura rápida», «+ Feedback» con su formulario y los
-enlaces de la cronología a las entradas propias. Los accesos de registro
-siguen la spec `feedback-capture`. Ninguna de las dos MUST anunciar
-funciones inexistentes: administración, compartir, filtros de entradas o
-feed.
+enlaces de la cronología a las entradas propias. El enlace
+«Administración» de la cabecera se rige por «Navegación con sesión».
+Ninguna de las dos MUST anunciar compartir, filtros de entradas ni feed.
 
 #### Scenario: Acciones disponibles
 - **WHEN** un líder abre el listado «Personas»
