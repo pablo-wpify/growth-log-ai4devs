@@ -354,6 +354,8 @@ Detalle en el
    - **M454:** archivado en
      `openspec/changes/archive/2026-11-29-gl-04-invitaciones-cuentas`, con
      los deltas aplicados a las specs principales (tarea 4.2).
+   - **M455 y M456:** commit del archivo `4cad893`, publicado. CI [46278607769](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46278607769)
+     en verde.
      **Pendiente:** producción (4.3 y 4.4), cada paso con su autorización.
    - **Producción:** no se despliega hasta resolver ADR-8 (P-71) y
      revisar los logs del proxy de Render (P-70). Mientras tanto,

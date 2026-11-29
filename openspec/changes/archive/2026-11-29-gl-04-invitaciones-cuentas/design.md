@@ -938,3 +938,7 @@ cambiar los datos de T1.2. Falta la autorización para implementar (tarea
     (`gl-04-administracion-personas-asignaciones`) todavía enlaza la ruta
     anterior de este cambio. No se modificó por estar fuera del alcance.
   - Sin commit ni push.
+- **M455 a M457 (29/11/2026):** commit del archivo `4cad89382f3b5106b851e8b1d259a48019f98e9d`, solo de T1.2,
+  publicado con push fast-forward con la cuenta `pablo-wpify`. CI [46278607769](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46278607769) en
+  `success`: lint, scan_js, scan_ruby y test, con 568 ejemplos y 0 fallas.
+  Siguen pendientes 4.3 y 4.4.

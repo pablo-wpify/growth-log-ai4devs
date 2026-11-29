@@ -28,6 +28,8 @@
 | M453 | 2026-11-29 14:33:51 | documentación: registros y tarea 4.1 | [Documentación del commit publicado de T1.2](M453-2026-11-29-documentacion-cierre-t1-2.md) |
 | M454 | 2026-11-29 14:37:00 | archivo del cambio (tarea 4.2) | [Archivo local de T1.2](M454-2026-11-29-archivo-t1-2.md) |
 | M455 | 2026-11-29 14:50:01 | publicación: commit local del archivo | [Commit local del archivo de T1.2](M455-2026-11-29-commit-archivo-t1-2.md) |
+| M456 | 2026-11-29 15:28:18 | publicación: push y CI remoto | [Push del archivo de T1.2 y CI](M456-2026-11-29-push-ci-archivo-t1-2.md) |
+| M457 | 2026-11-29 15:53:40 | documentación: registro y evidencia | [Registro del push del archivo de T1.2](M457-2026-11-29-registro-push-archivo-t1-2.md) |
 
 GL-04 es el ID reservado desde la entrega 2 para la administración. Este
 índice registra los pedidos de su tarea T1.2 (invitaciones y alta de
