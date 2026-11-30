@@ -358,6 +358,11 @@ Detalle en el
      en verde.
    - **M458 a M461:** commit `d5e2f1d` con el registro de esa
      publicación, publicado. CI [46327206154](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46327206154) en verde.
+   - **M462 a M470:** commit `98e271b` con el registro de M458 a M461,
+     publicado. Su CI [46400665062](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46400665062) falló solo en scan_ruby, por
+     GHSA-pf93-24xc-xgxc en `websocket-driver` 0.8.2.
+   - **M471 a M476:** `Gemfile.lock` con `websocket-driver` 0.9.1 y
+     `websocket-extensions` 0.2.0, commit `68f0ac1`, publicado. CI [46404392451](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46404392451) en verde.
      **Pendiente:** producción (4.3 y 4.4), cada paso con su autorización.
    - **Producción:** no se despliega hasta resolver ADR-8 (P-71) y
      revisar los logs del proxy de Render (P-70). Mientras tanto,

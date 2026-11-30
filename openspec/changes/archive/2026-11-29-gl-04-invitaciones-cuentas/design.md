@@ -947,3 +947,23 @@ cambiar los datos de T1.2. Falta la autorización para implementar (tarea
   armado con la opción B; publicado con push fast-forward con la cuenta
   `pablo-wpify`. CI [46327206154](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46327206154) en `success`: lint, scan_js, scan_ruby y
   test, con 568 ejemplos y 0 fallas. Siguen pendientes 4.3 y 4.4.
+- **M462 a M476 (30/11/2026):**
+  - **Registro de M458 a M461:** commit
+    `98e271bebc3c515871af98af941ac92862bf7aa5`, solo de T1.2 y armado con
+    la opción B, publicado con push fast-forward. El CI [46400665062](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46400665062) terminó
+    en `failure` solo por scan_ruby: GHSA-pf93-24xc-xgxc, crítico, en
+    `websocket-driver` 0.8.2, publicado en la base de avisos ese día. lint,
+    scan_js y test pasaron, con 568 ejemplos y 0 fallas.
+  - **Corrección, como cambio separado:** solo `Gemfile.lock`, con
+    `websocket-driver` 0.8.2 → 0.9.1 y `websocket-extensions` 0.1.5 →
+    0.2.0, el mínimo que exige la 0.9.1 (Pablo eligió 0.2.0 sobre la 0.3.0
+    que propuso Bundler). Los checksums se verificaron contra rubygems.org.
+  - **Local:** `bin/bundler-audit update` con la base de avisos en
+    `c31890ba65ef0ee6d07c6606fba3ffe83a676cf3` (1414 avisos) y `bin/ci`
+    en código 0: auditoría sin vulnerabilidades, Brakeman con 0
+    advertencias y 568 ejemplos sin fallas.
+  - **Remoto:** commit `68f0ac1b4a35bc71ea914480bbae851abae3e79d`,
+    publicado con push fast-forward. CI [46404392451](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46404392451) en `success`: lint,
+    scan_ruby, scan_js y test.
+  - Siguen pendientes 4.3 y 4.4, bloqueadas por ADR-8 y por la revisión
+    de los logs del proxy de Render.

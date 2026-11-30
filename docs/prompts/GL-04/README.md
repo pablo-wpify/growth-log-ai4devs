@@ -34,6 +34,21 @@
 | M459 | 2026-11-29 16:26:26 | revisión de solo lectura | [Diff staged de prompts.md](M459-2026-11-29-diff-staged-prompts.md) |
 | M460 | 2026-11-29 22:17:11 | publicación: commit local | [Commit local del registro del push](M460-2026-11-29-commit-registro-push.md) |
 | M461 | 2026-11-30 00:09:22 | publicación: push y CI remoto | [Push del registro y CI](M461-2026-11-30-push-ci-registro-push.md) |
+| M462 | 2026-11-30 09:31:46 | documentación: registro y evidencia | [Registro de M458 a M461](M462-2026-11-30-registro-m458-m461.md) |
+| M463 | 2026-11-30 09:35:29 | publicación: preparación del stage | [Candidato de commit del registro de M458 a M461](M463-2026-11-30-candidato-commit-m458-m461.md) |
+| M464 | 2026-11-30 09:43:50 | documentación: informe de revisión | [Informe del candidato en Descargas](M464-2026-11-30-informe-descargas.md) |
+| M465 | 2026-11-30 09:57:43 | documentación: corrección de registros | [Referencia a M462 en M458 a M461](M465-2026-11-30-referencia-m462.md) |
+| M466 | 2026-11-30 10:00:22 | documentación: corrección de registros | [Ajuste de línea en M458](M466-2026-11-30-ajuste-linea-m458.md) |
+| M467 | 2026-11-30 10:24:56 | revisión de solo lectura | [Verificación del informe para revisión externa](M467-2026-11-30-verificacion-informe-revision.md) |
+| M468 | 2026-11-30 10:26:31 | revisión: conformidad del candidato | [Conformidad con el candidato](M468-2026-11-30-go-candidato.md) |
+| M469 | 2026-11-30 10:27:18 | publicación: commit local | [Commit local del registro de M458 a M461](M469-2026-11-30-commit-registro-publicacion.md) |
+| M470 | 2026-11-30 10:30:20 | publicación: push y CI remoto | [Push del registro y CI con scan_ruby en rojo](M470-2026-11-30-push-ci-fallido-scan-ruby.md) |
+| M471 | 2026-11-30 10:42:46 | mantenimiento: dependencia con aviso de seguridad | [Actualización de websocket-driver](M471-2026-11-30-actualizacion-websocket-driver.md) |
+| M472 | 2026-11-30 10:47:22 | mantenimiento: decisión sobre la dependencia | [websocket-extensions 0.2.0](M472-2026-11-30-websocket-extensions-0-2-0.md) |
+| M473 | 2026-11-30 10:49:15 | mantenimiento: verificación local | [Auditoría y bin/ci con websocket-driver 0.9.1](M473-2026-11-30-bundler-audit-bin-ci.md) |
+| M474 | 2026-11-30 10:52:10 | publicación: preparación del stage | [Candidato de commit de Gemfile.lock](M474-2026-11-30-candidato-commit-gemfile-lock.md) |
+| M475 | 2026-11-30 10:53:22 | publicación: commit local | [Commit local de websocket-driver 0.9.1](M475-2026-11-30-commit-websocket-driver.md) |
+| M476 | 2026-11-30 10:54:38 | publicación: push y CI remoto | [Push de websocket-driver 0.9.1 y CI](M476-2026-11-30-push-ci-websocket-driver.md) |
 
 GL-04 es el ID reservado desde la entrega 2 para la administración. Este
 índice registra los pedidos de su tarea T1.2 (invitaciones y alta de
