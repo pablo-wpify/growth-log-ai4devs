@@ -52,6 +52,11 @@
 | M477 | 2026-11-30 10:59:06 | documentación: registro y evidencia | [Registro de M462 a M476](M477-2026-11-30-registro-m462-m476.md) |
 | M478 | 2026-11-30 11:44:46 | publicación: commit local | [Commit local del registro de M462 a M476](M478-2026-11-30-commit-registro-m462-m476.md) |
 | M479 | 2026-11-30 11:47:30 | publicación: push y CI remoto | [Push del registro de M462 a M476 y CI](M479-2026-11-30-push-ci-registro-m462-m476.md) |
+| M480 | 2026-11-30 11:57:17 | documentación: registro y evidencia | [Registro de M477 a M479](M480-2026-11-30-registro-m477-m479.md) |
+| M481 | 2026-11-30 12:16:31 | validación de solo lectura | [Validación de OpenSpec](M481-2026-11-30-validacion-openspec.md) |
+| M482 | 2026-11-30 12:23:19 | publicación: commit local | [Commit local del registro de M477 a M479](M482-2026-11-30-commit-registro-m477-m479.md) |
+| M483 | 2026-11-30 12:24:20 | publicación: push y CI remoto | [Push del registro de M477 a M479 y CI](M483-2026-11-30-push-ci-registro-m477-m479.md) |
+| M484 | 2026-11-30 12:28:26 | publicación: pedido duplicado, sin ejecutar | [Pedido de push duplicado, no ejecutado](M484-2026-11-30-push-duplicado-no-ejecutado.md) |
 
 GL-04 es el ID reservado desde la entrega 2 para la administración. Este
 índice registra los pedidos de su tarea T1.2 (invitaciones y alta de
