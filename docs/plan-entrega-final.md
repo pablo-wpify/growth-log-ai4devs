@@ -356,6 +356,8 @@ Detalle en el
      los deltas aplicados a las specs principales (tarea 4.2).
    - **M455 y M456:** commit del archivo `4cad893`, publicado. CI [46278607769](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46278607769)
      en verde.
+   - **M458 a M461:** commit `d5e2f1d` con el registro de esa
+     publicación, publicado. CI [46327206154](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46327206154) en verde.
      **Pendiente:** producción (4.3 y 4.4), cada paso con su autorización.
    - **Producción:** no se despliega hasta resolver ADR-8 (P-71) y
      revisar los logs del proxy de Render (P-70). Mientras tanto,

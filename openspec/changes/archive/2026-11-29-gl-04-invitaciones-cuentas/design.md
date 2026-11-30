@@ -942,3 +942,8 @@ cambiar los datos de T1.2. Falta la autorización para implementar (tarea
   publicado con push fast-forward con la cuenta `pablo-wpify`. CI [46278607769](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46278607769) en
   `success`: lint, scan_js, scan_ruby y test, con 568 ejemplos y 0 fallas.
   Siguen pendientes 4.3 y 4.4.
+- **M458 a M461 (29 y 30/11/2026):** commit del registro de esa
+  publicación, `d5e2f1d3b3b49b2a66f42b94e75df15299786dfe`, solo de T1.2 y
+  armado con la opción B; publicado con push fast-forward con la cuenta
+  `pablo-wpify`. CI [46327206154](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46327206154) en `success`: lint, scan_js, scan_ruby y
+  test, con 568 ejemplos y 0 fallas. Siguen pendientes 4.3 y 4.4.

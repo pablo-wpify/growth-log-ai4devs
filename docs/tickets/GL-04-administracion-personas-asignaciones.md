@@ -162,7 +162,8 @@ Son los escenarios de los deltas del cambio:
 - **Archivado (M454, 29/11/2026):** en
   `openspec/changes/archive/2026-11-29-gl-04-invitaciones-cuentas`, con los
   deltas aplicados a las specs principales. Commit `4cad893`, publicado
-  con el CI remoto en verde (M455 y M456).
+  con el CI remoto en verde (M455 y M456). Su registro, en el commit
+  `d5e2f1d`, también publicado con el CI remoto en verde (M460 y M461).
 - **Pendiente:** producción (4.3 y 4.4), bloqueada por ADR-8 y por la
   revisión de los logs del proxy de Render.
 - **Correcciones de M443:**
