@@ -368,6 +368,9 @@ Detalle en el
    - **M480 a M484:** commit `68f6716` con el registro de M477 a M479,
      publicado. CI [46418350222](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46418350222) en verde. M484 repitió el
      pedido de push y no se ejecutó.
+   - **M485 a M490:** commit `498f50c` con el registro de M480 a M484,
+     publicado. CI [46488327322](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46488327322) en verde. M485 se detuvo por la
+     numeración y M488 no se ejecutó, sin autorización explícita.
      **Pendiente:** producción (4.3 y 4.4), cada paso con su autorización.
    - **Producción:** no se despliega hasta resolver ADR-8 (P-71) y
      revisar los logs del proxy de Render (P-70). Mientras tanto,

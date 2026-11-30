@@ -57,6 +57,12 @@
 | M482 | 2026-11-30 12:23:19 | publicación: commit local | [Commit local del registro de M477 a M479](M482-2026-11-30-commit-registro-m477-m479.md) |
 | M483 | 2026-11-30 12:24:20 | publicación: push y CI remoto | [Push del registro de M477 a M479 y CI](M483-2026-11-30-push-ci-registro-m477-m479.md) |
 | M484 | 2026-11-30 12:28:26 | publicación: pedido duplicado, sin ejecutar | [Pedido de push duplicado, no ejecutado](M484-2026-11-30-push-duplicado-no-ejecutado.md) |
+| M485 | 2026-11-30 12:42:26 | revisión: numeración, detenida sin ediciones | [Registrar el push de 68f6716 como M480, detenido](M485-2026-11-30-numeracion-push-m483.md) |
+| M486 | 2026-11-30 12:47:07 | documentación: registro y evidencia | [Registro de M480 a M484](M486-2026-11-30-registro-m480-m484.md) |
+| M487 | 2026-11-30 16:47:46 | documentación: informe de revisión | [Diff staged en Descargas](M487-2026-11-30-diff-descargas.md) |
+| M488 | 2026-11-30 16:57:52 | publicación: mensaje de commit, sin ejecutar | [Mensaje de commit sin autorización explícita](M488-2026-11-30-mensaje-commit-sin-autorizacion.md) |
+| M489 | 2026-11-30 16:58:32 | publicación: commit local | [Commit local del registro de M480 a M484](M489-2026-11-30-commit-registro-m480-m484.md) |
+| M490 | 2026-11-30 18:48:11 | publicación: push y CI remoto | [Push del registro de M480 a M484 y CI](M490-2026-11-30-push-ci-registro-m480-m484.md) |
 
 GL-04 es el ID reservado desde la entrega 2 para la administración. Este
 índice registra los pedidos de su tarea T1.2 (invitaciones y alta de

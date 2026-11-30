@@ -981,3 +981,13 @@ cambiar los datos de T1.2. Falta la autorización para implementar (tarea
   scan_ruby, scan_js y test, con 568 ejemplos y 0 fallas. M484 repitió el
   pedido de push y no se ejecutó, porque la rama ya estaba sincronizada.
   Siguen pendientes 4.3 y 4.4.
+- **M485 a M490 (30/11/2026):** M485 pidió registrar el push de M483
+  como M480 y se detuvo sin ediciones, porque rompía la numeración por
+  posición; M486 registró M480 a M484. Commit del registro,
+  `498f50c62212f2ece277bb368af8639918163759`, con padre `68f6716`, solo de
+  T1.2 y armado con la opción B (M489); M488, con solo el mensaje de
+  commit, no se ejecutó sin autorización explícita. Publicado con push
+  fast-forward con la cuenta `pablo-wpify` (M490). CI [46488327322](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46488327322) en `success`: lint,
+  scan_ruby, scan_js y test, con 568 ejemplos y 0 fallas. Siguen
+  pendientes 4.3 y 4.4, bloqueadas por ADR-8 y por la revisión de los
+  logs del proxy de Render.
