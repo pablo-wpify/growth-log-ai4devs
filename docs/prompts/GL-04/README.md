@@ -49,6 +49,9 @@
 | M474 | 2026-11-30 10:52:10 | publicación: preparación del stage | [Candidato de commit de Gemfile.lock](M474-2026-11-30-candidato-commit-gemfile-lock.md) |
 | M475 | 2026-11-30 10:53:22 | publicación: commit local | [Commit local de websocket-driver 0.9.1](M475-2026-11-30-commit-websocket-driver.md) |
 | M476 | 2026-11-30 10:54:38 | publicación: push y CI remoto | [Push de websocket-driver 0.9.1 y CI](M476-2026-11-30-push-ci-websocket-driver.md) |
+| M477 | 2026-11-30 10:59:06 | documentación: registro y evidencia | [Registro de M462 a M476](M477-2026-11-30-registro-m462-m476.md) |
+| M478 | 2026-11-30 11:44:46 | publicación: commit local | [Commit local del registro de M462 a M476](M478-2026-11-30-commit-registro-m462-m476.md) |
+| M479 | 2026-11-30 11:47:30 | publicación: push y CI remoto | [Push del registro de M462 a M476 y CI](M479-2026-11-30-push-ci-registro-m462-m476.md) |
 
 GL-04 es el ID reservado desde la entrega 2 para la administración. Este
 índice registra los pedidos de su tarea T1.2 (invitaciones y alta de

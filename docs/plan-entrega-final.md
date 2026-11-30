@@ -363,6 +363,8 @@ Detalle en el
      GHSA-pf93-24xc-xgxc en `websocket-driver` 0.8.2.
    - **M471 a M476:** `Gemfile.lock` con `websocket-driver` 0.9.1 y
      `websocket-extensions` 0.2.0, commit `68f0ac1`, publicado. CI [46404392451](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46404392451) en verde.
+   - **M477 a M479:** commit `83ec26b` con el registro de M462 a M476,
+     publicado. CI [46412578112](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46412578112) en verde.
      **Pendiente:** producción (4.3 y 4.4), cada paso con su autorización.
    - **Producción:** no se despliega hasta resolver ADR-8 (P-71) y
      revisar los logs del proxy de Render (P-70). Mientras tanto,

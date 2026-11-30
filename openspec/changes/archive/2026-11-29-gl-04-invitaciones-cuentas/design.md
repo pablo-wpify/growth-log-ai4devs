@@ -967,3 +967,10 @@ cambiar los datos de T1.2. Falta la autorización para implementar (tarea
     scan_ruby, scan_js y test.
   - Siguen pendientes 4.3 y 4.4, bloqueadas por ADR-8 y por la revisión
     de los logs del proxy de Render.
+- **M477 a M479 (30/11/2026):** commit del registro de M462 a M476,
+  `83ec26bd15c70f0108478beccfac8ba7a04be467`, con padre `68f0ac1`, solo de
+  T1.2 y armado con la opción B; publicado con push fast-forward con la
+  cuenta `pablo-wpify`. CI [46412578112](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46412578112) en `success`: lint, scan_ruby,
+  scan_js y test, con 568 ejemplos y 0 fallas. Siguen pendientes 4.3 y
+  4.4, bloqueadas por ADR-8 y por la revisión de los logs del proxy de
+  Render.

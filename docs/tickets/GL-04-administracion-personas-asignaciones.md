@@ -166,7 +166,9 @@ Son los escenarios de los deltas del cambio:
   `d5e2f1d`, también publicado con el CI remoto en verde (M460 y M461).
   El commit siguiente, `98e271b`, tuvo el CI en rojo por un aviso nuevo
   de `websocket-driver` 0.8.2; con la 0.9.1 en `Gemfile.lock` (commit
-  `68f0ac1`) volvió a verde (M462 a M476).
+  `68f0ac1`) volvió a verde (M462 a M476). El registro de esa
+  corrección, commit `83ec26b`, también se publicó con el CI en verde
+  (M477 a M479).
 - **Pendiente:** producción (4.3 y 4.4), bloqueada por ADR-8 y por la
   revisión de los logs del proxy de Render.
 - **Correcciones de M443:**
