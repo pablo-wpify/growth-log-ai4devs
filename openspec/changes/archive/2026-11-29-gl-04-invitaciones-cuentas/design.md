@@ -991,3 +991,19 @@ cambiar los datos de T1.2. Falta la autorización para implementar (tarea
   scan_ruby, scan_js y test, con 568 ejemplos y 0 fallas. Siguen
   pendientes 4.3 y 4.4, bloqueadas por ADR-8 y por la revisión de los
   logs del proxy de Render.
+- **M491 a M495 (30/11/2026):** registro de M485 a M490 (M491; M492
+  repitió el pedido y no se rehízo). Commit
+  `be1fad882b5e11f5af66aeed9f41b150e6576156`, con padre `498f50c`, solo de
+  T1.2 y armado con la opción B (M493), publicado con push fast-forward con
+  la cuenta `pablo-wpify` (M494). CI [46494435898](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46494435898): el intento 1 terminó en
+  `failure` en test por `spec/system/account_invitations_spec.rb:47`
+  («Node with given id does not belong to the document»), con un commit
+  que solo cambia documentación. El intento 2 lo inició a las 19:25:53
+  UTC el asistente de la conversación de acompañamiento (ChatGPT),
+  mediante su integración de GitHub, con `pablo-wpify` como
+  `triggering_actor`; no fue un comando de Claude Code. Terminó en
+  `success`: lint, scan_ruby, scan_js y test, con 568 ejemplos y 0
+  fallas. Después, con la opción 1 elegida (M495), Claude Code corrió
+  `gh run rerun --failed`, que no lanzó otra ejecución porque el intento
+  2 ya existía. Siguen pendientes 4.3 y 4.4, bloqueadas por ADR-8 y por
+  la revisión de los logs del proxy de Render.

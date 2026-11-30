@@ -170,6 +170,8 @@ Son los escenarios de los deltas del cambio:
   corrección, commit `83ec26b`, también se publicó con el CI en verde
   (M477 a M479). Su propio registro, commit `68f6716`, también (M480 a
   M484). El de ese registro, commit `498f50c`, también (M485 a M490).
+  El siguiente, commit `be1fad8`, también, con el CI en verde en el
+  segundo intento (M491 a M495).
 - **Pendiente:** producción (4.3 y 4.4), bloqueada por ADR-8 y por la
   revisión de los logs del proxy de Render.
 - **Correcciones de M443:**

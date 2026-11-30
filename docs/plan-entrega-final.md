@@ -371,6 +371,10 @@ Detalle en el
    - **M485 a M490:** commit `498f50c` con el registro de M480 a M484,
      publicado. CI [46488327322](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46488327322) en verde. M485 se detuvo por la
      numeración y M488 no se ejecutó, sin autorización explícita.
+   - **M491 a M495:** commit `be1fad8` con el registro de M485 a M490,
+     publicado. CI [46494435898](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46494435898): el intento 1 falló en una prueba
+     de sistema intermitente; el intento 2, iniciado por el asistente de
+     ChatGPT con su integración de GitHub, en verde. M492 repitió M491.
      **Pendiente:** producción (4.3 y 4.4), cada paso con su autorización.
    - **Producción:** no se despliega hasta resolver ADR-8 (P-71) y
      revisar los logs del proxy de Render (P-70). Mientras tanto,

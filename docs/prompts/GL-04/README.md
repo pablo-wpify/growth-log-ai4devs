@@ -63,6 +63,11 @@
 | M488 | 2026-11-30 16:57:52 | publicación: mensaje de commit, sin ejecutar | [Mensaje de commit sin autorización explícita](M488-2026-11-30-mensaje-commit-sin-autorizacion.md) |
 | M489 | 2026-11-30 16:58:32 | publicación: commit local | [Commit local del registro de M480 a M484](M489-2026-11-30-commit-registro-m480-m484.md) |
 | M490 | 2026-11-30 18:48:11 | publicación: push y CI remoto | [Push del registro de M480 a M484 y CI](M490-2026-11-30-push-ci-registro-m480-m484.md) |
+| M491 | 2026-11-30 18:54:58 | documentación: registro y evidencia | [Registro de M485 a M490](M491-2026-11-30-registro-m485-m490.md) |
+| M492 | 2026-11-30 19:00:38 | documentación: pedido repetido, sin rehacer | [Pedido de registro de M485 a M490, repetido](M492-2026-11-30-registro-m485-m490-repetido.md) |
+| M493 | 2026-11-30 19:12:28 | publicación: commit local | [Commit local del registro de M485 a M490](M493-2026-11-30-commit-registro-m485-m490.md) |
+| M494 | 2026-11-30 19:21:52 | publicación: push y CI remoto | [Push del registro de M485 a M490 y CI](M494-2026-11-30-push-ci-registro-m485-m490.md) |
+| M495 | 2026-11-30 19:51:12 | publicación: reintento del CI | [Elección de volver a correr el job fallido](M495-2026-11-30-rerun-ci-opcion-1.md) |
 
 GL-04 es el ID reservado desde la entrega 2 para la administración. Este
 índice registra los pedidos de su tarea T1.2 (invitaciones y alta de
