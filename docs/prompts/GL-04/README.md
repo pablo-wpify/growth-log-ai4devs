@@ -68,6 +68,13 @@
 | M493 | 2026-11-30 19:12:28 | publicación: commit local | [Commit local del registro de M485 a M490](M493-2026-11-30-commit-registro-m485-m490.md) |
 | M494 | 2026-11-30 19:21:52 | publicación: push y CI remoto | [Push del registro de M485 a M490 y CI](M494-2026-11-30-push-ci-registro-m485-m490.md) |
 | M495 | 2026-11-30 19:51:12 | publicación: reintento del CI | [Elección de volver a correr el job fallido](M495-2026-11-30-rerun-ci-opcion-1.md) |
+| M496 | 2026-11-30 20:00:55 | revisión: atribución, detenida sin ediciones | [Registro desde M491 con la atribución invertida, detenido](M496-2026-11-30-atribucion-reintento-detenida.md) |
+| M497 | 2026-11-30 20:04:25 | revisión: atribución, detenida sin ediciones | [Atribución del intento 2 a Claude Code, detenida](M497-2026-11-30-atribucion-asistente-detenida.md) |
+| M498 | 2026-11-30 20:09:04 | documentación: registro y evidencia | [Candidato de registro de M491 a M495](M498-2026-11-30-candidato-m491-m495.md) |
+| M499 | 2026-11-30 22:34:20 | revisión: atribución, detenida sin ediciones | [Corrección de la atribución a Claude Code, detenida](M499-2026-11-30-correccion-atribucion-detenida.md) |
+| M500 | 2026-11-30 22:53:55 | documentación: corrección de registros | [Atribución del intento 2 al asistente de ChatGPT](M500-2026-11-30-atribucion-chatgpt.md) |
+| M501 | 2026-11-30 22:59:32 | publicación: commit local | [Commit local del registro de M491 a M495](M501-2026-11-30-commit-registro-m491-m495.md) |
+| M502 | 2026-11-30 23:01:15 | publicación: push y CI remoto | [Push del registro de M491 a M495 y CI](M502-2026-11-30-push-ci-registro-m491-m495.md) |
 
 GL-04 es el ID reservado desde la entrega 2 para la administración. Este
 índice registra los pedidos de su tarea T1.2 (invitaciones y alta de

@@ -375,6 +375,9 @@ Detalle en el
      publicado. CI [46494435898](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46494435898): el intento 1 falló en una prueba
      de sistema intermitente; el intento 2, iniciado por el asistente de
      ChatGPT con su integración de GitHub, en verde. M492 repitió M491.
+   - **M496 a M502:** commit `e8b272e` con el registro de M491 a M495,
+     publicado. CI [46532779595](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46532779595) en verde. M496, M497 y M499 se
+     detuvieron por la atribución del intento 2, resuelta en M500.
      **Pendiente:** producción (4.3 y 4.4), cada paso con su autorización.
    - **Producción:** no se despliega hasta resolver ADR-8 (P-71) y
      revisar los logs del proxy de Render (P-70). Mientras tanto,

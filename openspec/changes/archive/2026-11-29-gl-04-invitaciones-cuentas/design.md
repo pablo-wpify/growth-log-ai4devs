@@ -1007,3 +1007,17 @@ cambiar los datos de T1.2. Falta la autorización para implementar (tarea
   `gh run rerun --failed`, que no lanzó otra ejecución porque el intento
   2 ya existía. Siguen pendientes 4.3 y 4.4, bloqueadas por ADR-8 y por
   la revisión de los logs del proxy de Render.
+- **M496 a M502 (30/11/2026):** tres pedidos atribuían el intento 2 del
+  CI 46494435898 a Claude Code o el `gh run rerun` al usuario, en contra
+  de la transcripción y de la API de GitHub; se detuvieron sin ediciones
+  (M496, M497 y M499). Candidato de M491 a M495 (M498), con la atribución
+  al asistente de la conversación de acompañamiento (ChatGPT), mediante
+  su integración de GitHub, elegida por Pablo (M500). Commit
+  `e8b272eb12ab409ee15601d0fe34318653299496`, con padre `be1fad8`, solo de
+  T1.2 y armado con la opción B (M501), publicado con push fast-forward
+  con la cuenta `pablo-wpify` (M502). Antes del push, unas copias de
+  referencia desactualizadas marcaron diferencias; se comprobó que eran
+  la corrección de M500. CI [46532779595](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46532779595) en `success` al primer
+  intento: lint, scan_ruby, scan_js y test, con 568 ejemplos y 0 fallas.
+  Siguen pendientes 4.3 y 4.4, bloqueadas por ADR-8 y por la revisión de
+  los logs del proxy de Render.
