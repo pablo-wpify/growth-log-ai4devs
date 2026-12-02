@@ -45,5 +45,5 @@ El trabajo tiene dos fases:
 
 Cada paso necesita la autorización explícita de Pablo.
 
-- [ ] 4.1 Commit, push y CI remoto, con enlace y SHA
-- [ ] 4.2 Archivo del cambio con los deltas aplicados a las specs principales y `openspec validate --all --strict`
+- [x] 4.1 Commit, push y CI remoto, con enlace y SHA. Evidencia: 02/12/2026: commit `32a48fe40522d9eedb498ee6c44a271580c1dc38` publicado en `feature/entrega-final-pp`, con el SHA remoto verificado. El run `46890045293` del workflow `CI`, disparado por el evento `push`, corresponde a ese SHA y terminó `completed` con conclusión `success`; los jobs `lint`, `scan_ruby`, `scan_js` y `test` terminaron en `success`: https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46890045293. Ver el diseño, «Registro», 02/12/2026
+- [x] 4.2 Archivo del cambio con los deltas aplicados a las specs principales y `openspec validate --all --strict`. Evidencia: 02/12/2026: `openspec archive` en código 0, archivado en `openspec/changes/archive/2026-12-02-gl-04-administracion-personas-asignaciones/`; deltas aplicados a `assignments`, `authorization`, `people` y `people-browsing`, y `people-administration` creada, con su «Purpose» redactado en lugar del provisorio. `openspec validate --all --strict`: 23 de 23, código 0

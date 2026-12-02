@@ -8,9 +8,10 @@ independiente de sus asignaciones y de las cuentas de sus líderes.
 
 ### Requirement: Persona acompañada
 La aplicación SHALL registrar cada persona acompañada con un nombre
-obligatorio y, de forma opcional, su rol y su equipo. En este cambio las
-personas solo se crean por procedimientos internos; no hay interfaz para
-crearlas ni editarlas.
+obligatorio y, de forma opcional, su rol y su equipo. Una administradora
+SHALL poder crearlas y editarlas desde la vista de administración, según
+la spec `people-administration`. El equipo SHALL ser un texto libre de la
+persona, no una entidad propia.
 
 #### Scenario: Persona sin nombre
 - **WHEN** se intenta guardar una persona sin nombre

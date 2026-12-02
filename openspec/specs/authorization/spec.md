@@ -89,9 +89,10 @@ inexistente, sin incluir datos del recurso pedido.
 ### Requirement: Acceso de un líder a una persona
 La aplicación SHALL dar acceso a una persona solo a una cuenta que tenga
 una asignación activa con ella, y solo si la persona está activa. El rol de
-administrador MUST NOT dar acceso a ninguna persona. El alcance de personas
-de una cuenta MUST contener exactamente las personas a las que tiene
-acceso.
+administrador MUST NOT dar acceso a la ficha de ninguna persona ni a sus
+entradas; la vista de administración se rige por sus propios requisitos.
+El alcance de personas de una cuenta MUST contener exactamente las personas
+a las que tiene acceso.
 
 #### Scenario: Líder con asignación activa
 - **WHEN** una cuenta con una asignación activa con una persona activa consulta esa persona
@@ -221,3 +222,41 @@ cumplir el requisito «Lecturas agregadas con el alcance de entradas».
 #### Scenario: Orden y acceso del listado desde el alcance
 - **WHEN** un líder tiene una entrada lista propia sobre una persona B y solo un borrador propio sobre una persona A, otro líder asignado a A tiene sobre ella una entrada lista con una fecha del hecho posterior a la de la entrada propia sobre B, y el primero abre «Personas» y elige «Hechos más recientes»
 - **THEN** B queda antes que A, y A no muestra «Último hecho» ni «Registrar la primera»: la entrada del otro líder no influye en el orden ni en la fecha, y el borrador propio impide mostrar «Registrar la primera»
+
+### Requirement: Vista de administración solo para administradoras
+Las acciones de la vista de administración SHALL permitirse solo a cuentas
+administradoras activas, sin depender de sus asignaciones. A cualquier otra
+cuenta MUST responder con 404, igual que ante un recurso inexistente,
+también por URL directa, y las acciones que escriben MUST NOT cambiar
+ningún dato.
+
+#### Scenario: Líder por URL directa
+- **WHEN** un líder sin rol de administrador pide por URL directa la administración de personas, el formulario de una persona nueva o la ficha de administración de una persona que tiene asignada
+- **THEN** cada respuesta es 404, igual que ante un recurso inexistente
+
+#### Scenario: Líder que intenta escribir
+- **WHEN** un líder sin rol de administrador envía crear o editar una persona, asignar un líder o terminar una asignación
+- **THEN** la respuesta es 404 y no cambia ninguna persona ni asignación
+
+#### Scenario: Administradora sin asignaciones
+- **WHEN** una administradora sin asignaciones abre la administración de personas
+- **THEN** la vista se permite y muestra todas las personas
+
+### Requirement: La administración no lee feedback
+La vista de administración MUST NOT mostrar ni consultar entradas,
+resúmenes, conteos de entradas ni fechas de hechos. Una administradora
+SHALL leer entradas solo por las reglas de autoría y de asignación que
+rigen para cualquier líder, y la ficha de líder de una persona sin
+asignación activa MUST responderle 404.
+
+#### Scenario: Persona con entradas de otros líderes
+- **WHEN** una administradora sin asignación abre la ficha de administración de una persona sobre la que dos líderes tienen entradas listas y borradores
+- **THEN** ve los datos y las asignaciones de la persona, pero ningún texto, conteo, resumen ni fecha de esas entradas
+
+#### Scenario: Ficha de líder sin asignación
+- **WHEN** esa administradora pide la ficha de líder de la misma persona
+- **THEN** la respuesta es 404
+
+#### Scenario: Cuenta que administra y acompaña
+- **WHEN** una administradora asignada a una sola persona abre «Personas» y después la administración de personas
+- **THEN** en «Personas» ve solo esa persona con sus entradas visibles, y en la administración ve todas las personas sin entradas

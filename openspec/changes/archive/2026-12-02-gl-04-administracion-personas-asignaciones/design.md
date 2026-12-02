@@ -662,3 +662,15 @@ implementar (tarea 0.4), y las tareas 1.1 a 2.6 están hechas (ver
   Reemplaza la evidencia de 641 ejemplos del 01/12/2026 para el candidato
   actual. No se corrió `bin/bundler-audit update` antes. El log está en
   `~/Descargas/gl-04-t1-3-implementacion/logs/`, fuera del repositorio.
+- **02/12/2026, tarea 4.1:** quedó completa. El commit
+  `32a48fe40522d9eedb498ee6c44a271580c1dc38` se publicó en
+  `feature/entrega-final-pp`, y la rama remota apunta a ese SHA.
+  - **CI remoto:** el run `46890045293` del workflow `CI`, disparado por el
+    evento `push`, corresponde exactamente a ese SHA. Terminó `completed`,
+    con conclusión `success`:
+    https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46890045293
+  - **Jobs:** `lint`, `scan_ruby`, `scan_js` y `test`, todos en `success`.
+  - **Archivo (4.2):** se completó el 02/12/2026, en
+    `openspec/changes/archive/2026-12-02-gl-04-administracion-personas-asignaciones/`,
+    con los deltas aplicados a las specs principales. `openspec validate
+    --all --strict` dio 23 de 23, código 0.
