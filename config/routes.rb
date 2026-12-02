@@ -32,6 +32,16 @@ Rails.application.routes.draw do
     get "cuentas/:id/editar", to: "accounts#edit", as: :edit_account
     patch "cuentas/:id", to: "accounts#update", as: :account
     post "cuentas/:id/invitacion", to: "invitations#create", as: :account_invitation
+    # T1.3 de GL-04 (P-56): personas y asignaciones. Rutas explícitas, sin
+    # PUT ni borrado; terminar es una acción propia, como reenviar.
+    get "personas", to: "people#index", as: :people
+    get "personas/nueva", to: "people#new", as: :new_person
+    post "personas", to: "people#create"
+    get "personas/:id", to: "people#show", as: :person
+    get "personas/:id/editar", to: "people#edit", as: :edit_person
+    patch "personas/:id", to: "people#update"
+    post "personas/:id/asignaciones", to: "assignments#create", as: :person_assignments
+    patch "asignaciones/:id/terminar", to: "assignments#finish", as: :finish_assignment
   end
 
   # T1.2 de GL-04 (P-70 y P-72): aceptación pública de una invitación. El

@@ -22,7 +22,8 @@ RSpec.describe "Rutas protegidas por defecto", type: :request do
   end
 
   def database_snapshot
-    [ User.count, Session.count, LoginAttemptCounter.count, FeedbackEntry.count, Invitation.count, InvitationDomainPeriod.count ]
+    [ User.count, Session.count, LoginAttemptCounter.count, FeedbackEntry.count, Invitation.count, InvitationDomainPeriod.count,
+      Person.count, Assignment.count, Assignment.active.count ]
   end
 
   it "declara exactamente las rutas esperadas" do
@@ -52,6 +53,16 @@ RSpec.describe "Rutas protegidas por defecto", type: :request do
       [ "GET", "/administracion/cuentas/1/editar" ],
       [ "PATCH", "/administracion/cuentas/1" ],
       [ "POST", "/administracion/cuentas/1/invitacion" ],
+      # T1.3 de GL-04 (P-56): personas y asignaciones en la vista de
+      # administración.
+      [ "GET", "/administracion/personas" ],
+      [ "GET", "/administracion/personas/nueva" ],
+      [ "POST", "/administracion/personas" ],
+      [ "GET", "/administracion/personas/1" ],
+      [ "GET", "/administracion/personas/1/editar" ],
+      [ "PATCH", "/administracion/personas/1" ],
+      [ "POST", "/administracion/personas/1/asignaciones" ],
+      [ "PATCH", "/administracion/asignaciones/1/terminar" ],
       [ "GET", "/invitaciones/aceptar" ],
       [ "PATCH", "/invitaciones/aceptar" ]
     )
@@ -78,7 +89,9 @@ RSpec.describe "Rutas protegidas por defecto", type: :request do
   end
 
   it "redirige al inicio de sesión antes de ejecutar cualquier otra acción y sin efectos" do
-    create_user # una cuenta existente, para detectar cambios en la base
+    # Una cuenta, una persona y una asignación activa existentes, para
+    # detectar cambios en la base (T1.3 de GL-04: crear, asignar y terminar).
+    assign(create_user, create_person)
 
     app_routes.each do |verb, path, route|
       next if PUBLIC_ROUTES.include?([ verb, path ])

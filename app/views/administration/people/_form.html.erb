@@ -1,0 +1,24 @@
+<%# Formulario de persona (T1.3 de GL-04; P-62 y P-63): nombre obligatorio, rol y equipo como texto libre. El estado no se edita aquí (I7). %>
+<%= form_with model: person, url: url, method: method, scope: :person, class: "entry-form admin-form", data: { turbo: false } do |form| %>
+  <%= form_error_summary(person) %>
+
+  <div class="field">
+    <%= form.label :name, "Nombre" %>
+    <%= form.text_field :name, required: true, autocomplete: "off", "aria-describedby": (person.errors[:name].any? ? "name-error" : nil) %>
+    <%= form_field_errors(person, :name) %>
+  </div>
+
+  <div class="field">
+    <%= form.label :role, "Rol" %>
+    <%= form.text_field :role, autocomplete: "off" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :team, "Equipo" %>
+    <%= form.text_field :team, autocomplete: "off" %>
+  </div>
+
+  <div class="actions">
+    <%= form.button "Guardar", class: "button-primary" %>
+  </div>
+<% end %>

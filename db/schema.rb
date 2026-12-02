@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_28_140000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -21,6 +21,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_28_140000) do
     t.datetime "ended_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "assigned_by_id"
+    t.index ["assigned_by_id"], name: "index_assignments_on_assigned_by_id"
     t.index ["leader_id", "person_id"], name: "index_assignments_one_active_per_pair", unique: true, where: "(ended_at IS NULL)"
     t.index ["leader_id"], name: "index_assignments_on_leader_id"
     t.index ["person_id"], name: "index_assignments_on_person_id"
@@ -146,6 +148,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_28_140000) do
   end
 
   add_foreign_key "assignments", "people"
+  add_foreign_key "assignments", "users", column: "assigned_by_id"
   add_foreign_key "assignments", "users", column: "leader_id"
   add_foreign_key "demo_data_records", "assignments"
   add_foreign_key "demo_data_records", "feedback_entries"

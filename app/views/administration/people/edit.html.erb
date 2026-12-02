@@ -1,0 +1,7 @@
+<% content_for :title, "Editar persona · Administración · Growth Log" %>
+
+<p class="back-link"><%= link_to "← Volver a la ficha", administration_person_path(@person) %></p>
+
+<h1>Editar persona</h1>
+
+<%= render "form", person: @person, url: administration_person_path(@person), method: :patch %>

@@ -1,0 +1,78 @@
+<% content_for :title, "#{@person.name} · Administración · Growth Log" %>
+
+<%# Ficha de administración (T1.3 de GL-04; P-57 a P-61 y P-63): datos de la persona y sus asignaciones, con quién las creó. Nunca entradas, resúmenes, conteos ni fechas de hechos. %>
+<p class="back-link"><%= link_to "← Volver a personas", administration_people_path %></p>
+
+<h1><%= @person.name %></h1>
+<p class="account-meta"><%= person_role_and_team(@person) %> · <%= person_status_label(@person) %></p>
+<div class="actions">
+  <%= link_to "Editar", administration_edit_person_path(@person), class: "button" %>
+</div>
+
+<% unless @person.active? %>
+  <p class="privacy-note">Mientras la persona esté inactiva, sus líderes no acceden a su ficha.</p>
+<% end %>
+
+<section class="admin-assignments" aria-labelledby="active-assignments-title">
+  <h2 id="active-assignments-title">Líderes asignados</h2>
+  <% if @active_assignments.any? %>
+    <ul class="account-list assignments-active">
+      <% @active_assignments.each do |assignment| %>
+        <li class="account-row">
+          <p class="account-name"><%= assignment.leader.name %></p>
+          <p class="account-meta"><%= assignment.leader.email_address %> · Desde el <%= administration_date(assignment.started_at) %></p>
+          <p class="account-meta"><%= assignment_creator_label(assignment) %></p>
+          <div class="account-actions">
+            <%= button_to "Terminar asignación", administration_finish_assignment_path(assignment), method: :patch, form_class: "inline-form" %>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>Sin líderes asignados.</p>
+  <% end %>
+
+  <% if @person.active? && @eligible_leaders.empty? %>
+    <%# Sin líderes elegibles (decisión de Pablo, 01/12/2026): ni selector vacío ni «Asignar». %>
+    <% if @assignment_error %>
+      <div class="error-summary" role="alert"><ul><li><%= @assignment_error %></li></ul></div>
+    <% end %>
+    <p class="no-eligible-leaders">No hay líderes activos disponibles para asignar.</p>
+  <% elsif @person.active? %>
+    <%= form_with url: administration_person_assignments_path(@person), scope: :assignment, class: "entry-form admin-form", data: { turbo: false } do |form| %>
+      <% if @assignment_error %>
+        <div class="error-summary" role="alert"><ul><li><%= @assignment_error %></li></ul></div>
+      <% end %>
+      <%# Lista de opciones y no <select>: a 375 px, el <select> cerrado cortaba «Nombre (correo)» (decisión de Pablo, 01/12/2026). %>
+      <%= tag.fieldset class: "field choices leader-choices", "aria-describedby": (@assignment_error ? "leader_id-error" : nil) do %>
+        <legend>Líder</legend>
+        <% @eligible_leaders.each do |leader| %>
+          <%= form.label :leader_id, value: leader.id do %><%= form.radio_button :leader_id, leader.id, checked: false, required: true %> <span><%= leader.name %> (<%= leader.email_address %>)</span><% end %>
+        <% end %>
+        <% if @assignment_error %>
+          <p class="field-error" id="leader_id-error"><%= @assignment_error %></p>
+        <% end %>
+      <% end %>
+      <div class="actions">
+        <%= form.button "Asignar", class: "button-primary" %>
+      </div>
+    <% end %>
+  <% elsif @assignment_error %>
+    <div class="error-summary" role="alert"><ul><li><%= @assignment_error %></li></ul></div>
+  <% end %>
+</section>
+
+<% if @ended_assignments.any? %>
+  <section class="admin-assignments" aria-labelledby="ended-assignments-title">
+    <h2 id="ended-assignments-title">Asignaciones terminadas</h2>
+    <ul class="account-list assignments-ended">
+      <% @ended_assignments.each do |assignment| %>
+        <li class="account-row">
+          <p class="account-name"><%= assignment.leader.name %></p>
+          <p class="account-meta"><%= assignment.leader.email_address %> · Del <%= administration_date(assignment.started_at) %> al <%= administration_date(assignment.ended_at) %></p>
+          <p class="account-meta"><%= assignment_creator_label(assignment) %></p>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>

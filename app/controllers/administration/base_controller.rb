@@ -16,6 +16,28 @@ module Administration
         policy_scope(User, policy_scope_class: AdministrationPolicy::Scope)
       end
 
+      # T1.3 de GL-04: personas y asignaciones, por el mismo alcance de
+      # administración, sin PersonPolicy ni el alcance de entradas.
+      def administered_people
+        policy_scope(Person, policy_scope_class: AdministrationPolicy::Scope)
+      end
+
+      def administered_assignments
+        policy_scope(Assignment, policy_scope_class: AdministrationPolicy::Scope)
+      end
+
+      # Ficha de administración de una persona (P-57), también con 422
+      # cuando falla asignar (P-63). Nada de esto consulta feedback.
+      def render_person_page(person, status: :ok, assignment_error: nil)
+        assignments = person.assignments.includes(:leader, :assigned_by).order(:started_at, :id)
+        @person = person
+        @active_assignments = assignments.select { |assignment| assignment.ended_at.nil? }
+        @ended_assignments = assignments.reject { |assignment| assignment.ended_at.nil? }
+        @eligible_leaders = person.active? ? AssignmentEligibility.new(admin: Current.user, person: person).leaders.to_a : []
+        @assignment_error = assignment_error
+        render "administration/people/show", status: status
+      end
+
       # Cuenta invitada del alcance de administración; las activas o
       # desactivadas responden 404, porque no se corrigen ni se reenvían.
       def invited_account

@@ -2,11 +2,205 @@
 
 > Ticket de la entrega final de Growth Log. Lugar en la secuencia: [plan de
 > la entrega final](../plan-entrega-final.md), única fuente de la secuencia
-> de esta entrega. GL-04 reúne las tareas T1.2 y T1.3 del Anexo G. Esta
-> versión contiene T1.2 (invitaciones y alta de cuentas), implementada en
+> de esta entrega. GL-04 reúne las tareas T1.2 y T1.3 del Anexo G.
+> **T1.3 (administración de personas y asignaciones):** cambio de OpenSpec
+> [`gl-04-administracion-personas-asignaciones`](../../openspec/changes/gl-04-administracion-personas-asignaciones/proposal.md).
+> Borrador documental en M429 (22/11/2026); Pablo decidió P-56 a P-63 en
+> M440 y M441 (28/11/2026) y aprobó implementar el 01/12/2026.
+> **Estado: implementada y verificada en local** el 01/12/2026, con
+> `bin/ci` en código 0 y la conformidad visual de Pablo. Faltan el commit,
+> la publicación y el archivo.
+> **T1.2 (invitaciones y alta de cuentas):** cambio de OpenSpec
+> [`gl-04-invitaciones-cuentas`](../../openspec/changes/archive/2026-11-29-gl-04-invitaciones-cuentas/proposal.md),
+> con P-64 a P-73, todas decididas por Pablo (M432 y M433). Implementada en
 > local en M442 (28/11/2026), publicada en `5ff4380` (M452) y archivada el
-> 29/11/2026 (M454), sin despliegue. La sección de T1.3 se agrega con su
-> propio cambio.
+> 29/11/2026 (M454), sin despliegue. Ver la sección «T1.2» al final.
+
+## Origen
+
+GL-04 es un ID reservado desde la entrega 2: «Invitaciones y administración
+de cuentas, personas y asignaciones», **diferido** (`docs/plan-entrega-2.md`,
+secuencia y sección 3; tareas T1.1 a T1.3 del Anexo G). T1.1, las tablas de
+personas y asignaciones, llegó con GL-03 y GL-08. Hasta M429 no tenía
+ticket, cambio de OpenSpec ni registros propios.
+
+En M428, un relevamiento de solo lectura confirmó que hoy ser
+administradora no habilita ninguna función en la aplicación. En M429 Pablo
+pidió el borrador de GL-04 **limitado a T1.3**. Ante dos bloqueos, eligió:
+
+- crear los documentos de GL-04 con su ID reservado, sin inventar otro. Las
+  invitaciones y el alta de la contraseña (T1.2) siguen diferidas dentro de
+  GL-04, para una etapa posterior;
+- seguir D1 y PP-8 para la vista de administración: ve los datos de todas
+  las personas, sus asignaciones y las cuentas que pueden ser líderes, sin
+  estar asignada, y nunca lee feedback.
+
+## Problema
+
+Las personas y las asignaciones solo se crean por procedimientos internos:
+los datos ficticios de desarrollo (GL-08) y la tarea demo (GL-10). Las specs
+`people` y `assignments` lo dicen: «no hay interfaz». No se puede dar de alta
+una persona, corregir su rol o su equipo, ni asignarla a un líder o terminar
+esa asignación sin acceso a la base. El hito «primer recorrido usable» (I1)
+sigue pendiente por eso.
+
+## Objetivo
+
+Una vista de administración, disponible solo para cuentas administradoras,
+para crear y editar personas y para asignar líderes y terminar
+asignaciones, sin ampliar la lectura de feedback.
+
+## Ya aprobado y sin cambios
+
+- **D1 y PP-8:** el administrador crea y edita personas, asigna líderes y
+  termina asignaciones desde la vista de administración, sin estar asignado.
+  Administrar no permite leer entradas ni resúmenes. Una misma cuenta puede
+  administrar y acompañar, con los permisos de cada función por separado.
+- **Criterios del Anexo A:**
+  - 1.4: una persona sin nombre no se guarda y se ve el error;
+  - 1.5: se guardan el nombre, el rol y el equipo;
+  - 1.8: el líder asignado accede a la ficha, y una persona puede tener
+    varios líderes;
+  - 1.9 (parcial): al terminar la asignación, el líder deja de acceder a la
+    ficha y conserva la lectura de sus propias entradas;
+  - 1.10: la vista de administración muestra los datos y las asignaciones,
+    nunca el resumen ni las entradas;
+  - 1.20: sin ser administrador no se puede crear, editar ni asignar;
+  - 1.21: la cuenta que administra y acompaña mantiene separadas las dos
+    funciones.
+- **Specs vigentes:** `authorization` (denegar por defecto, 404 ante un
+  acceso denegado y acceso de líder por asignación activa), `assignments`
+  (una sola asignación activa por par, garantizada por la base) y `people`.
+
+## Decidido por Pablo en M440 y M441
+
+El detalle está en el
+[diseño](../../openspec/changes/gl-04-administracion-personas-asignaciones/design.md)
+(sección «Decisions») y en el plan de la entrega final (sección 5.5).
+
+- **P-56, aprobado el ajuste:**
+  - en T1.2 el enlace «Administración» lleva a «Cuentas»;
+  - T1.3 suma «Personas» y una navegación interna entre las dos.
+- **P-57, aprobada:** datos de personas, cuentas y asignaciones; nunca
+  feedback, conteos, resúmenes ni «Último hecho».
+- **P-58, B+C con una regla adicional:**
+  - una administradora no se asigna a sí misma;
+  - se registra quién creó cada asignación;
+  - quien invitó una cuenta no puede asignarla.
+  - **Límites:** reduce la vía indirecta hacia la capacidad de líder, pero
+    no evita que alguien use otra cuenta ni que dos personas actúen de
+    común acuerdo.
+- **P-59, A:** no se asigna un líder a una persona inactiva.
+- **P-60, A:** terminar una asignación ya terminada no cambia su fecha y
+  vuelve a la ficha sin error.
+- **P-61 a P-63:** aprobadas tal cual.
+
+**Reenvío y corrección del correo (M441, R3).** No puede asignar una
+cuenta quien emitió su invitación original ni quien corrigió su correo,
+aunque después otra la haya reenviado o corregido. Quien solo reenvió la
+invitación sí puede asignarla.
+
+## Alcance
+
+- **Nueva capability `people-administration`:** listado y ficha de
+  administración, crear y editar personas (nombre, rol y equipo como texto
+  libre), asignar un líder y terminar una asignación, y 375 px.
+- **Registro de quién crea cada asignación (P-58 C):**
+  `assignments.assigned_by_id`, la única migración de T1.3, visible en la
+  ficha de administración.
+- **`authorization`:** se precisa el acceso de líder y se agregan dos
+  requisitos: la vista de administración, solo para administradoras, y que
+  administrar no lee feedback.
+- **`people` y `assignments`:** cambia la oración «no hay interfaz».
+- **`people-browsing`:** el enlace «Administración» de la cabecera, solo para
+  administradoras, y la lista de funciones inexistentes, que deja de
+  incluir la administración.
+
+## Exclusiones
+
+- Invitaciones, alta de cuentas y establecer la contraseña (T1.2, ADR-8):
+  tienen su propio cambio desde M431 (sección «T1.2»).
+- Desactivar o reactivar cuentas o personas (I7, T7.1 y T7.2).
+- Otorgar o quitar el rol de administrador y proteger al último
+  administrador (I7, T7.3; decisión sin tomar).
+- Equipos como entidad gestionable: el equipo sigue siendo texto libre en la
+  persona.
+- Compartir, revocar y la revocación administrativa (I4 e I8).
+- Ver los nombres de los demás líderes desde la ficha del líder (PP-2): no
+  está pedido para T1.3.
+- Cambios en la ficha, el listado «Personas», la captura, el resumen o la
+  cronología del líder, salvo el enlace de la cabecera.
+
+## Criterios de aceptación
+
+Son los escenarios de los deltas:
+
+- **CA1.** Solo una cuenta administradora activa abre la vista de
+  administración. Cualquier otra recibe 404, también por URL directa y en
+  las acciones que escriben, sin cambios en los datos (1.20).
+- **CA2.** La vista de administración no muestra entradas, resúmenes,
+  conteos ni fechas de hechos. Ser administradora no abre la ficha de líder
+  de una persona sin asignación (1.10).
+- **CA3.** Crear una persona con nombre, rol y equipo. Sin nombre, se ve el
+  error y no se guarda (1.4 y 1.5).
+- **CA4.** Editar el nombre, el rol y el equipo, sin cambiar el estado ni
+  las asignaciones (1.5).
+- **CA5.** Asignar un líder activo: accede a la ficha. Una persona puede
+  tener varios líderes, y no se crea una segunda asignación activa para el
+  mismo par (1.8): responde 422 con el error junto al selector o, si no
+  quedan otros líderes elegibles, en el resumen accesible de la ficha, sin
+  selector vacío ni «Asignar». A una persona inactiva no se le asigna
+  (P-59).
+- **CA5b.** Una administradora no se asigna a sí misma ni asigna una
+  cuenta cuya invitación original emitió ella o cuyo correo corrigió; si
+  solo la reenvió, puede asignarla (R3). Otra administradora sí
+  puede asignarla, y queda registrado quién creó cada asignación (P-58).
+- **CA6.** Terminar una asignación: el líder deja de acceder a la ficha,
+  también por URL directa, y sigue leyendo sus propias entradas (1.9
+  parcial).
+- **CA7.** La cuenta que administra y acompaña ve en «Personas» solo sus
+  asignadas, y en la administración, todas sin feedback (1.21).
+- **CA8.** La cabecera muestra «Administración» solo a las administradoras.
+- **CA9.** A 375 px, sin desplazamiento horizontal y con controles de 44 px.
+
+## Dependencias
+
+- GL-02 (la cuenta administradora inicial), GL-03 (autorización, personas y
+  asignaciones), GL-05 (la ficha del líder) y GL-13 (tokens, componentes y
+  cabecera). Todos archivados.
+- T1.2 (cambio `gl-04-invitaciones-cuentas`), que se implementó antes y
+  está publicada en `5ff4380`:
+  - la cuenta activa (P-73);
+  - `AdministrationPolicy`;
+  - el enlace «Administración»;
+  - la atribución de cada invitación, que usa la regla de quien invitó
+    (M440).
+- La autorización para implementar (tarea 0.4), dada el 01/12/2026.
+
+## Riesgos
+
+- **Que una regla de administración amplíe la lectura de feedback.** La
+  vista de administración usa su propia política y sus propias consultas, y
+  nunca el alcance de personas del líder ni el de entradas. Se prueba con
+  una administradora sin asignación sobre una persona con entradas de otros
+  líderes.
+- **La vía indirecta hacia la capacidad de líder.** B+C y la regla de quien
+  invitó la reducen, pero no evitan que alguien use otra cuenta ni que dos
+  personas actúen de común acuerdo. Queda el registro de quién invitó y
+  quién asignó.
+- **Acciones de escritura sin autorización.** Cada acción nueva queda sujeta
+  a las verificaciones de GL-03, y las pruebas de cobertura de rutas y de
+  excepciones fallan si falta alguna.
+- **Asignaciones duplicadas en simultáneo.** Las evita el índice único de la
+  base. La interfaz muestra un mensaje en vez de un error.
+- **La cabecera entre unos 600 y 767 px** ya se parte en dos filas (M411).
+  Sumar «Administración» puede empeorarlo para las administradoras. Se
+  revisa en la verificación visual; el quiebre sigue fuera de este ticket.
+- **Pruebas que fijan las rutas y la cabecera**
+  (`spec/requests/route_protection_spec.rb`,
+  `spec/requests/authorization_coverage_spec.rb` y
+  `spec/requests/navigation_spec.rb`). Cambian junto con sus escenarios y se
+  registran.
 
 ## T1.2. Invitaciones y alta de cuentas (borrador, M431; decisiones en M432 y M433)
 

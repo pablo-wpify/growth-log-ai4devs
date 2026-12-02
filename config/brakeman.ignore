@@ -1,0 +1,28 @@
+{
+  "ignored_warnings": [
+    {
+      "warning_type": "Mass Assignment",
+      "warning_code": 105,
+      "fingerprint": "17a823da769742288db59821ab0dd783338e56caa26570095ab9d0f3bef05079",
+      "check_name": "PermitAttributes",
+      "message": "Potentially dangerous key allowed for mass assignment",
+      "file": "app/controllers/administration/people_controller.rb",
+      "line": 45,
+      "link": "https://brakemanscanner.org/docs/warning_types/mass_assignment/",
+      "code": "params.fetch(:person, {}).permit(:name, :role, :team)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Administration::PeopleController",
+        "method": "person_params"
+      },
+      "user_input": ":role",
+      "confidence": "Medium",
+      "cwe_id": [
+        915
+      ],
+      "note": "Falso positivo (T1.3 de GL-04). Person#role es el rol laboral de una persona acompañada (texto libre, p. ej. «Desarrolladora»; columna string opcional de people) y solo se muestra. No interviene en autorización ni en permisos: el acceso depende de User#admin? en AdministrationPolicy, y la ruta exige una administradora activa."
+    }
+  ],
+  "brakeman_version": "8.1.1"
+}

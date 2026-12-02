@@ -133,4 +133,24 @@ RSpec.describe Assignment, type: :model do
       expect(assignment.update(ended_at: Time.current)).to be(true)
     end
   end
+
+  # T1.3 de GL-04 (P-58 C, tarea 1.7): quién creó la asignación. Admite
+  # nulos para las de procedimientos internos y apunta a una cuenta.
+  describe "quién la creó" do
+    it "se guarda con la cuenta que la creó y admite no tener registro" do
+      admin = create_user(email_address: "ana.admin@example.test", name: "Ana Admin", admin: true)
+
+      created = Assignment.create!(leader: leader, person: person, started_at: Time.current, assigned_by: admin)
+      internal = Assignment.create!(leader: other_leader, person: person, started_at: Time.current)
+
+      expect(created.reload.assigned_by).to eq(admin)
+      expect(internal.reload.assigned_by).to be_nil
+    end
+
+    it "la base rechaza una cuenta inexistente" do
+      expect {
+        Assignment.new(leader: leader, person: person, started_at: Time.current, assigned_by_id: User.maximum(:id).to_i + 100).save!(validate: false)
+      }.to raise_error(ActiveRecord::InvalidForeignKey)
+    end
+  end
 end

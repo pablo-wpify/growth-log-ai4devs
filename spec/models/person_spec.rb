@@ -12,6 +12,21 @@ RSpec.describe Person, type: :model do
     expect(person.reload).to have_attributes(name: "Ada Ejemplo", role: "Desarrolladora", team: "Equipo Faro")
   end
 
+  # T1.3 de GL-04 (P-62, tarea 1.3): textos sin espacios en los bordes, rol
+  # o equipo vacíos como no indicados y el error de nombre en español.
+  it "guarda nombre, rol y equipo sin espacios en los bordes, y los vacíos como no indicados" do
+    person = create_person(name: "  Ema Ejemplo ", role: "  ", team: " Equipo Faro ")
+
+    expect(person.reload).to have_attributes(name: "Ema Ejemplo", role: nil, team: "Equipo Faro")
+  end
+
+  it "rechaza un nombre de solo espacios con «Indicá el nombre.»" do
+    person = Person.new(name: "   ")
+
+    expect(person).not_to be_valid
+    expect(person.errors.messages_for(:name)).to eq([ "Indicá el nombre." ])
+  end
+
   it "queda activa al crearse sin indicar su estado" do
     expect(create_person).to be_active
   end

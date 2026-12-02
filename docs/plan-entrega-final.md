@@ -36,12 +36,20 @@
 > corregido y validado en M410, revisado por Pablo, que aprobó P-54 y
 > P-55 (M415), implementado en local (M417), publicado en `1c2f513` (M424)
 > y archivado el 22/11/2026 (M425).
+> El 22/11/2026 se agregó el borrador documental de GL-04, limitado a la
+> tarea T1.3 (administración de personas y asignaciones), con P-56 a P-63
+> propuestas (M429; secciones 2, 5.5 y 6), que Pablo decidió en M440 y
+> M441 (28/11/2026).
 > El 23/11/2026 se agregó el borrador documental de T1.2 de GL-04
 > (invitaciones y alta de cuentas de líderes y administradoras), con P-64
 > a P-73 (M431; sección 5.6). Pablo las decidió entre M432 y M436, autorizó
 > implementar en M442, y T1.2 quedó implementada en local, con `bin/ci` en
 > código 0 desde M443 y su conformidad visual en M445. Se publicó en
 > `5ff4380` (M452) y se archivó el 29/11/2026 (M454).
+> El 01/12/2026 Pablo aprobó implementar T1.3 (tarea 0.4), que quedó
+> implementada y verificada en local, con `bin/ci` en código 0 y su
+> conformidad visual (tareas 3.1 a 3.3). Faltan el commit y la publicación
+> (4.1) y el archivo (4.2).
 
 ## 1. Punto de partida
 
@@ -57,8 +65,9 @@
     (M245), cuando la interfaz sea definitiva.
   - GL-10 cerrado con la comprobación manual en Render parcial (CA8).
   - Lo diferido sigue pendiente: GL-04, I4, I5, I6, I7, I8 e I9 (plan de la
-    entrega 2, sección 5, «Diferido»). De GL-04, las invitaciones (T1.2)
-    tienen su cambio de OpenSpec desde el 23/11/2026 (M431).
+    entrega 2, sección 5, «Diferido»). De GL-04, la tarea T1.3 tiene un
+    borrador documental desde el 22/11/2026 (M429), y las invitaciones
+    (T1.2), desde el 23/11/2026 (M431).
 
 ### 1.1. Estado al 21/11/2026
 
@@ -111,7 +120,7 @@
 | 3 | [GL-16](tickets/GL-16-ruby-4-0-10.md) | Ruby 4.0.10, la versión que pide Brakeman 8.1.1 por CVE-2026-132825 | **publicado y archivado** el 21/11/2026: commit `d2c6db4`, CI [44938564609](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/44938564609) en verde (M398 y M401) | — | — |
 | 4 | [GL-14](tickets/GL-14-mejoras-listado-personas.md) | Mejoras funcionales del listado «Personas» | **publicado y archivado** el 21/11/2026: commit `ca2d5da`, CI [44938564609](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/44938564609) en verde (M395 y M401); decisiones P-41 a P-53 aprobadas (M257 y M258) | GL-05, GL-06, GL-07; GL-13 para los tokens y componentes; GL-16 para publicar (`bin/ci`) | — |
 | 5 | [GL-17](tickets/GL-17-presentacion-listado-personas.md) | Presentación del listado «Personas»: total y aviso en dos líneas, y «Registrar la primera» como acción secundaria (alternativa B de M405) | **publicado y archivado**: commit `1c2f513`, CI [45026017961](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/45026017961) en verde (M424) y archivo el 22/11/2026 en [`2026-11-22-gl-17-presentacion-listado-personas`](../openspec/changes/archive/2026-11-22-gl-17-presentacion-listado-personas/) (M425); borrador en M408, P-54 y P-55 aprobadas (M415), implementado en M417 con `bin/ci` en código 0 y conformidad visual de Pablo (M420) | GL-14 y GL-13, archivados | — |
-| 6 | [GL-04](tickets/GL-04-administracion-personas-asignaciones.md) | Invitaciones y alta de cuentas (T1.2 del Anexo G): invitar líderes y administradoras, aceptar con contraseña propia y administrar las cuentas invitadas, solo con el rol administrativo | **T1.2 publicada y archivada** (cambio `gl-04-invitaciones-cuentas`; borrador en M431, decisiones en M432 a M436, implementación en M442, `bin/ci` en código 0 desde M443, conformidad visual en M445, publicada en `5ff4380` con el CI en verde en M452 y archivada en M454), sin despliegue | GL-02, GL-03, GL-05 y GL-13, archivados; para desplegar en producción, ADR-8 resuelta y el correo verificado (P-71), y los logs del proxy de Render revisados (P-70) | P-64 a P-73 (aprobadas, M432 y M433) |
+| 6 | [GL-04](tickets/GL-04-administracion-personas-asignaciones.md) | Administración de personas y asignaciones (T1.3 del Anexo G): crear y editar personas, asignar líderes y terminar asignaciones, solo con el rol administrativo. Antes, invitaciones y alta de cuentas (T1.2 del Anexo G): invitar líderes y administradoras, aceptar con contraseña propia y administrar las cuentas invitadas | **T1.2 publicada y archivada** (cambio `gl-04-invitaciones-cuentas`; borrador en M431, decisiones en M432 a M436, implementación en M442, `bin/ci` en código 0 desde M443, conformidad visual en M445, publicada en `5ff4380` con el CI en verde en M452 y archivada en M454), sin despliegue. **T1.3 implementada y verificada en local** (cambio `gl-04-administracion-personas-asignaciones`; borrador en M429, decisiones en M440 y M441; aprobación para implementar, `bin/ci` en código 0 y conformidad visual el 01/12/2026); faltan el commit, la publicación y el archivo | GL-02, GL-03, GL-05 y GL-13, archivados; T1.2 antes que T1.3 (P-73); para desplegar T1.2 en producción, ADR-8 resuelta y el correo verificado (P-71), y los logs del proxy de Render revisados (P-70) | P-56 a P-63 (decididas en M440 y M441); P-64 a P-73 (aprobadas, M432 y M433) |
 | — | GL-11, tarea 3.3 | Comprobación manual de Pablo y archivo | pendiente (M245) | GL-13, GL-15, GL-14, GL-17 y GL-04, si se implementan | — |
 
 **El orden de lo diferido lo decide Pablo:** GL-04, compartir y revocar
@@ -138,8 +147,9 @@ es el siguiente después de GL-15 (M399): no aparece en el repositorio, y
 GL-04 sigue reservado para lo diferido. GL-17 es el siguiente después de
 GL-16 (M408): no hay otro GL-17 en el repositorio, los cambios de
 OpenSpec ni las ramas. GL-04 no es un ID nuevo: es el reservado desde la
-entrega 2 para la administración. En M431, su tarea T1.2 recibió el cambio
-de OpenSpec `gl-04-invitaciones-cuentas`.
+entrega 2 para la administración, y en M429 recibió su ticket y su cambio
+de OpenSpec, limitados a T1.3. En M431, T1.2 recibió su propio cambio
+de OpenSpec dentro del mismo ID (`gl-04-invitaciones-cuentas`).
 
 ## 3. GL-13. Dirección visual (implementado y archivado)
 
@@ -282,6 +292,26 @@ implementar (tarea 0.4). Detalle en el
 | P-54 | El total y el aviso de privacidad de P-53, en líneas apiladas: el total arriba y el aviso debajo, sin el separador «·». Los textos no cambian | aprobada (M415) |
 | P-55 | «Registrar la primera» como acción secundaria pequeña, con el borde del botón común de GL-13, distinta de la fila y de la píldora del conteo, y con 44 px de alto. Desde 40 rem, la fecha, el conteo y la acción van a la derecha del nombre y de «rol · equipo»; más angosto, debajo. Los selects siguen apilados a 375 px. Mejora la señal visual, pero no elimina que un toque fuera del botón pueda abrir la ficha | aprobada (M415) |
 
+### 5.5. GL-04, T1.3 (M429; decisiones de Pablo en M440 y M441)
+
+Surgen de D1, PP-8 y los criterios 1.4, 1.5, 1.8 a 1.10, 1.20 y 1.21, y
+de la elección de Pablo en M429 de seguir D1 y PP-8 para la vista de
+administración. Pablo las decidió en M440, después de la matriz (M437), el
+dictamen (M438) y la presentación breve (M439). En M441 eligió R3 para el
+reenvío y la corrección del correo en P-58. Detalle en el
+[diseño de GL-04](../openspec/changes/gl-04-administracion-personas-asignaciones/design.md).
+
+| # | Decisión | Estado |
+|---|---|---|
+| P-56 | Rutas en español bajo `/administracion` (listado, nueva, ficha, editar, asignar y terminar) y enlace «Administración» en la cabecera solo para administradoras activas. Ajuste: en T1.2, que va antes, el enlace lleva a «Cuentas»; T1.3 suma «Personas» y una navegación interna «Personas · Cuentas», y desde entonces el enlace lleva a «Personas» | **aprobada con ajuste** (M440) |
+| P-57 | La administración muestra nombre, rol, equipo, estado y líderes activos; en la ficha, las asignaciones activas y terminadas, con nombre y correo del líder, sus fechas y quién las creó. Nunca entradas, resúmenes, conteos, «Último hecho» ni fechas de hechos | **aprobada** (M440) |
+| P-58 | El rol de administradora gestiona personas y asignaciones y, por sí solo, no da acceso al feedback; asignada como líder, accede solo por esa asignación. B+C: una administradora no se asigna a sí misma, y cada asignación registra quién la creó (`assignments.assigned_by_id`, la única migración de T1.3). Además, no puede asignar una cuenta quien emitió su invitación original ni quien corrigió su correo; quien solo la reenvió, sí (R3, M441; con la atribución de invitaciones de T1.2). Reduce la vía indirecta hacia la capacidad de líder, pero no evita que alguien use otra cuenta ni que dos personas actúen de común acuerdo | **aprobada** (M440; R3 en M441) |
+| P-59 | Las personas inactivas se listan y se editan, y sus asignaciones activas se pueden terminar; las reglas vigentes no cambian. No se les asigna un líder: no se ofrece y el pedido directo responde 422 (A) | **aprobada: A** (M440) |
+| P-60 | Terminar fija `ended_at` con `Time.current` mediante una actualización condicionada a `ended_at IS NULL` y conserva la asignación. Terminar una ya terminada no cambia la fecha y vuelve a la ficha sin error (A, como P-25) | **aprobada: A** (M440) |
+| P-61 | Una asignación activa repetida no se crea y se informa «<Nombre> ya está asignado a esta persona.»; la garantía es el índice único parcial existente, y el rescate de `ActiveRecord::RecordNotUnique` es obligatorio para no responder 500 | **aprobada** (M440) |
+| P-62 | Nombre, rol y equipo sin espacios en los bordes; rol o equipo vacíos se guardan como no indicados; nombre obligatorio con «Indicá el nombre.»; sin catálogo ni límites nuevos | **aprobada** (M440) |
+| P-63 | Después de guardar se vuelve a la ficha de administración con «Persona creada.», «Persona actualizada.», «Asignación creada.» o «Asignación terminada.»; con errores, 422: el formulario de persona o la ficha de administración con el error junto al campo | **aprobada** (M440) |
+
 ### 5.6. GL-04, T1.2 (M431; decisiones de Pablo en M432 y M433)
 
 Surgen de AM-5, D1, PP-1, PP-8, los criterios 1.1 a 1.3, PT-7, PT-8 y E4,
@@ -336,7 +366,13 @@ Detalle en el
    22/11/2026 (M425). Cerrado. El
    listado que empieza bajo en móvil y el quiebre de la cabecera entre
    unos 600 y 767 px quedan como hallazgos separados, fuera de GL-17.
-8. GL-04 (T1.2): Pablo decidió P-64 a P-73 (M432 y M433; tarea 0.3
+8. GL-04 (T1.3): Pablo decidió P-56 a P-63 (M440 y M441; tarea 0.3
+   completa). El 01/12/2026 aprobó implementar (tarea 0.4), después de
+   T1.2 (P-73), y T1.3 quedó implementada y verificada en local: `bin/ci`
+   en código 0 (tarea 3.1), su conformidad visual (tarea 3.2) y el
+   registro en el diseño (tarea 3.3). Quedan pendientes el commit, el push
+   y el CI remoto (4.1) y el archivo (4.2), cada paso con su autorización.
+9. GL-04 (T1.2): Pablo decidió P-64 a P-73 (M432 y M433; tarea 0.3
    completa). En M440 sumó las dependencias de T1.3: la atribución de
    invitaciones y el enlace a «Cuentas». En M442 autorizó implementar, y
    quedó implementada en local.
@@ -385,5 +421,5 @@ Detalle en el
    - Por P-73, T1.3 va después.
 
 GL-13 (M264), GL-15 (18/11/2026, pedido sin número), GL-14 (M395),
-GL-17 (M417, grupos 1 a 3) y T1.2 de GL-04 (M442) tienen autorización
-para implementar.
+GL-17 (M417, grupos 1 a 3), T1.2 de GL-04 (M442) y T1.3 de GL-04
+(01/12/2026) tienen autorización para implementar.

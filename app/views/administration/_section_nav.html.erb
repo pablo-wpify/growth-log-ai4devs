@@ -1,0 +1,7 @@
+<%# Navegación interna de la administración (T1.3 de GL-04; P-56): «Personas · Cuentas», con la sección abierta marcada. %>
+<%# Los errores de asignación se muestran en la ficha desde AssignmentsController. %>
+<% people_section = %w[ people assignments ].include?(controller_name) %>
+<nav aria-label="Administración" class="section-nav">
+  <%= link_to "Personas", administration_people_path, "aria-current": (people_section ? "page" : nil) %>
+  <%= link_to "Cuentas", administration_accounts_path, "aria-current": (people_section ? nil : "page") %>
+</nav>

@@ -1,0 +1,17 @@
+<% content_for :title, "Personas · Administración · Growth Log" %>
+<% content_for :main_class, "container-wide" %>
+
+<%# Administración de personas (T1.3 de GL-04; P-57). Todas las personas, activas e inactivas, sin entradas ni datos derivados del feedback. %>
+<h1>Personas</h1>
+
+<p class="primary-action"><%= link_to "Nueva persona", administration_new_person_path, class: "button button-primary" %></p>
+
+<ul class="account-list admin-person-list">
+  <% @people.each do |person| %>
+    <li class="account-row admin-person-row">
+      <p class="account-name admin-person-name"><%= link_to person.name, administration_person_path(person) %></p>
+      <p class="account-meta"><%= person_role_and_team(person) %> · <%= person_status_label(person) %></p>
+      <p class="account-meta"><%= active_leaders_label(person) %></p>
+    </li>
+  <% end %>
+</ul>

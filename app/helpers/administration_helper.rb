@@ -35,6 +35,26 @@ module AdministrationHelper
     count == 1 ? "1 invitación revocada" : "#{count} invitaciones revocadas"
   end
 
+  # T1.3 de GL-04 (P-57 y P-60): estado de la persona en texto, fechas de
+  # las asignaciones como dd/mm/aaaa en la zona de la aplicación y quién
+  # creó cada asignación.
+  def person_status_label(person)
+    person.active? ? "Activa" : "Inactiva"
+  end
+
+  def administration_date(time)
+    time.in_time_zone.strftime("%d/%m/%Y")
+  end
+
+  def assignment_creator_label(assignment)
+    assignment.assigned_by ? "Creada por #{assignment.assigned_by.name}" : "Sin registro de quién la creó"
+  end
+
+  def active_leaders_label(person)
+    names = person.assignments.select { |assignment| assignment.ended_at.nil? }.map { |assignment| assignment.leader.name }.sort
+    names.any? ? "Líderes: #{names.join(", ")}" : "Sin líderes asignados"
+  end
+
   # Errores de un campo, junto al campo, como en las entradas (P-63).
   def form_field_errors(form, attribute)
     messages = form.errors.messages_for(attribute)

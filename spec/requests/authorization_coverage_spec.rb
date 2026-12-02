@@ -207,6 +207,89 @@ RSpec.describe "Cobertura de autorización con sesión", type: :request do
         spec.expect(spec.invited_target.invitations.count).to spec.eq(1)
       end
     },
+    # Administración de personas y asignaciones (T1.3 de GL-04): el actor
+    # autorizado es una administradora sin asignaciones; el actor sin
+    # permisos recibe 404 sin cambios en personas ni asignaciones.
+    [ "GET", "/administracion/personas" ] => {
+      request: ->(spec) { spec.get "/administracion/personas" },
+      authorized_actor: ADMIN,
+      authorized: LISTS_ASSIGNED,
+      unauthorized: ->(spec) do
+        spec.expect(spec.response).to spec.have_http_status(:not_found)
+        spec.expect(spec.response.body).not_to spec.include("Ada Ejemplo")
+      end
+    },
+    [ "GET", "/administracion/personas/nueva" ] => {
+      request: ->(spec) { spec.get "/administracion/personas/nueva" },
+      authorized_actor: ADMIN,
+      authorized: ->(spec) { spec.expect(spec.response).to spec.have_http_status(:ok) },
+      unauthorized: ->(spec) { spec.expect(spec.response).to spec.have_http_status(:not_found) }
+    },
+    [ "POST", "/administracion/personas" ] => {
+      request: ->(spec) { spec.post "/administracion/personas", params: { person: { name: "Cobertura Persona" } } },
+      authorized_actor: ADMIN,
+      authorized: ->(spec) do
+        created = Person.find_by!(name: "Cobertura Persona")
+        spec.expect(spec.response).to spec.redirect_to("/administracion/personas/#{created.id}")
+      end,
+      unauthorized: ->(spec) do
+        spec.expect(spec.response).to spec.have_http_status(:not_found)
+        spec.expect(Person.where(name: "Cobertura Persona")).to spec.be_empty
+      end
+    },
+    [ "GET", "/administracion/personas/:id" ] => {
+      request: ->(spec) { spec.get "/administracion/personas/#{spec.person.id}" },
+      authorized_actor: ADMIN,
+      authorized: LISTS_ASSIGNED,
+      unauthorized: ->(spec) do
+        spec.expect(spec.response).to spec.have_http_status(:not_found)
+        spec.expect(spec.response.body).not_to spec.include("Ada Ejemplo")
+      end
+    },
+    [ "GET", "/administracion/personas/:id/editar" ] => {
+      request: ->(spec) { spec.get "/administracion/personas/#{spec.person.id}/editar" },
+      authorized_actor: ADMIN,
+      authorized: LISTS_ASSIGNED,
+      unauthorized: ->(spec) { spec.expect(spec.response).to spec.have_http_status(:not_found) }
+    },
+    [ "PATCH", "/administracion/personas/:id" ] => {
+      request: ->(spec) { spec.patch "/administracion/personas/#{spec.person.id}", params: { person: { name: "Ada Cambiada" } } },
+      authorized_actor: ADMIN,
+      authorized: ->(spec) do
+        spec.expect(spec.response).to spec.redirect_to("/administracion/personas/#{spec.person.id}")
+        spec.expect(spec.person.reload.name).to spec.eq("Ada Cambiada")
+      end,
+      unauthorized: ->(spec) do
+        spec.expect(spec.response).to spec.have_http_status(:not_found)
+        spec.expect(spec.person.reload.name).to spec.eq("Ada Ejemplo")
+      end
+    },
+    [ "POST", "/administracion/personas/:id/asignaciones" ] => {
+      request: ->(spec) do
+        spec.post "/administracion/personas/#{spec.person.id}/asignaciones", params: { assignment: { leader_id: spec.second_leader.id } }
+      end,
+      authorized_actor: ADMIN,
+      authorized: ->(spec) do
+        spec.expect(spec.response).to spec.redirect_to("/administracion/personas/#{spec.person.id}")
+        spec.expect(Assignment.active.where(leader: spec.second_leader, person: spec.person).count).to spec.eq(1)
+      end,
+      unauthorized: ->(spec) do
+        spec.expect(spec.response).to spec.have_http_status(:not_found)
+        spec.expect(Assignment.where(leader: spec.second_leader)).to spec.be_empty
+      end
+    },
+    [ "PATCH", "/administracion/asignaciones/:id/terminar" ] => {
+      request: ->(spec) { spec.patch "/administracion/asignaciones/#{spec.person.assignments.sole.id}/terminar" },
+      authorized_actor: ADMIN,
+      authorized: ->(spec) do
+        spec.expect(spec.response).to spec.redirect_to("/administracion/personas/#{spec.person.id}")
+        spec.expect(spec.person.assignments.sole.ended_at).to spec.be_present
+      end,
+      unauthorized: ->(spec) do
+        spec.expect(spec.response).to spec.have_http_status(:not_found)
+        spec.expect(spec.person.assignments.sole.ended_at).to spec.be_nil
+      end
+    },
     [ "DELETE", "/session" ] => {
       request: ->(spec) { spec.delete "/session" },
       authorized: ->(spec) { spec.expect(spec.response).to spec.redirect_to(spec.new_session_path) },
@@ -235,6 +318,12 @@ RSpec.describe "Cobertura de autorización con sesión", type: :request do
 
   def admin_actor
     @admin_actor ||= create_admin
+  end
+
+  # Una cuenta activa sin asignaciones, para asignar desde la
+  # administración (T1.3 de GL-04).
+  def second_leader
+    @second_leader ||= create_user(email_address: "lara.lider@example.test", name: "Lara Líder")
   end
 
   # Una cuenta invitada por la administradora, para corregir y reenviar.

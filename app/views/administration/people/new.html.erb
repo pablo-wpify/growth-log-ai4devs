@@ -1,0 +1,7 @@
+<% content_for :title, "Nueva persona · Administración · Growth Log" %>
+
+<p class="back-link"><%= link_to "← Volver a personas", administration_people_path %></p>
+
+<h1>Nueva persona</h1>
+
+<%= render "form", person: @person, url: administration_people_path, method: :post %>

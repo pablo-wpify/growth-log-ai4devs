@@ -31,10 +31,11 @@
         <nav aria-label="Principal" class="site-nav">
           <span class="site-name">Growth Log</span>
           <%# GL-15: la ficha declara su sección, así también la ficha con errores del formulario completo, que responde otro controlador, marca «Personas». %>
-          <%= link_to "Personas", people_path, "aria-current": (controller_name == "people" || content_for(:nav_section) == "people" ? "page" : nil) %>
-          <%# T1.2 de GL-04 (P-56 de T1.3, ajuste de M440): solo para administradoras activas, hacia «Cuentas». %>
+          <%# T1.3 de GL-04: «Personas» del líder, no la administración de personas, que también se llama people. %>
+          <%= link_to "Personas", people_path, "aria-current": (controller_path == "people" || content_for(:nav_section) == "people" ? "page" : nil) %>
+          <%# T1.2 de GL-04 (P-56): solo para administradoras activas. Desde T1.3, hacia la administración de personas. %>
           <% if Current.user.admin? %>
-            <%= link_to "Administración", administration_accounts_path, "aria-current": (controller_path.start_with?("administration/") ? "page" : nil) %>
+            <%= link_to "Administración", administration_people_path, "aria-current": (controller_path.start_with?("administration/") ? "page" : nil) %>
           <% end %>
           <span class="site-account">Sesión iniciada como <%= Current.user.name %></span>
           <%= button_to "Cerrar sesión", session_path, method: :delete, form_class: "sign-out" %>
@@ -46,6 +47,8 @@
       <% if notice.present? %>
         <p class="flash-notice" role="status"><%= notice %></p>
       <% end %>
+      <%# T1.3 de GL-04 (P-56): navegación interna de la administración, con la sección abierta marcada. %>
+      <%= render "administration/section_nav" if authenticated? && controller_path.start_with?("administration/") %>
       <%= yield %>
     </main>
   </body>
