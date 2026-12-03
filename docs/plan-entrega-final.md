@@ -48,8 +48,11 @@
 > `5ff4380` (M452) y se archivó el 29/11/2026 (M454).
 > El 01/12/2026 Pablo aprobó implementar T1.3 (tarea 0.4), que quedó
 > implementada y verificada en local, con `bin/ci` en código 0 y su
-> conformidad visual (tareas 3.1 a 3.3). Faltan el commit y la publicación
-> (4.1) y el archivo (4.2).
+> conformidad visual (tareas 3.1 a 3.3). El 02/12/2026 se publicó en esta
+> rama en `32a48fe`, con el CI [46890045293](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46890045293)
+> en verde (4.1), y se archivó en `4fb3dfe`, también publicado, con el CI
+> [46939878402](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46939878402) en verde (4.2). Sin
+> despliegue en producción.
 
 ## 1. Punto de partida
 
@@ -120,8 +123,8 @@
 | 3 | [GL-16](tickets/GL-16-ruby-4-0-10.md) | Ruby 4.0.10, la versión que pide Brakeman 8.1.1 por CVE-2026-132825 | **publicado y archivado** el 21/11/2026: commit `d2c6db4`, CI [44938564609](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/44938564609) en verde (M398 y M401) | — | — |
 | 4 | [GL-14](tickets/GL-14-mejoras-listado-personas.md) | Mejoras funcionales del listado «Personas» | **publicado y archivado** el 21/11/2026: commit `ca2d5da`, CI [44938564609](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/44938564609) en verde (M395 y M401); decisiones P-41 a P-53 aprobadas (M257 y M258) | GL-05, GL-06, GL-07; GL-13 para los tokens y componentes; GL-16 para publicar (`bin/ci`) | — |
 | 5 | [GL-17](tickets/GL-17-presentacion-listado-personas.md) | Presentación del listado «Personas»: total y aviso en dos líneas, y «Registrar la primera» como acción secundaria (alternativa B de M405) | **publicado y archivado**: commit `1c2f513`, CI [45026017961](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/45026017961) en verde (M424) y archivo el 22/11/2026 en [`2026-11-22-gl-17-presentacion-listado-personas`](../openspec/changes/archive/2026-11-22-gl-17-presentacion-listado-personas/) (M425); borrador en M408, P-54 y P-55 aprobadas (M415), implementado en M417 con `bin/ci` en código 0 y conformidad visual de Pablo (M420) | GL-14 y GL-13, archivados | — |
-| 6 | [GL-04](tickets/GL-04-administracion-personas-asignaciones.md) | Administración de personas y asignaciones (T1.3 del Anexo G): crear y editar personas, asignar líderes y terminar asignaciones, solo con el rol administrativo. Antes, invitaciones y alta de cuentas (T1.2 del Anexo G): invitar líderes y administradoras, aceptar con contraseña propia y administrar las cuentas invitadas | **T1.2 publicada y archivada** (cambio `gl-04-invitaciones-cuentas`; borrador en M431, decisiones en M432 a M436, implementación en M442, `bin/ci` en código 0 desde M443, conformidad visual en M445, publicada en `5ff4380` con el CI en verde en M452 y archivada en M454), sin despliegue. **T1.3 implementada y verificada en local** (cambio `gl-04-administracion-personas-asignaciones`; borrador en M429, decisiones en M440 y M441; aprobación para implementar, `bin/ci` en código 0 y conformidad visual el 01/12/2026); faltan el commit, la publicación y el archivo | GL-02, GL-03, GL-05 y GL-13, archivados; T1.2 antes que T1.3 (P-73); para desplegar T1.2 en producción, ADR-8 resuelta y el correo verificado (P-71), y los logs del proxy de Render revisados (P-70) | P-56 a P-63 (decididas en M440 y M441); P-64 a P-73 (aprobadas, M432 y M433) |
-| — | GL-11, tarea 3.3 | Comprobación manual de Pablo y archivo | pendiente (M245) | GL-13, GL-15, GL-14, GL-17 y GL-04, si se implementan | — |
+| 6 | [GL-04](tickets/GL-04-administracion-personas-asignaciones.md) | Administración de personas y asignaciones (T1.3 del Anexo G): crear y editar personas, asignar líderes y terminar asignaciones, solo con el rol administrativo. Antes, invitaciones y alta de cuentas (T1.2 del Anexo G): invitar líderes y administradoras, aceptar con contraseña propia y administrar las cuentas invitadas | **T1.2 publicada y archivada** (cambio `gl-04-invitaciones-cuentas`; borrador en M431, decisiones en M432 a M436, implementación en M442, `bin/ci` en código 0 desde M443, conformidad visual en M445, publicada en `5ff4380` con el CI en verde en M452 y archivada en M454), sin despliegue. **T1.3 implementada y verificada en local** (cambio `gl-04-administracion-personas-asignaciones`; borrador en M429, decisiones en M440 y M441; aprobación para implementar, `bin/ci` en código 0 y conformidad visual el 01/12/2026). **T1.3 publicada y archivada** el 02/12/2026: commit `32a48fe40522d9eedb498ee6c44a271580c1dc38`, CI [46890045293](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46890045293) en verde, y archivo en `4fb3dfe7d4d1fcf385c7ad7d549b97e737cf62c3` ([`2026-12-02-gl-04-administracion-personas-asignaciones`](../openspec/changes/archive/2026-12-02-gl-04-administracion-personas-asignaciones/)), CI [46939878402](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46939878402) en verde; publicados en esta rama, sin despliegue en producción | GL-02, GL-03, GL-05 y GL-13, archivados; T1.2 antes que T1.3 (P-73); para desplegar T1.2 en producción, ADR-8 resuelta y el correo verificado (P-71), y los logs del proxy de Render revisados (P-70) | P-56 a P-63 (decididas en M440 y M441); P-64 a P-73 (aprobadas, M432 y M433) |
+| — | GL-11, tarea 3.3 | Comprobación manual de Pablo y archivo | **comprobado y archivado, sin commit**: comprobación manual de Pablo conforme (tarea 3.3, M558); 4.1 supersedida, no ejecutada según el criterio original, y 4.2 no aplicable (M560); archivo el 03/12/2026 en [`2026-12-03-gl-11-presentacion-inicio-sesion`](../openspec/changes/archive/2026-12-03-gl-11-presentacion-inicio-sesion/), con la spec nueva `sign-in-presentation` (M561). Antes: pendiente (M245); entorno local preparado para la comprobación de Pablo, y la tarea 3.3 y CA7 aclarados respecto del diseño vigente (M540) | GL-13, GL-15, GL-14, GL-17 y GL-04, si se implementan. **Cumplidas para la comprobación local (M540):** GL-13, GL-15, GL-14 y GL-17, archivados; GL-04 cumple porque T1.2 y T1.3 están implementadas, publicadas y archivadas en esta rama. T1.2 sigue sin despliegue en producción por ADR-8 (P-71) | — |
 
 **El orden de lo diferido lo decide Pablo:** GL-04, compartir y revocar
 (I4), el autor sin asignación (I5), el feed y los filtros (I6), y I7, I8 e
@@ -299,7 +302,7 @@ de la elección de Pablo en M429 de seguir D1 y PP-8 para la vista de
 administración. Pablo las decidió en M440, después de la matriz (M437), el
 dictamen (M438) y la presentación breve (M439). En M441 eligió R3 para el
 reenvío y la corrección del correo en P-58. Detalle en el
-[diseño de GL-04](../openspec/changes/gl-04-administracion-personas-asignaciones/design.md).
+[diseño de GL-04](../openspec/changes/archive/2026-12-02-gl-04-administracion-personas-asignaciones/design.md).
 
 | # | Decisión | Estado |
 |---|---|---|
@@ -359,7 +362,16 @@ Detalle en el
    `cad6afe`, sin GL-13.
 5. Con Julio: confirmar la fecha de la entrega final y los criterios
    concretos de revisión de la demo.
-6. GL-11, tarea 3.3: al cierre de esta entrega (M245).
+6. GL-11, tarea 3.3: al cierre de esta entrega (M245). Sus dependencias
+   están cumplidas para la comprobación local: GL-04 está implementado,
+   publicado y archivado en esta rama (T1.2 y T1.3), aunque T1.2 sigue
+   sin despliegue en producción por ADR-8. En M540 se preparó el entorno
+   local con datos ficticios y se aclaró que «no cambiaron» significa que
+   GL-11 no introdujo regresiones respecto del diseño vigente aprobado en
+   GL-13 y GL-15. La comprobación de Pablo resultó conforme (M558); la 4.1
+   quedó supersedida y la 4.2 no aplicable (M560), y el cambio se archivó
+   en M561. Falta el commit y el push del cierre, cada uno con su
+   autorización.
 7. GL-17: revisado por Pablo, con P-54 y P-55 aprobadas (tarea 0.3,
    M415), implementado (M417), con la conformidad visual de Pablo (M420),
    publicado en `1c2f513` con el CI en verde (M424) y archivado el
@@ -370,8 +382,14 @@ Detalle en el
    completa). El 01/12/2026 aprobó implementar (tarea 0.4), después de
    T1.2 (P-73), y T1.3 quedó implementada y verificada en local: `bin/ci`
    en código 0 (tarea 3.1), su conformidad visual (tarea 3.2) y el
-   registro en el diseño (tarea 3.3). Quedan pendientes el commit, el push
-   y el CI remoto (4.1) y el archivo (4.2), cada paso con su autorización.
+   registro en el diseño (tarea 3.3). El 02/12/2026 se publicó en esta
+   rama: commit `32a48fe40522d9eedb498ee6c44a271580c1dc38`, CI
+   [46890045293](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46890045293) en verde (4.1). Se
+   archivó en
+   `openspec/changes/archive/2026-12-02-gl-04-administracion-personas-asignaciones/`,
+   con el commit `4fb3dfe7d4d1fcf385c7ad7d549b97e737cf62c3`, también
+   publicado, y el CI [46939878402](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46939878402) en
+   verde (4.2). Cerrado en la rama, sin despliegue en producción.
 9. GL-04 (T1.2): Pablo decidió P-64 a P-73 (M432 y M433; tarea 0.3
    completa). En M440 sumó las dependencias de T1.3: la atribución de
    invitaciones y el enlace a «Cuentas». En M442 autorizó implementar, y

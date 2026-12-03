@@ -1,7 +1,8 @@
 # Proposal
 
 > **Implementación autorizada por Pablo en M240, publicada y desplegada en
-> M242; sin archivar hasta la comprobación manual de Pablo.** P-32 y P-33 aprobadas en M240. Historia: borrador de M236,
+> M242; comprobación manual de Pablo conforme (M558) y cambio archivado el
+> 03/12/2026 (M561).** P-32 y P-33 aprobadas en M240. Historia: borrador de M236,
 > ajustado en M239.
 
 ## Why

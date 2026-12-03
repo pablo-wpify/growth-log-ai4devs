@@ -1,14 +1,15 @@
 # GL-11. Presentación de la página de inicio de sesión
 
 > Ticket propuesto de la entrega 2 de Growth Log. Lugar en la secuencia:
-> [plan de la entrega 2](../plan-entrega-2.md). Cambio de OpenSpec, en
-> borrador: [`gl-11-presentacion-inicio-sesion`](../../openspec/changes/gl-11-presentacion-inicio-sesion/proposal.md).
-> **Estado (15/11/2026, M243): publicado y desplegado, sin archivar.**
+> [plan de la entrega 2](../plan-entrega-2.md). Cambio de OpenSpec,
+> archivado: [`2026-12-03-gl-11-presentacion-inicio-sesion`](../../openspec/changes/archive/2026-12-03-gl-11-presentacion-inicio-sesion/proposal.md).
+> **Estado (03/12/2026, M561): publicado, desplegado y archivado.** Hasta
+> entonces (M243): publicado y desplegado, sin archivar.
 > - P-32 y P-33 aprobadas por Pablo en M240; implementación autorizada en
 >   el mismo pedido.
 > - Pruebas nuevas, 15 de 15. Estilos de las pantallas internas sin
 >   cambios
->   ([registro](../../openspec/changes/gl-11-presentacion-inicio-sesion/design.md#registro-de-la-implementación-15112026-local-sin-commit)).
+>   ([registro](../../openspec/changes/archive/2026-12-03-gl-11-presentacion-inicio-sesion/design.md#registro-de-la-implementación-15112026-local-sin-commit)).
 > - `bin/ci` con código 0 desde GL-12 (M242); antes lo bloqueaban avisos de
 >   gemas ajenos a GL-11.
 > - Publicado en `4e5c3ef`, directamente en `feature/entrega-2-pp` y sin PR
@@ -16,10 +17,24 @@
 >   sobre `cad6afe` en `success`.
 > - Desplegado en Render con `cad6afe` y verificado en la demo a 1280 y
 >   375 px (M242, tarea 4.3).
-> - **No se archivó en M243:** falta la comprobación manual de Pablo (tarea
->   3.3), sin evidencia ni decisión que la cierre. Sigue el archivo, con su
->   autorización.
+> - **No se archivó en M243 (estado histórico, ya superado):** en ese
+>   momento faltaba la comprobación manual de Pablo (tarea 3.3), sin
+>   evidencia ni decisión que la cerrara, y el archivo seguía pendiente.
+>   La comprobación se cerró en M558 y el cambio se archivó en M561 (ver
+>   «Cierre (03/12/2026)», más abajo).
 > - Historia: borrador de M236, revisado en M238 y ajustado en M239.
+> - **Entrega final (M540, 03/12/2026):** las dependencias de la tarea 3.3
+>   están cumplidas para la comprobación local, GL-04 incluido (T1.2 y
+>   T1.3, publicadas y archivadas en `feature/entrega-final-pp`; T1.2 sin
+>   despliegue en producción por ADR-8). CA7 quedó aclarado y el entorno
+>   local, preparado. Falta la comprobación de Pablo.
+> - **Cierre (03/12/2026):** comprobación manual de Pablo conforme, con el
+>   ancho del aviso aceptado (tarea 3.3, M558). La 4.1 quedó supersedida,
+>   no ejecutada según el criterio original: el push directo de `4e5c3ef`
+>   en M242 sigue registrado como no autorizado. La 4.2 no aplica, porque
+>   no hubo PR ni merge (M560). Cambio archivado en
+>   `openspec/changes/archive/2026-12-03-gl-11-presentacion-inicio-sesion/`, con la spec nueva
+>   `sign-in-presentation` (M561); sin commit.
 
 ## Problema
 
@@ -113,6 +128,12 @@ horizontal.
   pruebas existentes siguen en verde sin modificarse.
 - **CA7.** Los estilos de las pantallas internas (captura rápida y edición
   de una entrada) no cambian.
+  - **Aclaración (M540, 03/12/2026):** GL-13 y GL-15 cambiaron esas
+    pantallas a propósito después de GL-11. Para la comprobación manual
+    (tarea 3.3), CA7 significa que GL-11 no introdujo regresiones
+    respecto del diseño vigente aprobado en GL-13 y GL-15: el login
+    comparte los estilos actuales de los campos, el foco y el botón común,
+    y la captura rápida y la edición conservan su presentación aprobada.
 
 ## Dependencias
 

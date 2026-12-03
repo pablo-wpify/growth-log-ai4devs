@@ -1,7 +1,9 @@
 # Design
 
-> **Publicado y desplegado (M242), sin archivar (M243):** falta la
-> comprobación manual de Pablo (tarea 3.3). P-32 y P-33 aprobadas por
+> **Archivado (03/12/2026, M561).** Publicado y desplegado en M242.
+> Comprobación manual de Pablo conforme (tarea 3.3, M558); 4.1 supersedida,
+> no ejecutada según el criterio original, y 4.2 no aplicable (M560).
+> Antes, sin archivar (M243) hasta esa comprobación. P-32 y P-33 aprobadas por
 > Pablo en M240. `bin/ci` en código 0 desde GL-12. Historia: borrador de M236, revisado en
 > M238 y ajustado en M239. Fuente:
 > `docs/tickets/GL-11-presentacion-inicio-sesion.md`.
@@ -231,6 +233,132 @@ avisos y RSpec con 383 ejemplos y 0 fallos (tarea 3.2).
 **Observación para Pablo, sin cambio:** a 1280 px el aviso ocupa el ancho
 del contenedor (48 rem) y el formulario, 24 rem. La spec no lo fija. Si se
 prefiere el aviso del mismo ancho que el formulario, es un ajuste aparte.
+
+### Registro de la entrega final (03/12/2026, M540)
+
+- **Dependencias de la tarea 3.3:** cumplidas para la comprobación local.
+  GL-13, GL-15, GL-14 y GL-17 están archivados. GL-04 cumple porque está
+  implementado en `feature/entrega-final-pp`: T1.2 publicada y archivada
+  (`4cad893`), y T1.3 publicada en `32a48fe` y archivada en `4fb3dfe`, con
+  el CI en verde. T1.2 sigue sin despliegue en producción por ADR-8.
+- **Aclaración de «no cambiaron»** (tarea 3.3 y CA7): GL-13 cambió a
+  propósito, después de GL-11, el borde de los campos (`#857870`), el foco
+  (terracota, `rgb(166, 70, 42)`) y el botón común, y GL-15 sumó su
+  formulario. La comprobación confirma que GL-11 no introdujo regresiones
+  respecto del diseño vigente aprobado en GL-13 y GL-15: el login comparte
+  los estilos actuales de los campos, el foco y el botón común, y la
+  captura rápida y la edición de una entrada conservan su presentación
+  aprobada. El registro de M244 y las decisiones históricas no cambian.
+- **Spec:** `sign-in-presentation` no necesita cambios. Compara el login
+  con «los campos de las pantallas internas» y de la captura rápida en su
+  estado vigente, y no exige que esas pantallas queden congeladas.
+- **Entorno:** app local preparada con datos ficticios para la
+  comprobación de Pablo en `/session/new`.
+- **Pendiente:** la comprobación y el veredicto de Pablo (3.3); después,
+  decidir qué hacer con 4.1 y 4.2, que remiten a `feature/entrega-2-pp`,
+  ya cerrada, y el archivo (4.4), cada paso con su autorización.
+
+### Registro de la comprobación manual (03/12/2026, M541 a M558)
+
+- **Veredicto de Pablo: conforme** (M558). La tarea 3.3 queda completa.
+- **Contexto:** comprobación en local sobre HEAD
+  `4fb3dfe7d4d1fcf385c7ad7d549b97e737cf62c3`, con el entorno de M540 y solo
+  datos ficticios (`elena.boceto@ficticio.example.test` y la persona «Ada
+  Ejemplo»). Navegador: Chrome 158.0.8127.36. La revisión la dirigió Pablo:
+  declaró el paso a 1280 px y aceptó el ancho del aviso; el agente tomó
+  las capturas y las mediciones de solo lectura con su autorización. Un
+  primer acompañamiento con Selenium (M541) quedó detenido por Pablo
+  (M542); sus artefactos en `~/Descargas/gl-11-3-3/` son preliminares y no
+  forman parte de la evidencia.
+- **Login sin aviso** (`/session/new`, sin sesión), a 1280 × 900 y
+  375 × 812: foco inicial visible en Correo; a 1280, Tab pasa a Contraseña
+  y después a «Iniciar sesión». En los cuatro casos `document.hasFocus()`
+  dio `true` y el contorno fue `3px solid rgb(166, 70, 42)`, con
+  separación de 2 px. Capturas en una ventana visible y activa, con un
+  perfil nuevo (`manual-11` a `manual-14`). Las capturas `manual-01` y
+  `manual-02`, tomadas sin ventana activa (headless), no muestran el anillo
+  del foco inicial; quedan reemplazadas como evidencia por `manual-11` y
+  `manual-14`. `manual-03` y `manual-04` muestran el foco en Contraseña y en
+  el botón a 375 px.
+- **Aviso de error:** un único envío con datos ficticios
+  (`prueba.fallida@ficticio.example.test` y una contraseña inventada).
+  Alerta genérica «Correo o contraseña incorrectos.», con `role="alert"` y
+  antes del formulario; correo conservado, contraseña vacía, ningún campo
+  marcado y sin desplazamiento horizontal. El aviso mide 736 × 50 px a 1280
+  y 343 × 50 px a 375; el formulario, 384 × 220 px y 343 × 220 px. **Pablo
+  acepta ese ancho**, lo que cierra la observación del registro de la
+  implementación sobre el aviso más ancho que el formulario (`manual-05` y
+  `manual-06`). El paso opcional de «demasiados intentos» no se hizo.
+- **Captura rápida y edición de una entrada**
+  (`/personas/1/entradas/nueva` y `/entradas/1/editar`), con la sesión que
+  Pablo inició, a 1280 × 900 y 375 × 812: sin desplazamiento horizontal ni
+  regresiones visuales atribuibles a GL-11. Los campos (borde `#857870`,
+  radio de 6 px), el foco por teclado (terracota de 3 px, separación de
+  2 px) y el botón común («Guardar borrador» y «Guardar cambios»: fondo
+  blanco, texto `#2b2320`, 44 px de alto) siguen los estilos vigentes de
+  GL-13 y GL-15. Es una revisión visual contra ese diseño, sin comparación
+  píxel a píxel (`manual-07` a `manual-10`, cada una con sus variantes
+  `-foco-campo` y `-foco-boton`).
+  - **Observación normal:** en la edición, el formulario es largo y la
+    ventana visible muestra una barra vertical de 15 px; el ancho útil
+    queda en 1265 y 360 px, sin desplazamiento horizontal.
+  - **Discrepancia en `mediciones-captura-edicion.json`:** para el foco en
+    el campo de la captura rápida, el JSON registra `activo: commit`. Ese
+    dato es de una primera pasada en la que Tab saltó del cuadro de texto
+    al botón. Las imágenes `manual-07-captura-rapida-1280-foco-campo.png` y
+    `manual-08-captura-rapida-375-foco-campo.png` se rehicieron después con
+    Shift+Tab desde el botón y muestran el cuadro «¿Qué pasó?» enfocado,
+    pero esa segunda medición no quedó guardada en el JSON. La evidencia
+    del foco en el campo son las capturas, no ese dato del JSON.
+- **Sin cambios de datos:** la revisión de las pantallas internas solo
+  abrió páginas y pulsó Tab, sin guardar ni enviar formularios. El registro
+  del servidor no muestra `POST`, `PATCH` ni `DELETE` después del inicio
+  de sesión de Pablo (09:54:34 UTC) durante esa revisión ni durante las
+  capturas del login.
+- **Capturas:** `manual-01` a `manual-14` en `~/Descargas/gl-11-3-3/manual/`,
+  fuera del repositorio, con las mediciones en `mediciones-captura-edicion.json`
+  y `mediciones-login-ventana-activa.json`.
+- **Pendiente:** decidir qué hacer con 4.1 y 4.2, que remiten a
+  `feature/entrega-2-pp`, ya cerrada, y el archivo (4.4), cada paso con su
+  autorización.
+
+### Resolución de las tareas 4.1 y 4.2 (03/12/2026, M560)
+
+- **4.1, supersedida; no ejecutada según el criterio original.** La tarea
+  pedía commit, push y PR contra `feature/entrega-2-pp`, con el CI remoto.
+  En M242 se pusheó `4e5c3ef` directamente a `feature/entrega-2-pp`, sin PR
+  y sin autorización. Esa rama está cerrada y un PR ya no tiene destino
+  útil. Se conserva como evidencia citada por M242 el CI
+  [43730010839](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/43730010839)
+  sobre `cad6afe`, en `success`; no se volvió a consultar GitHub.
+- **4.2, no aplica:** no hubo PR ni merge.
+- **Alcance de la resolución:** es un cierre administrativo. Las casillas
+  marcadas de 4.1 y 4.2 indican que las tareas quedaron resueltas, no que
+  el PR o el merge se hayan ejecutado. La resolución no acepta ni autoriza
+  retroactivamente el push directo de M242, que sigue registrado como no
+  autorizado.
+- **Pendiente:** el archivo del cambio (4.4), con su autorización. No se
+  ejecutó `openspec archive`.
+
+### Archivo del cambio (03/12/2026, M561)
+
+- **Ubicación:** `openspec/changes/archive/2026-12-03-gl-11-presentacion-inicio-sesion/`,
+  con `openspec archive gl-11-presentacion-inicio-sesion -y` (tarea 4.4).
+  OpenSpec avisó una tarea incompleta, la propia 4.4, que se marcó después
+  del archivo.
+- **Delta aplicado:** se creó la spec principal
+  `openspec/specs/sign-in-presentation/spec.md`, con 8 requisitos. Su
+  Purpose provisorio se reemplazó por el definitivo, que resume la
+  presentación del login sin cambiar el comportamiento de la autenticación.
+- **Estados actualizados:** cabeceras de este diseño y de la propuesta,
+  estado del ticket y fila y próximo paso de GL-11 en el plan de la
+  entrega final.
+- **Resolución de 4.1 y 4.2 sin cambios:** se mantiene la de M560. No hubo
+  PR ni merge, y el push directo de `4e5c3ef` en M242 sigue registrado como
+  no autorizado.
+- **Validación:** `openspec validate --all --strict`, 23 de 23, código 0, y
+  `git diff --check` en código 0.
+- **Pendiente:** commit y push del cierre, cada uno con su autorización.
 
 ## Risks / Trade-offs
 
