@@ -3,8 +3,9 @@
 > Ticket propuesto de la entrega 2 de Growth Log. Lugar en la secuencia:
 > [plan de la entrega 2](../plan-entrega-2.md). Cambio de OpenSpec,
 > archivado: [`2026-12-03-gl-11-presentacion-inicio-sesion`](../../openspec/changes/archive/2026-12-03-gl-11-presentacion-inicio-sesion/proposal.md).
-> **Estado (03/12/2026, M561): publicado, desplegado y archivado.** Hasta
-> entonces (M243): publicado y desplegado, sin archivar.
+> **Estado (03/12/2026, M572): cerrado. Publicado, desplegado y archivado;
+> el cierre se publicó en `259e6bd` con el CI en verde.** Hasta entonces
+> (M243): publicado y desplegado, sin archivar.
 > - P-32 y P-33 aprobadas por Pablo en M240; implementación autorizada en
 >   el mismo pedido.
 > - Pruebas nuevas, 15 de 15. Estilos de las pantallas internas sin
@@ -34,7 +35,13 @@
 >   en M242 sigue registrado como no autorizado. La 4.2 no aplica, porque
 >   no hubo PR ni merge (M560). Cambio archivado en
 >   `openspec/changes/archive/2026-12-03-gl-11-presentacion-inicio-sesion/`, con la spec nueva
->   `sign-in-presentation` (M561); sin commit.
+>   `sign-in-presentation` (M561).
+> - **Publicación del cierre (03/12/2026, M572):** commit
+>   `259e6bd7086f4718b440768cda00a65661c98f9d`, publicado con push
+>   fast-forward en `growth-log-publico/feature/entrega-final-pp`, sin
+>   force. CI [47123307431](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47123307431) (evento push) en
+>   `success` al primer intento, con `scan_ruby`, `scan_js`, `lint` y `test`
+>   en `success`.
 
 ## Problema
 

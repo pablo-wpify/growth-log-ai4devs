@@ -360,6 +360,24 @@ prefiere el aviso del mismo ancho que el formulario, es un ajuste aparte.
   `git diff --check` en código 0.
 - **Pendiente:** commit y push del cierre, cada uno con su autorización.
 
+### Publicación del cierre (03/12/2026, M572)
+
+- **Commit:** `259e6bd7086f4718b440768cda00a65661c98f9d`
+  («docs(gl-11): cerrar y archivar presentación de inicio de sesión»), con
+  el archivo del cambio, la spec `sign-in-presentation`, el ticket, el plan
+  y los registros M540 a M565.
+- **Push:** fast-forward de un solo commit en
+  `growth-log-publico/feature/entrega-final-pp`, desde `4fb3dfe`, sin
+  force, con la cuenta `pablo-wpify`; después se restauró
+  `ppeuscovich-collab`. Un primer intento hacia `origin` se detuvo antes de
+  publicar, porque ese remoto tiene el push desactivado.
+- **CI remoto:** run [47123307431](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47123307431), workflow «CI», evento push, en `success` al
+  primer intento. Jobs `scan_ruby`, `scan_js`, `lint` y `test`, todos en
+  `success`. No se consultaron los registros de `test`, así que no se
+  informa la cantidad de ejemplos.
+- **Estado:** GL-11 cerrado. Las entradas anteriores de este registro
+  describen lo que se sabía en cada momento.
+
 ## Risks / Trade-offs
 
 - **Sin mock:** el juicio estético depende de Pablo; las pruebas comprueban

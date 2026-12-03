@@ -17,6 +17,7 @@
 | M560 | 2026-12-03 11:40:33 | resolución documental de tareas | [Resolver las tareas 4.1 y 4.2](M560-2026-12-03-resolver-tareas-4-1-y-4-2.md) |
 | M561 | 2026-12-03 12:29:27 | archivo del cambio | [Archivar GL-11 (tarea 4.4)](M561-2026-12-03-archivar-gl-11.md) |
 | M565 | 2026-12-03 13:40:42 | corrección documental tras la revisión | [Ajustes de revisión al cierre archivado](M565-2026-12-03-ajustes-revision-cierre.md) |
+| M572 | 2026-12-03 14:22:18 | registro de la publicación y el CI | [Publicación del cierre de GL-11](M572-2026-12-03-publicacion-cierre-gl-11.md) |
 
 M236 tenía dos fases. En la primera pidió verificar el checkout antes de
 editar: rama, sincronización con el remoto, el merge del PR #7 con su CI
@@ -41,6 +42,11 @@ aplicable. M561 archivó el cambio en
 con la spec nueva `sign-in-presentation`, sin commit. M562 a M564
 (material de revisión, un reenvío y una pregunta) no tienen registro
 propio; M565 aclaró en el ticket que la viñeta de M243 es histórica.
+M566 a M571, sin registro propio, prepararon y revisaron el stage, crearon
+el commit `259e6bd`, detuvieron un intento de push hacia `origin` (push
+desactivado) y publicaron en `growth-log-publico`, con el CI
+[47123307431](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47123307431) en verde. M572 registró esa publicación: GL-11
+queda cerrado.
 
 **Numeración.** El número sale de la posición en la transcripción, con el
 mismo procedimiento que en GL-10. Un mensaje con imagen ocupa dos
