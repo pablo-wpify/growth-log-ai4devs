@@ -24,6 +24,7 @@
 | M424 | 2026-11-22 13:09:29 | publicación (push) y CI remoto | [Publicación de GL-17 con push](M424-2026-11-22-push-gl-17.md) |
 | M425 | 2026-11-22 13:14:34 | archivo de OpenSpec, local y sin commit | [Archivo local de GL-17](M425-2026-11-22-archivo-gl-17.md) |
 | M426 | 2026-11-22 13:26:27 | publicación local (commit), sin push | [Commit local del archivo de GL-17](M426-2026-11-22-commit-archivo-gl-17.md) |
+| M427 | 2026-11-22 13:32:07 | publicación (push) y CI remoto | [Publicación del archivo de GL-17 con push](M427-2026-11-22-push-archivo-gl-17.md) |
 
 Evaluación de posibles mejoras de UI/UX de la pantalla «Personas». M404 a
 M407 no implementan cambios ni pertenecen a ningún ticket: GL-13 y GL-14
@@ -51,7 +52,8 @@ ajustaron el stage, sin registro propio. M423 autorizó y creó el commit
 local de GL-17, sin push. M424 lo publicó (`1c2f513`), con el CI
 [45026017961](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/45026017961) en verde. M425 archivó
 el cambio en local, con el delta aplicado a `people-browsing`, y M426
-creó el commit local de ese archivo, sin push.
+creó el commit local de ese archivo, sin push. M427 lo publicó
+(`dfb9c1e`), con el CI [45028008695](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/45028008695) en verde.
 
 La numeración es por posición (opción A), confirmada por Pablo en M412
 y M413. «logut» y «logout», enviados después de M406, son intentos de
