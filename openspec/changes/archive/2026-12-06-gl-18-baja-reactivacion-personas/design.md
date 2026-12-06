@@ -1,10 +1,11 @@
 # Design
 
-> **Implementado y verificado en local (06/12/2026), sin publicar.** P-74 a
-> P-78 resueltas por Pablo. Implementado en M608, con `bin/ci` en código 0
-> (662 ejemplos, 0 fallas), y conformidad visual de Pablo (tarea 3.2,
-> M610), con observaciones menores no bloqueantes. Faltan la publicación
-> (4.1) y el archivo (4.2). Fuente:
+> **Publicado y archivado (06/12/2026).** P-74 a P-78 resueltas por Pablo.
+> Implementado en M608, con `bin/ci` en código 0 (662 ejemplos, 0 fallas),
+> y conformidad visual de Pablo (tarea 3.2, M610), con observaciones
+> menores no bloqueantes. Publicado en `935b5e9` con el CI
+> [47661073034](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47661073034) en verde (4.1) y archivado
+> en M619 (4.2). Fuente:
 > `docs/tickets/GL-18-baja-reactivacion-personas.md`.
 
 ## Context
@@ -143,8 +144,8 @@ Ninguna (P-77).
 
 Ninguna: P-74 a P-78 están resueltas, GL-18 figura en la secuencia del
 plan de la entrega final (fila 7, tarea 0.5) y la implementación está
-autorizada (tarea 0.4) y completada (M608). Quedan la publicación (4.1) y
-el archivo (4.2), cada paso con su autorización.
+autorizada (tarea 0.4) y completada (M608). La publicación (4.1) y el
+archivo (4.2) también están completos.
 
 ## Registro
 
@@ -252,3 +253,24 @@ ni I5 y sin desplegar.
     cuerpo son propias de Chrome sin interfaz con un perfil nuevo.
 - **Pendiente:** el commit, el push, el CI remoto y el archivo (4.1 y 4.2),
   cada paso con su autorización. La validación (0.2) quedó registrada.
+
+### Publicación y archivo (06/12/2026, M613 a M619)
+
+- **Estados vigentes antes del commit (M613 y M614):** ticket, plan,
+  propuesta y diseño pasaron a «implementado y verificado en local».
+- **Commit (M615):** `935b5e945d8d715568855235f42505f6f6775474`
+  («feat(gl-18): dar de baja y reactivar personas»), con 25 archivos.
+- **Publicación (M617):** push fast-forward de un solo commit en
+  `growth-log-publico/feature/entrega-final-pp`, desde `96bef4c`, sin
+  force, con la cuenta `pablo-wpify`; después se restauró
+  `ppeuscovich-collab`.
+- **CI remoto (M618):** run [47661073034](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47661073034), workflow «CI», evento push, en `success`
+  al primer intento, con `scan_ruby`, `scan_js`, `lint` y `test` en
+  `success`. No se consultaron los registros de `test`; no se informa la
+  cantidad de ejemplos del CI remoto.
+- **Archivo (M619):** `openspec archive gl-18-baja-reactivacion-personas
+  -y` movió el cambio a `openspec/changes/archive/2026-12-06-gl-18-baja-reactivacion-personas/` y aplicó el delta
+  a la spec principal `people-administration`, con tres requisitos
+  agregados. `openspec validate --all --strict`: 23 de 23, código 0.
+- **Estado:** GL-18 publicado y archivado. El commit del archivo y su
+  publicación quedan pendientes, cada uno con su autorización.

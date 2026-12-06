@@ -1,10 +1,11 @@
 # Proposal
 
-> **Implementado y verificado en local (06/12/2026), sin publicar.**
-> Decisiones P-74 a P-78 resueltas por Pablo. Implementado en M608, con
-> `bin/ci` en código 0 (662 ejemplos, 0 fallas), y conformidad visual de
-> Pablo (tarea 3.2, M610), con observaciones menores no bloqueantes. Faltan
-> la publicación (4.1) y el archivo (4.2). Fuente:
+> **Publicado y archivado (06/12/2026).** P-74 a P-78 resueltas por Pablo.
+> Implementado en M608, con `bin/ci` en código 0 (662 ejemplos, 0 fallas),
+> y conformidad visual de Pablo (tarea 3.2, M610), con observaciones
+> menores no bloqueantes. Publicado en `935b5e9` con el CI
+> [47661073034](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47661073034) en verde (4.1) y archivado
+> en M619 (4.2). Fuente:
 > `docs/tickets/GL-18-baja-reactivacion-personas.md`.
 
 ## Why

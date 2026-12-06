@@ -39,5 +39,5 @@ El trabajo tiene dos fases:
 
 ## 4. Publicación y cierre (cada paso con su autorización)
 
-- [ ] 4.1 Commit, push y CI remoto, con enlace y SHA
-- [ ] 4.2 Archivo del cambio con el delta aplicado a `people-administration` y `openspec validate --all --strict`
+- [x] 4.1 Commit, push y CI remoto, con enlace y SHA. Evidencia: 06/12/2026: commit `935b5e945d8d715568855235f42505f6f6775474` («feat(gl-18): dar de baja y reactivar personas»), publicado con push fast-forward en `growth-log-publico/feature/entrega-final-pp` con la cuenta `pablo-wpify`; CI [47661073034](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47661073034) en `success` al primer intento, con `scan_ruby`, `scan_js`, `lint` y `test` en `success`
+- [x] 4.2 Archivo del cambio con el delta aplicado a `people-administration` y `openspec validate --all --strict`. Evidencia: 06/12/2026, M619: `openspec archive gl-18-baja-reactivacion-personas -y` movió el cambio a `openspec/changes/archive/2026-12-06-gl-18-baja-reactivacion-personas/` y aplicó el delta a `openspec/specs/people-administration/spec.md`: tres requisitos agregados («Dar de baja una persona», «Reactivar una persona» y «Baja y reactivación repetidas y sin feedback»). `openspec validate --all --strict`: 23 de 23, código 0. Sin commit ni push

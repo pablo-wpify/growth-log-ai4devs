@@ -4,13 +4,14 @@
 > secuencia: [plan de la entrega final](../plan-entrega-final.md), única
 > fuente de la secuencia de esta entrega, donde figura en la fila 7 de la
 > secuencia (tarea 0.5).
-> Cambio de OpenSpec, sin archivar:
-> [`gl-18-baja-reactivacion-personas`](../../openspec/changes/gl-18-baja-reactivacion-personas/proposal.md).
-> **Estado (06/12/2026): implementado y verificado en local, sin
-> publicar.** Decisiones P-74 a P-78 resueltas por Pablo. Implementado en
-> M608, con `bin/ci` en código 0, con 662 ejemplos y 0 fallas; conformidad
-> visual de Pablo (tarea 3.2, M610), con observaciones menores no
-> bloqueantes. Faltan la publicación (4.1) y el archivo (4.2).
+> Cambio de OpenSpec, archivado:
+> [`2026-12-06-gl-18-baja-reactivacion-personas`](../../openspec/changes/archive/2026-12-06-gl-18-baja-reactivacion-personas/proposal.md).
+> **Estado (06/12/2026): publicado y archivado.** Decisiones P-74 a P-78
+> resueltas por Pablo. Implementado en M608, con `bin/ci` en código 0, con
+> 662 ejemplos y 0 fallas; conformidad visual de Pablo (tarea 3.2, M610),
+> con observaciones menores no bloqueantes. Publicado en `935b5e9` con el
+> CI [47661073034](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47661073034) en verde (4.1) y
+> archivado en M619 (4.2).
 
 ## Origen
 
@@ -83,7 +84,7 @@ su historial y sin leer feedback.
 ## Decisiones de Pablo (06/12/2026)
 
 Detalle en el
-[diseño](../../openspec/changes/gl-18-baja-reactivacion-personas/design.md):
+[diseño](../../openspec/changes/archive/2026-12-06-gl-18-baja-reactivacion-personas/design.md):
 
 - **P-74.** Dar de baja conserva las asignaciones activas, sin borrar
   asignaciones ni entradas. Al reactivar, los líderes con asignación activa

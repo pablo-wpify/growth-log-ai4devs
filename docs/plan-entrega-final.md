@@ -58,8 +58,9 @@
 > por Pablo el mismo día (secciones 2, 5.7 y 6). Ese día se implementó y
 > verificó en local (M608): `bin/ci` en código 0, con 662 ejemplos y 0
 > fallas, y conformidad visual de Pablo (tarea 3.2, M610), con
-> observaciones menores no bloqueantes. Faltan la publicación y el
-> archivo.
+> observaciones menores no bloqueantes. Se publicó en `935b5e9`, con el CI
+> [47661073034](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47661073034) en verde, y se
+> archivó (M619).
 
 ## 1. Punto de partida
 
@@ -131,7 +132,7 @@
 | 4 | [GL-14](tickets/GL-14-mejoras-listado-personas.md) | Mejoras funcionales del listado «Personas» | **publicado y archivado** el 21/11/2026: commit `ca2d5da`, CI [44938564609](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/44938564609) en verde (M395 y M401); decisiones P-41 a P-53 aprobadas (M257 y M258) | GL-05, GL-06, GL-07; GL-13 para los tokens y componentes; GL-16 para publicar (`bin/ci`) | — |
 | 5 | [GL-17](tickets/GL-17-presentacion-listado-personas.md) | Presentación del listado «Personas»: total y aviso en dos líneas, y «Registrar la primera» como acción secundaria (alternativa B de M405) | **publicado y archivado**: commit `1c2f513`, CI [45026017961](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/45026017961) en verde (M424) y archivo el 22/11/2026 en [`2026-11-22-gl-17-presentacion-listado-personas`](../openspec/changes/archive/2026-11-22-gl-17-presentacion-listado-personas/) (M425); borrador en M408, P-54 y P-55 aprobadas (M415), implementado en M417 con `bin/ci` en código 0 y conformidad visual de Pablo (M420) | GL-14 y GL-13, archivados | — |
 | 6 | [GL-04](tickets/GL-04-administracion-personas-asignaciones.md) | Administración de personas y asignaciones (T1.3 del Anexo G): crear y editar personas, asignar líderes y terminar asignaciones, solo con el rol administrativo. Antes, invitaciones y alta de cuentas (T1.2 del Anexo G): invitar líderes y administradoras, aceptar con contraseña propia y administrar las cuentas invitadas | **T1.2 publicada y archivada** (cambio `gl-04-invitaciones-cuentas`; borrador en M431, decisiones en M432 a M436, implementación en M442, `bin/ci` en código 0 desde M443, conformidad visual en M445, publicada en `5ff4380` con el CI en verde en M452 y archivada en M454), sin despliegue. **T1.3 implementada y verificada en local** (cambio `gl-04-administracion-personas-asignaciones`; borrador en M429, decisiones en M440 y M441; aprobación para implementar, `bin/ci` en código 0 y conformidad visual el 01/12/2026). **T1.3 publicada y archivada** el 02/12/2026: commit `32a48fe40522d9eedb498ee6c44a271580c1dc38`, CI [46890045293](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46890045293) en verde, y archivo en `4fb3dfe7d4d1fcf385c7ad7d549b97e737cf62c3` ([`2026-12-02-gl-04-administracion-personas-asignaciones`](../openspec/changes/archive/2026-12-02-gl-04-administracion-personas-asignaciones/)), CI [46939878402](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46939878402) en verde; publicados en esta rama, sin despliegue en producción | GL-02, GL-03, GL-05 y GL-13, archivados; T1.2 antes que T1.3 (P-73); para desplegar T1.2 en producción, ADR-8 resuelta y el correo verificado (P-71), y los logs del proxy de Render revisados (P-70) | P-56 a P-63 (decididas en M440 y M441); P-64 a P-73 (aprobadas, M432 y M433) |
-| 7 | [GL-18](tickets/GL-18-baja-reactivacion-personas.md) | Baja y reactivación de personas desde la ficha de administración (T7.1 del Anexo G; criterios 1.6, 1.7 y 1.14) | **implementado y verificado en local, sin publicar** (cambio `gl-18-baja-reactivacion-personas`): P-74 a P-78 resueltas por Pablo (tarea 0.3); implementado en M608 con `bin/ci` en código 0, con 662 ejemplos y 0 fallas; conformidad visual de Pablo (tarea 3.2, M610), con observaciones menores no bloqueantes. Faltan la publicación (4.1) y el archivo (4.2) | T1.3 de GL-04, archivada (en el Anexo G, T7.1 depende solo de T1.3). GL-03 y GL-05, archivados, son antecedentes: aportan el alcance de personas y el estado activo que GL-18 reutiliza. No requiere ADR-8 ni despliegue | — (P-74 a P-78 resueltas) |
+| 7 | [GL-18](tickets/GL-18-baja-reactivacion-personas.md) | Baja y reactivación de personas desde la ficha de administración (T7.1 del Anexo G; criterios 1.6, 1.7 y 1.14) | **publicado y archivado** (cambio archivado en [`2026-12-06-gl-18-baja-reactivacion-personas`](../openspec/changes/archive/2026-12-06-gl-18-baja-reactivacion-personas/)): P-74 a P-78 resueltas por Pablo (tarea 0.3); implementado en M608 con `bin/ci` en código 0, con 662 ejemplos y 0 fallas; conformidad visual de Pablo (tarea 3.2, M610), con observaciones menores no bloqueantes; publicado en `935b5e945d8d715568855235f42505f6f6775474` con el CI [47661073034](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47661073034) en verde (4.1) y archivado en M619 (4.2) | T1.3 de GL-04, archivada (en el Anexo G, T7.1 depende solo de T1.3). GL-03 y GL-05, archivados, son antecedentes: aportan el alcance de personas y el estado activo que GL-18 reutiliza. No requiere ADR-8 ni despliegue | — (P-74 a P-78 resueltas) |
 | — | GL-11, tarea 3.3 | Comprobación manual de Pablo y archivo | **cerrado: comprobado, archivado y publicado**; cierre publicado en `259e6bd7086f4718b440768cda00a65661c98f9d` con el CI [47123307431](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47123307431) en verde (M572): comprobación manual de Pablo conforme (tarea 3.3, M558); 4.1 supersedida, no ejecutada según el criterio original, y 4.2 no aplicable (M560); archivo el 03/12/2026 en [`2026-12-03-gl-11-presentacion-inicio-sesion`](../openspec/changes/archive/2026-12-03-gl-11-presentacion-inicio-sesion/), con la spec nueva `sign-in-presentation` (M561). Antes: pendiente (M245); entorno local preparado para la comprobación de Pablo, y la tarea 3.3 y CA7 aclarados respecto del diseño vigente (M540) | GL-13, GL-15, GL-14, GL-17 y GL-04, si se implementan. **Cumplidas para la comprobación local (M540):** GL-13, GL-15, GL-14 y GL-17, archivados; GL-04 cumple porque T1.2 y T1.3 están implementadas, publicadas y archivadas en esta rama. T1.2 sigue sin despliegue en producción por ADR-8 (P-71) | — |
 
 **El orden de lo diferido lo decide Pablo:** GL-04, compartir y revocar
@@ -362,7 +363,7 @@ Detalle en el
 
 Baja y reactivación de personas. Aprobarlas no autoriza implementar
 (tarea 0.4). Detalle en el
-[diseño de GL-18](../openspec/changes/gl-18-baja-reactivacion-personas/design.md).
+[diseño de GL-18](../openspec/changes/archive/2026-12-06-gl-18-baja-reactivacion-personas/design.md).
 
 | # | Decisión | Estado |
 |---|---|---|
@@ -467,12 +468,13 @@ Baja y reactivación de personas. Aprobarlas no autoriza implementar
 10. GL-18 (T7.1): P-74 a P-78 resueltas (tarea 0.3) e implementado y
     verificado en local (M608): `bin/ci` en código 0, con 662 ejemplos y 0
     fallas, y conformidad visual de Pablo (tarea 3.2, M610), con
-    observaciones menores no bloqueantes. Faltan la publicación (4.1) y el
-    archivo (4.2), cada paso con su autorización.
+    observaciones menores no bloqueantes. Publicado en `935b5e9`, con el CI
+    [47661073034](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47661073034) en verde (4.1), y
+    archivado en M619 (4.2). Cerrado en la rama, sin despliegue.
     Depende solo de T1.3, ya cerrada; GL-03 y GL-05, archivados, son
     antecedentes, no dependencias. No necesita ADR-8 ni despliegue.
 
 GL-13 (M264), GL-15 (18/11/2026, pedido sin número), GL-14 (M395),
 GL-17 (M417, grupos 1 a 3), T1.2 de GL-04 (M442), T1.3 de GL-04
 (01/12/2026) y GL-18 (M608) tienen autorización para implementar. GL-18
-está implementado en local, todavía sin publicar.
+está publicado y archivado.

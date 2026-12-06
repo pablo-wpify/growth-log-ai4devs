@@ -18,6 +18,8 @@
 | M610 | 2026-12-06 13:46:09 | conformidad visual | [Conformidad visual de GL-18 (tarea 3.2)](M610-2026-12-06-conformidad-visual.md) |
 | M611 | 2026-12-06 13:53:07 | validación | [Validación de GL-18 (tarea 0.2)](M611-2026-12-06-validacion-0-2.md) |
 | M612 | 2026-12-06 14:02:04 | publicación: preparación del stage | [Candidato de commit de GL-18](M612-2026-12-06-candidato-commit.md) |
+| M619 | 2026-12-06 14:33:27 | publicación registrada y archivo del cambio | [Cerrar las tareas 4.1 y 4.2 de GL-18](M619-2026-12-06-cierre-4-1-4-2.md) |
+| M620 | 2026-12-06 14:36:12 | ajuste de la spec principal tras el archivo | [Purpose de people-administration](M620-2026-12-06-purpose-people-administration.md) |
 
 GL-18 es la tarea T7.1 del Anexo G (I7): baja y reactivación de personas
 desde la ficha de administración. Sus antecedentes, de solo lectura y sin
@@ -26,7 +28,14 @@ registro propio, son M601 (revisión de ADR-8, P-70 y P-71) y M602
 el borrador, M604 cerró P-74 a P-78, M605 a M607 lo sumaron al plan y
 alinearon sus dependencias, M608 lo implementó con `bin/ci` en verde,
 M609 y M610 cubrieron la conformidad visual, M611 registró la validación
-y M612 preparó el candidato de commit, sin commit ni push.
+y M612 preparó el candidato de commit, sin commit ni push. M613 a M618,
+sin registro propio, corrigieron los estados vigentes, crearon el commit
+`935b5e9`, lo publicaron y leyeron el CI
+[47661073034](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47661073034), en verde; M616 solo
+reenviaba un informe. M619 cerró las tareas 4.1 y 4.2: GL-18 quedó
+publicado y archivado. M620 ajustó el `Purpose` de la spec principal
+`people-administration` para incluir la baja y la reactivación; se
+registró en M621.
 
 La numeración es por posición en la transcripción, como en las demás
 etapas de la entrega final.
