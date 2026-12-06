@@ -24,6 +24,7 @@
 | M650 | 2026-12-06 17:18:34 | archivo del cambio | [Cerrar la tarea 4.2 y archivar GL-19](M650-2026-12-06-cierre-4-2.md) |
 | M651 | 2026-12-06 17:21:42 | ajuste de las specs principales tras el archivo | [Purpose de feedback-summary y feedback-capture](M651-2026-12-06-purpose-feedback.md) |
 | M660 | 2026-12-06 17:36:03 | seguimiento documental posterior al archivo | [Seguimiento del CI del cierre de GL-19](M660-2026-12-06-seguimiento-ci-cierre.md) |
+| M665 | 2026-12-06 21:54:45 | seguimiento documental posterior al archivo | [Resultado del CI del seguimiento de GL-19](M665-2026-12-06-ci-seguimiento.md) |
 
 GL-19 es el primer incremento de I4 del Anexo G: compartir y revocar una
 entrada lista entre líderes que acompañan a la misma persona. M632 creó el
@@ -45,7 +46,10 @@ registro individual, prepararon el stage, crearon y publicaron el commit
 del cierre `88aecf7` y siguieron su CI
 [47679090270](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47679090270): el intento 1 falló solo en `test`, por una falla
 intermitente de Selenium en una prueba de T1.3, y el intento 2, que
-reintentó solo ese job, pasó. M660 registró ese seguimiento.
+reintentó solo ese job, pasó. M660 registró ese seguimiento. M661 a M664,
+sin registro individual, crearon y publicaron el commit del seguimiento
+`bf109b0` y leyeron su CI [47706478202](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47706478202), en verde al
+primer intento. M665 registró ese resultado.
 
 La numeración es por posición en la transcripción, como en las demás
 etapas de la entrega final. M643 pedía registrar «desde M633», número que

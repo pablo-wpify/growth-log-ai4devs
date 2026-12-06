@@ -351,3 +351,25 @@ cierre.
   `88aecf7` (CI 47679090270, en verde en el intento 2). La prueba
   intermitente no se modificó: corresponde a T1.3, fuera de GL-19, y queda
   como hallazgo aparte.
+
+### Publicación del seguimiento (06/12/2026, M661 a M665)
+
+La sección anterior describe el estado de M660, antes del commit del
+seguimiento.
+
+- **Stage y commit (M661 y M662):** 6 archivos por ruta explícita, con
+  `.claude/` fuera; commit `bf109b09deb93e4a36342f101266f9c93e63166e` («docs(gl-19): registrar resultado del
+  CI de cierre»), sobre `88aecf7`, con el registro M660 y la sección
+  anterior.
+- **Publicación (M663):** push fast-forward de un solo commit en
+  `growth-log-publico/feature/entrega-final-pp`, desde `88aecf7`, sin
+  force, con la cuenta `pablo-wpify`; después se restauró
+  `ppeuscovich-collab`.
+- **CI [47706478202](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47706478202) (M664):** workflow «CI», evento push, en `success` al primer
+  intento, con `scan_ruby`, `scan_js`, `lint` y `test` en `success`. No se
+  consultaron los registros de `test`; no se informa la cantidad de
+  ejemplos remotos.
+- **Estado:** GL-19 cerrado. Código en `46e0ff4` (CI 47676809546), cierre
+  en `88aecf7` (CI 47679090270, intento 2) y seguimiento en `bf109b0` (CI
+  47706478202), todos en verde. La prueba intermitente de T1.3 no se
+  modificó.

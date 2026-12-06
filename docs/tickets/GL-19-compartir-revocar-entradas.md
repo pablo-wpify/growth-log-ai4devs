@@ -12,6 +12,8 @@
 > `88aecf7`; su CI [47679090270](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47679090270) falló en el intento 1
 > solo en `test`, por una falla intermitente de Selenium en una prueba de
 > sistema de T1.3, y pasó en el intento 2, al reintentar solo ese job.
+> El seguimiento se publicó en `bf109b0`, con el CI
+> [47706478202](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47706478202) en verde al primer intento.
 > Decisiones P-79 a P-87 resueltas por Pablo (06/12/2026).
 
 ## Origen
