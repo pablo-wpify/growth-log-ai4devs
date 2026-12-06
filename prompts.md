@@ -77,6 +77,9 @@ cambio que este índice.
 - **M393 y M394** (21/11/2026, 15:08 y 15:14 UTC): copia del diff a
   `~/Descargas` y commit local del paquete documental de GL-14
   (`0662e70`). Sin registro propio.
+- **M403** (21/11/2026, 19:22 UTC): diagnóstico de solo lectura de la demo en Render
+  frente a `feature/entrega-final-pp`. El pedido prohibía cambiar
+  archivos. Sin registro propio.
 - **M409** (21/11/2026, 21:11 UTC): copia de los documentos del
   borrador de GL-17 a `~/Descargas/gl-17-borrador/`. Sin registro
   propio.
