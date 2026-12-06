@@ -6,7 +6,9 @@
 > historial. Por indicación de Pablo, este ticket no se suma todavía al
 > [plan de la entrega final](../plan-entrega-final.md).
 > Sin cambio de OpenSpec: toca solo una prueba y no cambia requisitos.
-> **Estado (06/12/2026): implementado y verificado en local, sin commit.**
+> **Estado (06/12/2026): publicado, con el CI remoto en verde.** Commit
+> `5b7f40e` y CI [47715080380](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47715080380) en `success` al
+> primer intento (M681).
 
 ## Problema
 
@@ -63,8 +65,20 @@ siguientes lo leen a él. Sin esperas fijas ni reintentos.
   - archivo completo: 10 de 10;
   - `bin/ci` en código 0, con 699 ejemplos y 0 fallos.
 
-## Pendiente
+## Publicación (06/12/2026)
 
-Commit, push y CI remoto, cada paso con su autorización. El registro de
-pedidos está en
+- **Commit (M677):** `5b7f40e4cb577f94aa77544886e1faa6796c510a`
+  («test(gl-20): estabilizar prueba de sistema de T1.3»), sobre `49b14ba`.
+- **Publicación (M678):** push fast-forward de un solo commit en
+  `growth-log-publico/feature/entrega-final-pp`, sin force, con la cuenta
+  `pablo-wpify`; después se restauró `ppeuscovich-collab`.
+- **CI [47715080380](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47715080380) (M679 y M680):** `success` al
+  primer intento, con `scan_ruby`, `scan_js`, `lint` y `test` en verde. No
+  se consultaron los registros de `test`; no se informa la cantidad de
+  ejemplos remotos.
+- **Alcance de esta evidencia:** es la primera corrida remota con el
+  ajuste. La evidencia de estabilidad sigue siendo la local: 180 de 180
+  corridas de `[1:4]` a 375 px.
+
+El registro de pedidos está en
 [mantenimiento de pruebas](../prompts/mantenimiento-pruebas/README.md).

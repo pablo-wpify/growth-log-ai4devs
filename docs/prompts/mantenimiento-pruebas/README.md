@@ -10,6 +10,7 @@
 |---|---|---|---|
 | M672 | 2026-12-06 22:09:06 | mantenimiento de pruebas | [Estabilizar la prueba de sistema de T1.3](M672-2026-12-06-estabilizar-prueba-t1-3.md) |
 | M675 | 2026-12-06 23:08:33 | registro de un mantenimiento | [Documentar la estabilización como GL-20](M675-2026-12-06-documentar-gl-20.md) |
+| M681 | 2026-12-06 23:23:34 | seguimiento de la publicación | [Publicación de GL-20](M681-2026-12-06-publicacion-gl-20.md) |
 
 Mantenimiento de pruebas que no pertenece al ticket en curso, separado de
 la [etapa de seguridad de dependencias](../mantenimiento-dependencias/README.md).
@@ -20,8 +21,12 @@ desactivado; el ajuste toca solo el spec. M673, sin registro propio,
 completó la verificación; M674, también sin registro propio, pidió
 corregir una frase del comentario que no estaba duplicada en el archivo,
 y no hubo cambios. M675 lo documentó como
-[GL-20](../../tickets/GL-20-estabilizar-prueba-sistema-t1-3.md). Sin
-commit, push ni CI remoto.
+[GL-20](../../tickets/GL-20-estabilizar-prueba-sistema-t1-3.md). M676 a
+M680, sin registro propio, prepararon el stage, crearon el commit
+`5b7f40e`, lo publicaron y leyeron su CI [47715080380](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47715080380), en
+verde al primer intento; M680 repitió el texto de M679. M681 registró la
+publicación: es la primera corrida remota con el ajuste, y la evidencia de
+estabilidad sigue siendo la local (180 de 180 a 375 px).
 
 La numeración es por posición en la transcripción, como en las demás
 etapas de la entrega final. M670 (borrar un archivo local con una
