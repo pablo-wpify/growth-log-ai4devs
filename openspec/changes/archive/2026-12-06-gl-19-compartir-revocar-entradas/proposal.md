@@ -1,8 +1,9 @@
 # Proposal
 
-> **Implementado y verificado en local (06/12/2026)** con `bin/ci` (699
-> ejemplos, 0 fallos) y con la conformidad visual de Pablo (tarea 3.2).
-> Pendientes: la publicación (4.1) y el archivo (4.2). Decisiones P-79 a
+> **Publicado, con el CI remoto en verde, y archivado (06/12/2026).**
+> `bin/ci` local con 699 ejemplos y 0 fallos, conformidad visual de Pablo
+> (tarea 3.2), commit `46e0ff4` y CI [47676809546](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47676809546) en `success` (tarea 4.1), y
+> archivado en M650 (tarea 4.2). Decisiones P-79 a
 > P-87 resueltas por Pablo el 06/12/2026.
 > Fuente: `docs/tickets/GL-19-compartir-revocar-entradas.md`.
 

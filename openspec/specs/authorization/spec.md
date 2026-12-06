@@ -123,13 +123,13 @@ a las que tiene acceso.
 - **THEN** la persona está en el alcance de las dos
 
 ### Requirement: Lectura de entradas por autoría
-El alcance de entradas de una cuenta SHALL contener exactamente las
-entradas de su autoría. La lectura MUST NOT depender de que la cuenta
-tenga una asignación activa con la persona ni de que la persona esté
-activa (PP-3, PP-4, PP-9, AM-1, P-7). Ninguna otra cuenta MUST leer una
-entrada ajena, tampoco si acompaña a la misma persona o es
-administradora: compartir no existe en este cambio. Una entrada fuera del
-alcance MUST responder como un recurso inexistente.
+El alcance de entradas de una cuenta SHALL contener las entradas de su
+autoría y las compartidas con ella según `entry-sharing`. La lectura de lo
+propio MUST NOT depender de una asignación activa ni de que la persona
+esté activa (PP-3, PP-4, PP-9, AM-1, P-7). Ninguna otra cuenta MUST leer
+una entrada ajena sin una compartición vigente, tampoco si acompaña a la
+persona o es administradora. Fuera del alcance, MUST responder como
+inexistente.
 
 #### Scenario: Autor con asignación activa
 - **WHEN** el autor abre el detalle de su borrador o de su entrada lista
@@ -146,6 +146,14 @@ alcance MUST responder como un recurso inexistente.
 #### Scenario: Administradora sin asignación
 - **WHEN** una cuenta administradora sin asignación pide por URL directa el detalle de una entrada ajena
 - **THEN** la respuesta es 404, igual que para una entrada inexistente, y no contiene su texto
+
+#### Scenario: Líder de la misma persona sin compartición
+- **WHEN** un líder que acompaña a la misma persona pide por URL directa una entrada lista de otro líder que no la compartió con él
+- **THEN** la respuesta es 404 y no contiene su texto
+
+#### Scenario: Destinatario con la persona inactiva
+- **WHEN** la persona pasa a inactiva y el destinatario de una compartición vigente pide la entrada
+- **THEN** la respuesta es 404, aunque la compartición y su asignación sigan vigentes (P-80)
 
 ### Requirement: Escritura de entradas con asignación activa
 Crear una entrada, editarla y marcarla como lista SHALL estar permitido

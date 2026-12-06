@@ -3,11 +3,12 @@
 > Ticket propuesto de la entrega final de Growth Log. Lugar en la
 > secuencia: [plan de la entrega final](../plan-entrega-final.md), única
 > fuente de la secuencia de esta entrega, donde figura en la fila 8.
-> Cambio de OpenSpec:
-> [`gl-19-compartir-revocar-entradas`](../../openspec/changes/gl-19-compartir-revocar-entradas/proposal.md).
-> **Estado: implementado y verificado en local** con `bin/ci` (699
-> ejemplos, 0 fallos) y con la conformidad visual de Pablo (tarea 3.2).
-> Pendientes: la publicación (tarea 4.1) y el archivo (tarea 4.2).
+> Cambio de OpenSpec, archivado:
+> [`2026-12-06-gl-19-compartir-revocar-entradas`](../../openspec/changes/archive/2026-12-06-gl-19-compartir-revocar-entradas/proposal.md).
+> **Estado (06/12/2026): publicado, con el CI remoto en verde, y
+> archivado.** `bin/ci` local con 699 ejemplos y 0 fallos, conformidad
+> visual de Pablo (tarea 3.2), commit `46e0ff4` y CI [47676809546](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47676809546) en `success`
+> (tarea 4.1), y archivado en M650 (tarea 4.2).
 > Decisiones P-79 a P-87 resueltas por Pablo (06/12/2026).
 
 ## Origen
@@ -58,7 +59,7 @@ destinatario le quita la lectura, y reasignarlo no se la devuelve.
 ## Decisiones de Pablo (06/12/2026)
 
 Detalle en el
-[diseño](../../openspec/changes/gl-19-compartir-revocar-entradas/design.md):
+[diseño](../../openspec/changes/archive/2026-12-06-gl-19-compartir-revocar-entradas/design.md):
 
 - **P-79.** Cada compartición queda ligada a la asignación activa concreta
   del destinatario. Al terminarla, pierde el acceso; una reasignación no

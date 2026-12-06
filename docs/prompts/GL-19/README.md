@@ -20,6 +20,9 @@
 | M641 | 2026-12-06 16:46:36 | corrección documental: estados vigentes | [Estados vigentes de GL-19 tras la implementación](M641-2026-12-06-estados-vigentes.md) |
 | M642 | 2026-12-06 16:48:21 | corrección documental | [Dos menciones de estado de GL-19](M642-2026-12-06-menciones-estado.md) |
 | M643 | 2026-12-06 16:53:54 | registro de prompts | [Registro de los pedidos de GL-19](M643-2026-12-06-registro-pedidos.md) |
+| M649 | 2026-12-06 17:15:50 | publicación registrada | [Registrar la tarea 4.1 de GL-19](M649-2026-12-06-registro-4-1.md) |
+| M650 | 2026-12-06 17:18:34 | archivo del cambio | [Cerrar la tarea 4.2 y archivar GL-19](M650-2026-12-06-cierre-4-2.md) |
+| M651 | 2026-12-06 17:21:42 | ajuste de las specs principales tras el archivo | [Purpose de feedback-summary y feedback-capture](M651-2026-12-06-purpose-feedback.md) |
 
 GL-19 es el primer incremento de I4 del Anexo G: compartir y revocar una
 entrada lista entre líderes que acompañan a la misma persona. M632 creó el
@@ -28,8 +31,15 @@ coherencia y la diferencia entre entradas visibles y propias, M636 y M637
 lo sumaron al plan y alinearon sus estados, M638 lo implementó con
 `bin/ci` en verde (699 ejemplos, 0 fallos), M639 y M640 cubrieron la
 conformidad visual, M641 y M642 actualizaron los estados vigentes y M643
-pidió este registro. Sin commit, push ni archivo: siguen pendientes la
-publicación (tarea 4.1) y el archivo (tarea 4.2).
+pidió el registro de M632 a M643. M644 a M648, sin registro propio,
+corrigieron «Open Questions» del diseño, prepararon el stage, crearon el
+commit `46e0ff4`, lo publicaron y leyeron el CI
+[47676809546](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47676809546), en verde al primer intento. M649 registró
+la tarea 4.1 y M650 archivó el cambio en
+`openspec/changes/archive/2026-12-06-gl-19-compartir-revocar-entradas/`,
+con los deltas aplicados (tarea 4.2): GL-19 quedó publicado y archivado.
+M651 ajustó los `Purpose` de las specs principales `feedback-summary` y
+`feedback-capture` a las entradas compartidas recibidas.
 
 La numeración es por posición en la transcripción, como en las demás
 etapas de la entrega final. M643 pedía registrar «desde M633», número que

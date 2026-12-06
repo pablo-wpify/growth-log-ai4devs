@@ -1,8 +1,9 @@
 # Design
 
-> **Implementado y verificado en local (06/12/2026)** con `bin/ci` (699
-> ejemplos, 0 fallos) y con la conformidad visual de Pablo (tarea 3.2).
-> Pendientes: la publicación (4.1) y el archivo (4.2). P-79 a P-87
+> **Publicado, con el CI remoto en verde, y archivado (06/12/2026).**
+> `bin/ci` local con 699 ejemplos y 0 fallos, conformidad visual de Pablo
+> (tarea 3.2), commit `46e0ff4` y CI [47676809546](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47676809546) en `success` (tarea 4.1), y
+> archivado en M650 (tarea 4.2). P-79 a P-87
 > resueltas por Pablo el 06/12/2026. Fuente:
 > `docs/tickets/GL-19-compartir-revocar-entradas.md`.
 
@@ -155,7 +156,8 @@ base descartable. Sin datos existentes que migrar.
 Ninguna de diseño: P-79 a P-87 están resueltas, los deltas están
 completos (tarea 0.6) y GL-19 ya figura en el plan de la entrega final
 (fila 8, tarea 0.5). La implementación está autorizada y completada
-(tarea 0.4); quedan pendientes la publicación (4.1) y el archivo (4.2).
+(tarea 0.4), la publicación tiene el CI remoto en verde (tarea 4.1) y
+el cambio está archivado (tarea 4.2).
 
 ## Registro
 
@@ -234,8 +236,8 @@ Autorizada por Pablo el 06/12/2026 (tarea 0.4).
   - **`db/schema.rb`:** el volcado reescribía cuatro restricciones
     existentes con otro formato de PostgreSQL, sin cambio de significado;
     se restauraron como en HEAD para que el diff tenga solo la tabla nueva.
-- **Pendiente:** la publicación (4.1: commit, push y CI remoto) y el
-  archivo (4.2), cada paso con su autorización.
+- **Publicación y archivo:** ver «Publicación» y «Archivo» (4.1 y
+  4.2).
 
 ### Conformidad visual (06/12/2026, tarea 3.2)
 
@@ -278,5 +280,36 @@ Autorizada por Pablo el 06/12/2026 (tarea 0.4).
     375 px;
   - la barra vertical y la tipografía del cuerpo corresponden a Chrome sin
     interfaz con un perfil nuevo.
-- **Pendiente:** el commit, el push, el CI remoto y el archivo (4.1 y 4.2),
-  cada paso con su autorización.
+- **Publicación y archivo:** ver «Publicación» y «Archivo» (4.1 y
+  4.2).
+
+### Publicación (06/12/2026, tarea 4.1, M645 a M648)
+
+- **Stage (M645):** 47 archivos por ruta explícita, con `.claude/` fuera.
+- **Commit (M646):** `46e0ff4c33efd6af0fd95f0d6edcc5f61237a9e0` («feat(gl-19): compartir y revocar
+  entradas»), con 47 archivos, sobre `679c3de`.
+- **Publicación (M647):** push fast-forward de un solo commit en
+  `growth-log-publico/feature/entrega-final-pp`, desde `679c3de`, sin
+  force, con la cuenta `pablo-wpify`; después se restauró
+  `ppeuscovich-collab`.
+- **CI remoto (M648):** run [47676809546](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47676809546), workflow «CI», evento push, en `success`
+  al primer intento, con `scan_ruby`, `scan_js`, `lint` y `test` en
+  `success`. No se consultaron los registros de `test`; no se informa la
+  cantidad de ejemplos remotos.
+- **Archivo:** ver la sección siguiente (4.2).
+
+### Archivo (06/12/2026, tarea 4.2, M650)
+
+- **Archivo:** `openspec archive gl-19-compartir-revocar-entradas -y`
+  movió el cambio a `openspec/changes/archive/2026-12-06-gl-19-compartir-revocar-entradas/` y aplicó los deltas a las specs principales:
+  `entry-sharing` (nueva, 8 requisitos), `authorization` (1 modificado),
+  `feedback-capture` (5 modificados), `feedback-summary` (5 modificados y
+  2 renombrados), `people-browsing` (1 agregado y 4 modificados) y
+  `visual-language` (1 modificado). La herramienta avisó una tarea
+  incompleta, la 4.2, que se marcó después con esta evidencia.
+- **Purpose:** la spec nueva `entry-sharing` recibió su Purpose
+  definitivo en lugar del texto provisorio que genera el archivo.
+- **Validación:** `openspec validate --all --strict`: 24 de 24 (24 specs y ningún cambio activo), código 0.
+- **Estado:** GL-19 publicado, con el CI remoto en verde, y archivado. El
+  commit del archivo y su publicación quedan pendientes, cada uno con su
+  autorización.

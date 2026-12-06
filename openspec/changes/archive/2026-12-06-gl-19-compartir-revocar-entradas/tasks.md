@@ -42,5 +42,5 @@ El trabajo tiene dos fases:
 
 ## 4. Publicación y cierre (cada paso con su autorización)
 
-- [ ] 4.1 Commit, push y CI remoto, con enlace y SHA
-- [ ] 4.2 Archivo del cambio con los deltas aplicados y `openspec validate --all --strict`
+- [x] 4.1 Commit, push y CI remoto, con enlace y SHA. Evidencia: 06/12/2026: commit `46e0ff4c33efd6af0fd95f0d6edcc5f61237a9e0` («feat(gl-19): compartir y revocar entradas»), publicado con push fast-forward en `growth-log-publico/feature/entrega-final-pp` con la cuenta `pablo-wpify`; CI [47676809546](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47676809546) en `success` al primer intento, con `scan_ruby`, `scan_js`, `lint` y `test` en `success`
+- [x] 4.2 Archivo del cambio con los deltas aplicados y `openspec validate --all --strict`. Evidencia: 06/12/2026, M650: `openspec archive gl-19-compartir-revocar-entradas -y` movió el cambio a `openspec/changes/archive/2026-12-06-gl-19-compartir-revocar-entradas/` y aplicó los deltas: `entry-sharing` creada (8 requisitos, con su Purpose definitivo), `authorization` (1 modificado), `feedback-capture` (5 modificados), `feedback-summary` (5 modificados, 2 renombrados), `people-browsing` (1 agregado, 4 modificados) y `visual-language` (1 modificado). `openspec validate --all --strict`: 24 de 24 (24 specs y ningún cambio activo), código 0. Sin commit ni push
