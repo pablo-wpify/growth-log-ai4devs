@@ -290,6 +290,34 @@ RSpec.describe "Cobertura de autorización con sesión", type: :request do
         spec.expect(spec.person.assignments.sole.ended_at).to spec.be_nil
       end
     },
+    # GL-18 (P-78): baja y reactivación desde la ficha de administración.
+    [ "PATCH", "/administracion/personas/:id/baja" ] => {
+      request: ->(spec) { spec.patch "/administracion/personas/#{spec.person.id}/baja" },
+      authorized_actor: ADMIN,
+      authorized: ->(spec) do
+        spec.expect(spec.response).to spec.redirect_to("/administracion/personas/#{spec.person.id}")
+        spec.expect(spec.person.reload.active).to spec.be(false)
+      end,
+      unauthorized: ->(spec) do
+        spec.expect(spec.response).to spec.have_http_status(:not_found)
+        spec.expect(spec.person.reload.active).to spec.be(true)
+      end
+    },
+    [ "PATCH", "/administracion/personas/:id/reactivar" ] => {
+      request: ->(spec) do
+        spec.person.update!(active: false)
+        spec.patch "/administracion/personas/#{spec.person.id}/reactivar"
+      end,
+      authorized_actor: ADMIN,
+      authorized: ->(spec) do
+        spec.expect(spec.response).to spec.redirect_to("/administracion/personas/#{spec.person.id}")
+        spec.expect(spec.person.reload.active).to spec.be(true)
+      end,
+      unauthorized: ->(spec) do
+        spec.expect(spec.response).to spec.have_http_status(:not_found)
+        spec.expect(spec.person.reload.active).to spec.be(false)
+      end
+    },
     [ "DELETE", "/session" ] => {
       request: ->(spec) { spec.delete "/session" },
       authorized: ->(spec) { spec.expect(spec.response).to spec.redirect_to(spec.new_session_path) },

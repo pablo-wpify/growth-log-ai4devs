@@ -42,6 +42,10 @@ Rails.application.routes.draw do
     patch "personas/:id", to: "people#update"
     post "personas/:id/asignaciones", to: "assignments#create", as: :person_assignments
     patch "asignaciones/:id/terminar", to: "assignments#finish", as: :finish_assignment
+    # GL-18 (T7.1; P-78): baja y reactivación de personas, explícitas como
+    # las de T1.3, sin PUT.
+    patch "personas/:id/baja", to: "people#deactivate", as: :deactivate_person
+    patch "personas/:id/reactivar", to: "people#reactivate", as: :reactivate_person
   end
 
   # T1.2 de GL-04 (P-70 y P-72): aceptación pública de una invitación. El

@@ -7,10 +7,17 @@
 <p class="account-meta"><%= person_role_and_team(@person) %> · <%= person_status_label(@person) %></p>
 <div class="actions">
   <%= link_to "Editar", administration_edit_person_path(@person), class: "button" %>
+  <%# GL-18 (P-75 y P-78): solo la baja pide la confirmación del navegador; reactivar se envía sin confirmación. %>
+  <% if @person.active? %>
+    <%= button_to "Dar de baja", administration_deactivate_person_path(@person), method: :patch, form_class: "inline-form",
+          form: { data: { turbo_confirm: "¿Dar de baja a #{@person.name}? Sus líderes dejarán de acceder a su ficha hasta que la reactives." } } %>
+  <% else %>
+    <%= button_to "Reactivar", administration_reactivate_person_path(@person), method: :patch, form_class: "inline-form" %>
+  <% end %>
 </div>
 
 <% unless @person.active? %>
-  <p class="privacy-note">Mientras la persona esté inactiva, sus líderes no acceden a su ficha.</p>
+  <p class="privacy-note">Mientras la persona esté inactiva, sus líderes no acceden a su ficha. Al reactivarla, los líderes asignados vuelven a acceder.</p>
 <% end %>
 
 <section class="admin-assignments" aria-labelledby="active-assignments-title">

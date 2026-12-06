@@ -39,10 +39,37 @@ module Administration
       end
     end
 
+    # Baja y reactivación (GL-18, T7.1; P-74, P-77 y P-78). Solo cambian
+    # `active`: las asignaciones y las entradas no se tocan, así que al
+    # reactivar los líderes con asignación activa recuperan el acceso por
+    # las reglas vigentes. Sin registro de quién ni cuándo (P-77).
+    def deactivate
+      change_active_state(false) { |person| "#{person.name} quedó inactiva. Sus líderes ya no acceden a su ficha." }
+    end
+
+    def reactivate
+      change_active_state(true) { |person| "#{person.name} quedó activa. Sus líderes asignados vuelven a acceder." }
+    end
+
     private
-      # El estado no se edita desde aquí (I7): solo nombre, rol y equipo.
+      # El estado no se edita desde el formulario: solo nombre, rol y equipo.
+      # La baja y la reactivación tienen sus propias acciones (GL-18).
       def person_params
         params.fetch(:person, {}).permit(:name, :role, :team)
+      end
+
+      # Actualización condicionada al estado contrario, como terminar una
+      # asignación (P-60): si ya estaba en el estado pedido, vuelve a la
+      # ficha sin aviso ni error, y dos pedidos simultáneos no se pisan.
+      def change_active_state(active)
+        person = administered_people.find(params[:id])
+        changed = Person.where(id: person.id, active: !active).update_all(active: active, updated_at: Time.current)
+
+        if changed == 1
+          redirect_to administration_person_path(person), notice: yield(person)
+        else
+          redirect_to administration_person_path(person)
+        end
       end
   end
 end

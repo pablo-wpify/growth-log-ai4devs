@@ -63,6 +63,9 @@ RSpec.describe "Rutas protegidas por defecto", type: :request do
       [ "PATCH", "/administracion/personas/1" ],
       [ "POST", "/administracion/personas/1/asignaciones" ],
       [ "PATCH", "/administracion/asignaciones/1/terminar" ],
+      # GL-18 (P-78): baja y reactivación de personas.
+      [ "PATCH", "/administracion/personas/1/baja" ],
+      [ "PATCH", "/administracion/personas/1/reactivar" ],
       [ "GET", "/invitaciones/aceptar" ],
       [ "PATCH", "/invitaciones/aceptar" ]
     )
