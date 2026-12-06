@@ -1,4 +1,4 @@
-# Prompts: GL-04. Administración de personas y asignaciones
+# Prompts: GL-04. Administración de personas y asignaciones (T1.2 y T1.3)
 
 > Índice general: [prompts.md](../../../prompts.md), sección «Entrega
 > final». Cada archivo separa los metadatos, el **texto original** del
@@ -8,12 +8,19 @@
 
 | Mensaje | Fecha y hora (UTC) | Tipo | Archivo |
 |---|---|---|---|
+| M429 | 2026-11-22 14:13:40 | fase documental (SDD) | [Borrador SDD de GL-04 para T1.3](M429-2026-11-22-borrador-gl-04-t1-3.md) |
+| M430 | 2026-11-22 21:37:45 | fase documental (SDD): revisión | [Revisión de P-56 a P-63](M430-2026-11-22-revision-decisiones-gl-04.md) |
 | M431 | 2026-11-23 13:27:11 | fase documental (SDD) | [Borrador SDD de T1.2: invitaciones y alta de cuentas](M431-2026-11-23-borrador-gl-04-t1-2-invitaciones.md) |
 | M432 | 2026-11-23 14:26:39 | fase documental (SDD): decisiones | [Decisiones de producto sobre T1.2](M432-2026-11-23-decisiones-t1-2.md) |
 | M433 | 2026-11-24 12:26:12 | fase documental (SDD): decisiones | [Decisiones sobre P-64, P-70 y P-72](M433-2026-11-24-decisiones-p70-p72.md) |
 | M434 | 2026-11-24 22:09:17 | fase documental (SDD): decisión | [Revocación permanente al retirar un dominio](M434-2026-11-24-revocacion-dominio-retirado.md) |
 | M435 | 2026-11-24 22:14:56 | fase documental (SDD): análisis sin ediciones | [Análisis de la lista de dominios vacía](M435-2026-11-24-analisis-lista-dominios-vacia.md) |
 | M436 | 2026-11-24 22:18:07 | fase documental (SDD): decisión | [Estados de la configuración de dominios](M436-2026-11-24-estados-configuracion-dominios.md) |
+| M437 | 2026-11-25 00:19:39 | fase documental (SDD): análisis sin ediciones | [Matriz de P-56 a P-63](M437-2026-11-25-matriz-decisiones-t1-3.md) |
+| M438 | 2026-11-25 03:24:32 | fase documental (SDD): dictamen sin ediciones | [Dictamen sobre P-56 a P-63](M438-2026-11-25-dictamen-decisiones-t1-3.md) |
+| M439 | 2026-11-26 18:00:51 | fase documental (SDD): presentación sin ediciones | [Decisiones pendientes de T1.3](M439-2026-11-26-decisiones-pendientes-t1-3.md) |
+| M440 | 2026-11-28 13:25:34 | fase documental (SDD): decisiones | [Decisiones sobre P-56 a P-63](M440-2026-11-28-decisiones-p56-p63.md) |
+| M441 | 2026-11-28 13:41:52 | fase documental (SDD): decisión | [Reenvío y corrección del correo (R3)](M441-2026-11-28-reenvio-correccion-r3.md) |
 | M442 | 2026-11-28 13:55:45 | implementación (SDD): autorización de T1.2 | [Implementación de T1.2: invitaciones de cuentas](M442-2026-11-28-implementacion-t1-2.md) |
 | M443 | 2026-11-28 15:56:47 | implementación (SDD): corrección y verificación | [P-73 y `bin/ci` de T1.2 (puma y Chrome 158)](M443-2026-11-28-p73-y-ci-t1-2.md) |
 | M444 | 2026-11-28 17:08:54 | decisión y verificación visual | [Conflicto de GL-08 aprobado y capturas de T1.2](M444-2026-11-28-conflicto-gl08-y-capturas-t1-2.md) |
@@ -76,8 +83,18 @@
 | M501 | 2026-11-30 22:59:32 | publicación: commit local | [Commit local del registro de M491 a M495](M501-2026-11-30-commit-registro-m491-m495.md) |
 | M502 | 2026-11-30 23:01:15 | publicación: push y CI remoto | [Push del registro de M491 a M495 y CI](M502-2026-11-30-push-ci-registro-m491-m495.md) |
 
-GL-04 es el ID reservado desde la entrega 2 para la administración. Este
-índice registra los pedidos de su tarea T1.2 (invitaciones y alta de
-cuentas). Los de T1.3 (M429, M430 y M437 a M441) se agregan con su cambio,
-incluidas las decisiones de M440 y M441, que también sumaron dependencias a
-T1.2.
+GL-04 es el ID reservado desde la entrega 2 para la administración. En M429
+recibió su ticket y su cambio de OpenSpec, entonces limitados a la tarea
+T1.3 del Anexo G; las invitaciones (T1.2) recibieron su propio cambio en
+M431. **Estado vigente:** T1.2 está publicada (`5ff4380`, CI
+[46270637774](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46270637774)) y archivada (`4cad893`, CI
+[46278607769](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46278607769)), sin despliegue en producción: las tareas 4.3 y
+4.4 siguen bloqueadas por ADR-8, P-70 y P-71. T1.3 está publicada
+(`32a48fe`, CI [46890045293](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46890045293)) y archivada (`4fb3dfe`, CI
+[46939878402](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46939878402)). Los pedidos de su aprobación, implementación,
+publicación y archivo, posteriores a M502 y anteriores a M540, todavía no
+tienen registro propio. M428, el relevamiento de
+solo lectura de lo que puede hacer una administradora, no tiene registro
+propio porque el pedido prohibía editar archivos. M437 a M439 también
+prohibían editar archivos; se registraron en M440, cuando Pablo decidió
+P-56 a P-63 y autorizó actualizar la documentación.
