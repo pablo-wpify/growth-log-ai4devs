@@ -274,3 +274,33 @@ ni I5 y sin desplegar.
   agregados. `openspec validate --all --strict`: 23 de 23, código 0.
 - **Estado:** GL-18 publicado y archivado. El commit del archivo y su
   publicación quedan pendientes, cada uno con su autorización.
+
+### Seguimiento posterior al archivo (06/12/2026, M621 a M627)
+
+La sección anterior describe el estado de M619, antes del commit del
+cierre.
+
+- **Commit del cierre (M622):** `2434dccc7266573f249c6af30d1934f13c08e834`
+  («docs(gl-18): registrar cierre y archivar baja de personas»), con el
+  archivo del cambio, la spec principal, los estados vigentes y los
+  registros M619 y M620.
+- **Publicación (M623):** push fast-forward de un solo commit en
+  `growth-log-publico/feature/entrega-final-pp`, desde `935b5e9`, sin
+  force, con la cuenta `pablo-wpify`; después se restauró
+  `ppeuscovich-collab`.
+- **CI [47663926737](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47663926737), intento 1 (M624):** `failure`, solo en `test`.
+  `scan_ruby`, `scan_js` y `lint` pasaron. Falló una prueba de sistema de
+  T1.3, `spec/system/people_administration_spec.rb[1:4]` («a 375 px crea
+  una persona, le asigna un líder y termina la asignación»), con el error
+  intermitente de Selenium «Node with given id does not belong to the
+  document». Es la misma falla intermitente vista una vez en local durante
+  la implementación (M608), en una prueba que GL-18 no modificó.
+- **Intento 2 (M625 y M626):** con la autorización de Pablo, se reintentó
+  solo el job fallido (`gh run rerun 47663926737 --failed`), una vez, y
+  `test` pasó; el run terminó en `success`. No se consultaron los
+  registros de `test` del intento 2, así que no se informa su cantidad de
+  ejemplos. La prueba de T1.3 no se modificó: sigue siendo intermitente.
+- **Estado:** GL-18 implementado, publicado y archivado. El código está en
+  `935b5e9` (CI 47661073034, en verde) y el cierre en `2434dcc` (CI
+  47663926737, en verde en el intento 2). La prueba intermitente de T1.3
+  queda como hallazgo aparte, sin cambios.

@@ -20,6 +20,7 @@
 | M612 | 2026-12-06 14:02:04 | publicación: preparación del stage | [Candidato de commit de GL-18](M612-2026-12-06-candidato-commit.md) |
 | M619 | 2026-12-06 14:33:27 | publicación registrada y archivo del cambio | [Cerrar las tareas 4.1 y 4.2 de GL-18](M619-2026-12-06-cierre-4-1-4-2.md) |
 | M620 | 2026-12-06 14:36:12 | ajuste de la spec principal tras el archivo | [Purpose de people-administration](M620-2026-12-06-purpose-people-administration.md) |
+| M627 | 2026-12-06 15:24:45 | seguimiento documental posterior al archivo | [Seguimiento del CI del cierre de GL-18](M627-2026-12-06-seguimiento-ci-cierre.md) |
 
 GL-18 es la tarea T7.1 del Anexo G (I7): baja y reactivación de personas
 desde la ficha de administración. Sus antecedentes, de solo lectura y sin
@@ -35,7 +36,11 @@ sin registro propio, corrigieron los estados vigentes, crearon el commit
 reenviaba un informe. M619 cerró las tareas 4.1 y 4.2: GL-18 quedó
 publicado y archivado. M620 ajustó el `Purpose` de la spec principal
 `people-administration` para incluir la baja y la reactivación; se
-registró en M621.
+registró en M621. M622 a M626, sin registro individual, crearon y
+publicaron el commit del cierre `2434dcc` y siguieron su CI
+[47663926737](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47663926737): el intento 1 falló solo en `test`, por una falla
+intermitente de Selenium en una prueba de T1.3, y el intento 2, que
+reintentó solo ese job, pasó. M627 registró ese seguimiento.
 
 La numeración es por posición en la transcripción, como en las demás
 etapas de la entrega final.

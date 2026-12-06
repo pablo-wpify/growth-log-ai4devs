@@ -11,7 +11,10 @@
 > 662 ejemplos y 0 fallas; conformidad visual de Pablo (tarea 3.2, M610),
 > con observaciones menores no bloqueantes. Publicado en `935b5e9` con el
 > CI [47661073034](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47661073034) en verde (4.1) y
-> archivado en M619 (4.2).
+> archivado en M619 (4.2). El cierre se publicó en `2434dcc`; su CI
+> [47663926737](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47663926737) falló en el intento 1
+> solo en `test`, por una falla intermitente de Selenium en una prueba de
+> sistema de T1.3, y pasó en el intento 2, al reintentar solo ese job.
 
 ## Origen
 
