@@ -554,6 +554,18 @@ turbo-frame#feedback_form { display: block; }
 
 .admin-assignments h2 { margin: 0 0 0.5rem; }
 
+/* Compartir una entrada (GL-19, mock 3). Mismos tokens, tarjetas, opciones y
+   botón común; sin colores nuevos. */
+.entry-shares { margin-top: 1.5rem; }
+
+.entry-shares h2 { margin: 0 0 0.5rem; }
+
+.legend-hint { font-weight: 400; color: var(--muted); }
+
+.share-note { color: var(--muted); margin: 0.5rem 0 0; }
+
+.shares-heading { margin: 1rem 0 0; }
+
 .retired-domains {
   padding: 1rem;
   background: var(--surface);

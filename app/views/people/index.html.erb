@@ -34,7 +34,7 @@
     <ul class="people" data-people-list-target="list">
       <% @people.each_with_index do |person, position| %>
         <% stats = @entry_stats[person.id] %>
-        <%# GL-14 (decisión 1, P-45): un único enlace de fila completa y, sin entradas de la cuenta, «Registrar la primera» como enlace hermano. %>
+        <%# GL-14 (decisión 1, P-45): un único enlace de fila completa y, sin entradas propias de la cuenta, «Registrar la primera» como enlace hermano (GL-19: una recibida no lo oculta). %>
         <li class="person-row" data-person-row data-people-list-target="row"
             data-position="<%= position %>" data-search-name="<%= person_search_name(person) %>"
             data-team="<%= person_team_value(person) %>" data-last-fact="<%= stats.last_fact_on&.iso8601 %>">
@@ -47,7 +47,7 @@
               <span class="person-last-fact" data-last-fact-text><%= person_last_fact(stats.last_fact_on) %></span>
             <% end %>
             <span class="person-count" data-entry-count><%= person_entries_summary(stats) %></span>
-            <% if stats.none? %>
+            <% if stats.first_entry? %>
               <%# GL-17 (P-55): acción secundaria con el botón común, en variante compacta. %>
               <%= link_to "Registrar la primera", new_person_feedback_entry_path(person), class: "button person-first-entry",
                     "aria-label": "Registrar la primera entrada sobre #{person.name}", data: { first_entry: "" } %>

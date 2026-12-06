@@ -61,6 +61,10 @@
 > observaciones menores no bloqueantes. Se publicó en `935b5e9`, con el CI
 > [47661073034](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47661073034) en verde, y se
 > archivó (M619).
+> El 06/12/2026 se agregó GL-19, borrador documental del primer incremento
+> de I4 (compartir y revocar una entrada lista), con P-79 a P-87 decididas
+> por Pablo el mismo día (secciones 2, 5.8 y 6). En ese momento estaba
+> sin autorización para implementar; el estado vigente figura en la fila 8.
 
 ## 1. Punto de partida
 
@@ -133,12 +137,15 @@
 | 5 | [GL-17](tickets/GL-17-presentacion-listado-personas.md) | Presentación del listado «Personas»: total y aviso en dos líneas, y «Registrar la primera» como acción secundaria (alternativa B de M405) | **publicado y archivado**: commit `1c2f513`, CI [45026017961](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/45026017961) en verde (M424) y archivo el 22/11/2026 en [`2026-11-22-gl-17-presentacion-listado-personas`](../openspec/changes/archive/2026-11-22-gl-17-presentacion-listado-personas/) (M425); borrador en M408, P-54 y P-55 aprobadas (M415), implementado en M417 con `bin/ci` en código 0 y conformidad visual de Pablo (M420) | GL-14 y GL-13, archivados | — |
 | 6 | [GL-04](tickets/GL-04-administracion-personas-asignaciones.md) | Administración de personas y asignaciones (T1.3 del Anexo G): crear y editar personas, asignar líderes y terminar asignaciones, solo con el rol administrativo. Antes, invitaciones y alta de cuentas (T1.2 del Anexo G): invitar líderes y administradoras, aceptar con contraseña propia y administrar las cuentas invitadas | **T1.2 publicada y archivada** (cambio `gl-04-invitaciones-cuentas`; borrador en M431, decisiones en M432 a M436, implementación en M442, `bin/ci` en código 0 desde M443, conformidad visual en M445, publicada en `5ff4380` con el CI en verde en M452 y archivada en M454), sin despliegue. **T1.3 implementada y verificada en local** (cambio `gl-04-administracion-personas-asignaciones`; borrador en M429, decisiones en M440 y M441; aprobación para implementar, `bin/ci` en código 0 y conformidad visual el 01/12/2026). **T1.3 publicada y archivada** el 02/12/2026: commit `32a48fe40522d9eedb498ee6c44a271580c1dc38`, CI [46890045293](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46890045293) en verde, y archivo en `4fb3dfe7d4d1fcf385c7ad7d549b97e737cf62c3` ([`2026-12-02-gl-04-administracion-personas-asignaciones`](../openspec/changes/archive/2026-12-02-gl-04-administracion-personas-asignaciones/)), CI [46939878402](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46939878402) en verde; publicados en esta rama, sin despliegue en producción | GL-02, GL-03, GL-05 y GL-13, archivados; T1.2 antes que T1.3 (P-73); para desplegar T1.2 en producción, ADR-8 resuelta y el correo verificado (P-71), y los logs del proxy de Render revisados (P-70) | P-56 a P-63 (decididas en M440 y M441); P-64 a P-73 (aprobadas, M432 y M433) |
 | 7 | [GL-18](tickets/GL-18-baja-reactivacion-personas.md) | Baja y reactivación de personas desde la ficha de administración (T7.1 del Anexo G; criterios 1.6, 1.7 y 1.14) | **publicado y archivado** (cambio archivado en [`2026-12-06-gl-18-baja-reactivacion-personas`](../openspec/changes/archive/2026-12-06-gl-18-baja-reactivacion-personas/)): P-74 a P-78 resueltas por Pablo (tarea 0.3); implementado en M608 con `bin/ci` en código 0, con 662 ejemplos y 0 fallas; conformidad visual de Pablo (tarea 3.2, M610), con observaciones menores no bloqueantes; publicado en `935b5e945d8d715568855235f42505f6f6775474` con el CI [47661073034](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47661073034) en verde (4.1) y archivado en M619 (4.2); cierre publicado en `2434dccc7266573f249c6af30d1934f13c08e834`, con el CI [47663926737](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47663926737) en verde en el intento 2 (el intento 1 falló solo en `test`, por una falla intermitente de Selenium en una prueba de sistema de T1.3) | T1.3 de GL-04, archivada (en el Anexo G, T7.1 depende solo de T1.3). GL-03 y GL-05, archivados, son antecedentes: aportan el alcance de personas y el estado activo que GL-18 reutiliza. No requiere ADR-8 ni despliegue | — (P-74 a P-78 resueltas) |
+| 8 | [GL-19](tickets/GL-19-compartir-revocar-entradas.md) | Compartir y revocar una entrada lista: primer incremento de I4 (T4.1, T4.3, T4.4, T4.6 y el efecto de T4.5 sobre las comparticiones; criterios 3.9, 4.8 a 4.10, 5.6, 5.7, 5.9, 5.10 y 5.12, y las ramas de compartidas de 1.9, 1.15, 4.2, 4.3, 4.12 y 4.13) | **implementado y verificado en local**: cambio `gl-19-compartir-revocar-entradas`, con P-79 a P-87 resueltas por Pablo (tarea 0.3); `bin/ci` en verde (699 ejemplos, 0 fallos) y conformidad visual de Pablo (tarea 3.2). Pendientes: la publicación (tarea 4.1) y el archivo (tarea 4.2). Fuera de alcance: el feed y los filtros (I6), la vista del autor sin asignación (I5), la revocación administrativa (I8) y los nombres de otros líderes en la ficha (T4.2) | GL-04 T1.3 (asignaciones con terminar y reasignar), GL-06, GL-07 y GL-15 (entradas, detalle, resumen y cronología) y GL-18 (persona inactiva con asignaciones conservadas), archivados. P-79 resolvió la propuesta adicional de ADR-4 que el Anexo G marcaba como bloqueante de I4 | — (P-79 a P-87 resueltas) |
 | — | GL-11, tarea 3.3 | Comprobación manual de Pablo y archivo | **cerrado: comprobado, archivado y publicado**; cierre publicado en `259e6bd7086f4718b440768cda00a65661c98f9d` con el CI [47123307431](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47123307431) en verde (M572): comprobación manual de Pablo conforme (tarea 3.3, M558); 4.1 supersedida, no ejecutada según el criterio original, y 4.2 no aplicable (M560); archivo el 03/12/2026 en [`2026-12-03-gl-11-presentacion-inicio-sesion`](../openspec/changes/archive/2026-12-03-gl-11-presentacion-inicio-sesion/), con la spec nueva `sign-in-presentation` (M561). Antes: pendiente (M245); entorno local preparado para la comprobación de Pablo, y la tarea 3.3 y CA7 aclarados respecto del diseño vigente (M540) | GL-13, GL-15, GL-14, GL-17 y GL-04, si se implementan. **Cumplidas para la comprobación local (M540):** GL-13, GL-15, GL-14 y GL-17, archivados; GL-04 cumple porque T1.2 y T1.3 están implementadas, publicadas y archivadas en esta rama. T1.2 sigue sin despliegue en producción por ADR-8 (P-71) | — |
 
 **El orden de lo diferido lo decide Pablo:** GL-04, compartir y revocar
 (I4), el autor sin asignación (I5), el feed y los filtros (I6), y I7, I8 e
 I9. De I7, la baja y la reactivación de personas (T7.1) recibió el ID
-GL-18; el resto de I7 sigue diferido. Cada uno recibe su ID cuando se
+GL-18; el resto de I7 sigue diferido. De I4, el primer incremento
+(compartir y revocar una entrada lista) recibió el ID GL-19; T4.2 y la
+rama del feed siguen pendientes. Cada uno recibe su ID cuando se
 planifique, sin reutilizar números.
 GL-13 no los adelanta. Solo prevé su presentación en el mapa de pantallas
 de su diseño. El formulario «+ Feedback» (T2.1, diferido en la entrega 2
@@ -165,7 +172,8 @@ entrega 2 para la administración, y en M429 recibió su ticket y su cambio
 de OpenSpec, limitados a T1.3. En M431, T1.2 recibió su propio cambio
 de OpenSpec dentro del mismo ID (`gl-04-invitaciones-cuentas`). GL-18 es
 el siguiente después de GL-17: no hay otro GL-18 en el repositorio, los
-cambios de OpenSpec ni las ramas.
+cambios de OpenSpec ni las ramas. GL-19 es el siguiente después de GL-18:
+tampoco aparece en el repositorio, los cambios de OpenSpec ni las ramas.
 
 ## 3. GL-13. Dirección visual (implementado y archivado)
 
@@ -373,6 +381,24 @@ Baja y reactivación de personas. Aprobarlas no autoriza implementar
 | P-77 | Sin registro de quién y cuándo dio de baja, y sin migración | decidida |
 | P-78 | Rutas `PATCH /administracion/personas/:id/baja` y `PATCH /administracion/personas/:id/reactivar` | decidida |
 
+### 5.8. GL-19, primer incremento de I4 (decisiones de Pablo del 06/12/2026)
+
+Compartir y revocar una entrada lista. Aprobarlas no autoriza implementar
+(tarea 0.4). Detalle en el
+[diseño de GL-19](../openspec/changes/gl-19-compartir-revocar-entradas/design.md).
+
+| # | Decisión | Estado |
+|---|---|---|
+| P-79 | Cada compartición queda ligada a la asignación activa concreta del destinatario; al terminarla pierde el acceso, y una reasignación no lo restaura: hace falta compartir de nuevo (resuelve la propuesta adicional de ADR-4) | decidida |
+| P-80 | Con la persona inactiva no se lee ni se comparte; al reactivarla, la lectura vuelve solo si siguen vigentes la asignación y la compartición | decidida |
+| P-81 | El autor revoca sin motivo; el motivo de la revocación administrativa (AM-3) queda para I8 | decidida |
+| P-82 | El destinatario ve la versión vigente de la entrada, sin copias | decidida |
+| P-83 | Selector de un destinatario por acción en el detalle de la entrada; la revocación pide confirmación | decidida |
+| P-84 | «Lista · compartida con N» para el autor y «Compartida por <Autor> · solo lectura» para el destinatario | decidida |
+| P-85 | Sin T4.2: la ficha no muestra a los otros líderes; el selector del detalle muestra solo los destinatarios elegibles | decidida |
+| P-86 | El autor revoca desde el detalle de su entrada, también sin asignación | decidida |
+| P-87 | Una entrada puede tener varias comparticiones vigentes independientes, cada una ligada a su asignación y revocable por separado (precisión de D2 y ADR-4) | confirmada |
+
 ## 6. Próximo paso
 
 1. GL-13: cerrado. Implementado, verificado y archivado, con el archivo
@@ -476,6 +502,12 @@ Baja y reactivación de personas. Aprobarlas no autoriza implementar
     Selenium en una prueba de T1.3). Cerrado en la rama, sin despliegue.
     Depende solo de T1.3, ya cerrada; GL-03 y GL-05, archivados, son
     antecedentes, no dependencias. No necesita ADR-8 ni despliegue.
+11. GL-19 (primer incremento de I4): implementado y verificado en local,
+    con P-79 a P-87 resueltas (tarea 0.3), `bin/ci` en verde (699
+    ejemplos, 0 fallos) y conformidad visual de Pablo (tarea 3.2). Siguen
+    pendientes la publicación (tarea 4.1) y el archivo (tarea 4.2). Quedan fuera
+    el feed (I6), la vista del autor sin asignación (I5), la revocación
+    administrativa (I8) y T4.2.
 
 GL-13 (M264), GL-15 (18/11/2026, pedido sin número), GL-14 (M395),
 GL-17 (M417, grupos 1 a 3), T1.2 de GL-04 (M442), T1.3 de GL-04

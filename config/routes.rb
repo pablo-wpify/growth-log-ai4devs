@@ -20,6 +20,10 @@ Rails.application.routes.draw do
   get "entradas/:id/editar", to: "feedback_entries#edit", as: :edit_feedback_entry
   patch "entradas/:id", to: "feedback_entries#update"
   patch "entradas/:id/marcar-lista", to: "feedback_entries#mark_ready", as: :mark_ready_feedback_entry
+  # GL-19 (P-83 y P-86): compartir con un destinatario por acción y revocar
+  # desde el detalle de la entrada. Rutas explícitas, sin PUT.
+  post "entradas/:id/comparticiones", to: "feedback_entry_shares#create", as: :feedback_entry_shares
+  patch "comparticiones/:id/revocar", to: "feedback_entry_shares#revoke", as: :revoke_feedback_entry_share
 
   # T1.2 de GL-04 (P-72): cuentas en la vista de administración, en español y
   # bajo /administracion como la administración de personas de T1.3. Rutas

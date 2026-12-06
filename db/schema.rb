@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_01_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_06_170000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -66,6 +66,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_120000) do
     t.check_constraint "signal IS NULL OR (signal::text = ANY (ARRAY['positive'::character varying, 'improvement'::character varying, 'neutral'::character varying]::text[]))", name: "feedback_entries_signal_allowed"
     t.check_constraint "status::text <> 'ready'::text OR signal IS NOT NULL AND dimension IS NOT NULL", name: "feedback_entries_ready_complete"
     t.check_constraint "status::text = ANY (ARRAY['draft'::character varying, 'ready'::character varying]::text[])", name: "feedback_entries_status_allowed"
+  end
+
+  create_table "feedback_entry_shares", force: :cascade do |t|
+    t.bigint "feedback_entry_id", null: false
+    t.bigint "recipient_id", null: false
+    t.bigint "assignment_id", null: false
+    t.bigint "shared_by_id", null: false
+    t.datetime "revoked_at"
+    t.bigint "revoked_by_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["assignment_id"], name: "index_feedback_entry_shares_on_assignment_id"
+    t.index ["feedback_entry_id", "assignment_id"], name: "index_feedback_entry_shares_one_open_per_assignment", unique: true, where: "(revoked_at IS NULL)"
+    t.index ["feedback_entry_id"], name: "index_feedback_entry_shares_on_feedback_entry_id"
+    t.index ["recipient_id"], name: "index_feedback_entry_shares_on_recipient_id"
+    t.index ["revoked_by_id"], name: "index_feedback_entry_shares_on_revoked_by_id"
+    t.index ["shared_by_id"], name: "index_feedback_entry_shares_on_shared_by_id"
+    t.check_constraint "(revoked_at IS NULL) = (revoked_by_id IS NULL)", name: "feedback_entry_shares_revocation_complete"
+    t.check_constraint "recipient_id <> shared_by_id", name: "feedback_entry_shares_recipient_not_author"
   end
 
   create_table "invitation_domain_periods", force: :cascade do |t|
@@ -156,6 +175,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_120000) do
   add_foreign_key "demo_data_records", "users"
   add_foreign_key "feedback_entries", "people"
   add_foreign_key "feedback_entries", "users", column: "author_id"
+  add_foreign_key "feedback_entry_shares", "assignments"
+  add_foreign_key "feedback_entry_shares", "feedback_entries"
+  add_foreign_key "feedback_entry_shares", "users", column: "recipient_id"
+  add_foreign_key "feedback_entry_shares", "users", column: "revoked_by_id"
+  add_foreign_key "feedback_entry_shares", "users", column: "shared_by_id"
   add_foreign_key "invitations", "users"
   add_foreign_key "invitations", "users", column: "invited_by_id"
   add_foreign_key "sample_data_records", "assignments"

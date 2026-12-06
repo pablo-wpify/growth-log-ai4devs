@@ -1,5 +1,8 @@
-# Textos de las entradas (GL-06). Los estados dicen siempre «solo vos»:
-# «lista» no significa compartida (RN-2). Ningún texto dice «Publicar».
+# Textos de las entradas (GL-06). «Lista» no significa compartida (RN-2):
+# una entrada propia dice «solo vos» hasta que se comparte; desde GL-19
+# (P-84), una propia compartida dice «Lista · compartida con N» y una
+# recibida, «Compartida por <Autor> · solo lectura». Ningún texto dice
+# «Publicar».
 module FeedbackEntriesHelper
   STATUS_LABELS = {
     "draft" => "Borrador · solo vos",
@@ -8,14 +11,20 @@ module FeedbackEntriesHelper
 
   NOT_SET = "Sin indicar".freeze
 
-  def entry_status_label(entry)
-    STATUS_LABELS.fetch(entry.status)
+  # `share_counts` trae las comparticiones abiertas de las entradas propias
+  # ya contadas (la ficha las cuenta de una vez); sin él, se cuentan acá.
+  def entry_status_label(entry, share_counts: nil)
+    return "Compartida por #{entry.author.name} · solo lectura" unless entry.author_id == Current.user&.id
+    return STATUS_LABELS.fetch("draft") if entry.draft?
+
+    count = share_counts ? share_counts.fetch(entry.id, 0) : entry.shares.open_for_author.count
+    count.positive? ? "Lista · compartida con #{count}" : STATUS_LABELS.fetch("ready")
   end
 
   # En la cronología de la ficha (GL-07, P-10), el borrador avisa además que
   # no cuenta en el resumen.
-  def timeline_status_label(entry)
-    entry.draft? ? "#{STATUS_LABELS.fetch("draft")} · fuera del resumen" : entry_status_label(entry)
+  def timeline_status_label(entry, share_counts: nil)
+    entry.draft? ? "#{STATUS_LABELS.fetch("draft")} · fuera del resumen" : entry_status_label(entry, share_counts:)
   end
 
   def entry_date(date)

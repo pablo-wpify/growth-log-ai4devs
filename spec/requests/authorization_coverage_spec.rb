@@ -318,6 +318,39 @@ RSpec.describe "Cobertura de autorización con sesión", type: :request do
         spec.expect(spec.person.reload.active).to spec.be(false)
       end
     },
+    # GL-19 (P-83 y P-86): el autor comparte su entrada lista con otro líder
+    # de la persona y revoca; una cuenta sin asignación no la encuentra.
+    [ "POST", "/entradas/:id/comparticiones" ] => {
+      request: ->(spec) do
+        spec.entry.update!(status: "ready")
+        spec.assign(spec.second_leader, spec.person)
+        spec.post "/entradas/#{spec.entry.id}/comparticiones", params: { recipient_id: spec.second_leader.id }
+      end,
+      authorized: ->(spec) do
+        spec.expect(spec.response).to spec.redirect_to("/entradas/#{spec.entry.id}")
+        spec.expect(FeedbackEntryShare.where(recipient: spec.second_leader, revoked_at: nil).count).to spec.eq(1)
+      end,
+      unauthorized: ->(spec) do
+        spec.expect(spec.response).to spec.have_http_status(:not_found)
+        spec.expect(FeedbackEntryShare.count).to spec.eq(0)
+      end
+    },
+    [ "PATCH", "/comparticiones/:id/revocar" ] => {
+      request: ->(spec) do
+        spec.entry.update!(status: "ready")
+        assignment = spec.assign(spec.second_leader, spec.person)
+        share = FeedbackEntryShare.create!(feedback_entry: spec.entry, recipient: spec.second_leader, assignment: assignment, shared_by: spec.leader)
+        spec.patch "/comparticiones/#{share.id}/revocar"
+      end,
+      authorized: ->(spec) do
+        spec.expect(spec.response).to spec.redirect_to("/entradas/#{spec.entry.id}")
+        spec.expect(FeedbackEntryShare.sole.revoked_at).to spec.be_present
+      end,
+      unauthorized: ->(spec) do
+        spec.expect(spec.response).to spec.have_http_status(:not_found)
+        spec.expect(FeedbackEntryShare.sole.revoked_at).to spec.be_nil
+      end
+    },
     [ "DELETE", "/session" ] => {
       request: ->(spec) { spec.delete "/session" },
       authorized: ->(spec) { spec.expect(spec.response).to spec.redirect_to(spec.new_session_path) },

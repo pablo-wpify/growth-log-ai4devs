@@ -29,7 +29,7 @@
 <%# GL-13 (R-4): cronología y resumen en dos columnas desde 64 rem; más angosto, el resumen va primero. %>
 <div class="person-columns">
 
-<%# Resumen por dimensión (GL-07): solo entradas propias listas (4.1, P-2, 3.3, 4.4, 4.5). %>
+<%# Resumen por dimensión (GL-07): entradas listas visibles para la cuenta, propias y compartidas vigentes (GL-19; 4.1, 4.2, P-2, 3.3, 4.4, 4.5). %>
 <section class="summary" data-summary aria-labelledby="summary-title">
   <h2 id="summary-title">Resumen por dimensión</h2>
   <% if @summary.empty? %>
@@ -63,7 +63,7 @@
   <% end %>
 </section>
 
-<%# Cronología (GL-07, P-10): todas las entradas propias, borradores incluidos; reemplaza la sección de P-21. %>
+<%# Cronología (GL-07, P-10): las entradas propias, borradores incluidos, y las recibidas vigentes (GL-19); reemplaza la sección de P-21. %>
 <section class="timeline" data-timeline aria-labelledby="timeline-title">
   <h2 id="timeline-title">Vista cronológica</h2>
   <% if @timeline.any? %>
@@ -72,7 +72,7 @@
         <li>
           <%= link_to feedback_entry_path(entry), class: "entry-row", data: { status: entry.status } do %>
             <span class="entry-row-date"><%= entry_date(entry.occurred_on) %></span>
-            <span class="entry-row-status"><%= timeline_status_label(entry) %></span>
+            <span class="entry-row-status"><%= timeline_status_label(entry, share_counts: @share_counts) %></span>
             <% if entry.signal_label %><span class="entry-row-tag entry-row-signal signal-<%= entry.signal %>"><%= entry.signal_label %></span><% end %>
             <% if entry.dimension_label %><span class="entry-row-tag entry-row-dimension"><%= entry.dimension_label %></span><% end %>
             <span class="entry-row-text"><%= entry.context.length > 80 ? "#{entry.context.first(80)}…" : entry.context %></span>

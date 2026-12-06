@@ -1,5 +1,6 @@
-# Entrada de feedback de una cuenta sobre una persona (GL-06). Es siempre
-# privada de su autor: «lista» no cambia quién la lee (PP-3, PP-4). La base
+# Entrada de feedback de una cuenta sobre una persona (GL-06). Es privada de
+# su autor: «lista» no cambia quién la lee (PP-3, PP-4). Desde GL-19, el
+# autor puede compartir una entrada lista con otro líder (D2). La base
 # garantiza las restricciones; estas validaciones existen para mostrar el
 # error en español antes de llegar a ella.
 class FeedbackEntry < ApplicationRecord
@@ -23,6 +24,8 @@ class FeedbackEntry < ApplicationRecord
 
   belongs_to :author, class_name: "User"
   belongs_to :person
+  # GL-19: comparticiones con otros líderes (D2, ADR-4).
+  has_many :shares, class_name: "FeedbackEntryShare", dependent: :restrict_with_exception
 
   # Un valor desconocido es un error de validación, no un borrador (GL-15).
   enum :status, { draft: "draft", ready: "ready" }, default: "draft",

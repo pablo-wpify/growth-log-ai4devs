@@ -1,15 +1,15 @@
 <% content_for :title, "Entrada sobre #{@entry.person.name} · Growth Log" %>
 
-<%# Detalle de una entrada propia (GL-06). Un solo predicado decide la variante (P-24): @writable, la persona está en el alcance de personas de la cuenta. Sin acceso a la ficha: de la persona, solo el nombre; sin enlace ni acciones de escritura. %>
-<% if @writable %>
+<%# Detalle de una entrada (GL-06). Para el autor, un solo predicado decide la variante (P-24): @writable, la persona está en el alcance de personas de la cuenta; sin acceso a la ficha, de la persona solo el nombre, sin enlace ni acciones de escritura salvo «Dejar de compartir» (GL-19, P-86). Para el destinatario de una compartición vigente (GL-19), solo lectura: sin editar, marcar ni compartir. %>
+<% if @own ? @writable : true %>
   <p class="back-link"><%= link_to "← Volver a #{@entry.person.name}", person_path(@entry.person) %></p>
 <% end %>
 
 <h1>Entrada sobre <%= @entry.person.name %></h1>
 <p class="entry-status"><%= entry_status_label(@entry) %></p>
-<p class="entry-meta">Escrita por vos (<%= @entry.author.name %>) · <%= entry_date(@entry.occurred_on) %></p>
+<p class="entry-meta"><%= @own ? "Escrita por vos (#{@entry.author.name})" : "Escrita por #{@entry.author.name}" %> · <%= entry_date(@entry.occurred_on) %></p>
 
-<% unless @writable %>
+<% if @own && !@writable %>
   <p class="readonly-note">Ya no acompañás a esta persona: podés leer esta entrada, pero no editarla.</p>
 <% end %>
 
@@ -33,7 +33,7 @@
   <dd><%= @entry.confidence ? "#{@entry.confidence} de 5" : FeedbackEntriesHelper::NOT_SET %></dd>
 </dl>
 
-<% if @writable %>
+<% if @own && @writable %>
   <div class="actions">
     <%= link_to "Editar", edit_feedback_entry_path(@entry), class: "button" %>
     <% if @entry.draft? %>
@@ -43,3 +43,48 @@
   </div>
 <% end %>
 </div>
+
+<%# GL-19 (mock 3; P-83, P-84 y P-86): compartir una entrada lista propia con un destinatario por acción y revocar cada compartición con confirmación. Un borrador no muestra la sección (3.9). %>
+<% if @own && @entry.ready? %>
+  <section class="entry-shares" aria-labelledby="shares-title">
+    <h2 id="shares-title">Compartir</h2>
+    <% if @writable %>
+      <% if @share_error %>
+        <div class="error-summary" role="alert"><ul><li><%= @share_error %></li></ul></div>
+      <% end %>
+      <% if @eligible_recipients.any? %>
+        <%= form_with url: feedback_entry_shares_path(@entry), method: :post, class: "entry-form share-form" do %>
+          <fieldset class="field choices leader-choices">
+            <legend>¿Con quién? <span class="legend-hint">Líderes que acompañan a <%= @entry.person.name %></span></legend>
+            <% @eligible_recipients.each do |recipient| %>
+              <label><%= radio_button_tag :recipient_id, recipient.id, false, required: true, id: "recipient_id_#{recipient.id}" %> <span><%= recipient.name %></span></label>
+            <% end %>
+          </fieldset>
+          <p class="share-note">Quien la reciba podrá leerla, pero no editarla.</p>
+          <div class="actions">
+            <button type="submit" class="button-primary">Compartir</button>
+          </div>
+        <% end %>
+      <% else %>
+        <p class="share-note">No hay otros líderes que acompañen a <%= @entry.person.name %> para compartirla.</p>
+      <% end %>
+    <% end %>
+
+    <% if @open_shares.any? %>
+      <p class="shares-heading"><strong>Compartida con:</strong></p>
+      <ul class="account-list share-list">
+        <% @open_shares.each do |share| %>
+          <li class="account-row">
+            <p class="account-name"><%= share.recipient.name %></p>
+            <div class="account-actions">
+              <%= button_to "Dejar de compartir", revoke_feedback_entry_share_path(share), method: :patch, form_class: "inline-form",
+                    form: { data: { turbo_confirm: "¿Dejar de compartir esta entrada con #{share.recipient.name}? Va a dejar de verla desde su próxima consulta." } } %>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="shares-heading"><strong>Compartida con:</strong> nadie todavía</p>
+    <% end %>
+  </section>
+<% end %>

@@ -1,10 +1,11 @@
 # Entradas de feedback (GL-06). Toda lectura por id pasa por un alcance:
 # la persona, por el de personas (GL-03); la entrada, por el de entradas
-# (lectura por autoría). `authorize` decide la acción concreta. Un recurso
+# (lectura por autoría y, desde GL-19, por compartición vigente). `authorize` decide la acción concreta. Un recurso
 # fuera del alcance o una acción denegada responden el mismo 404 que uno
 # inexistente. Sin excepciones a las verificaciones de Pundit.
 class FeedbackEntriesController < ApplicationController
   include PersonPage
+  include EntryPage
 
   # GL-15: avisos al guardar el formulario completo. El de lista es genérico:
   # confirma el guardado, sin el texto del feedback ni a quién se refiere
@@ -95,12 +96,14 @@ class FeedbackEntriesController < ApplicationController
   end
 
   private
+    # Un solo predicado decide la variante del detalle (P-24): si la cuenta
+    # todavía puede escribir, la persona está en su alcance de personas. El
+    # destinatario de una compartición (GL-19) solo pasa `show?`: editar y
+    # marcar como lista le responden 404.
     def load_entry
-      @entry = policy_scope(FeedbackEntry).includes(:person, :author).find(params[:id])
-      authorize @entry
-      # Un solo predicado decide la variante del detalle (P-24): si la cuenta
-      # todavía puede escribir, la persona está en su alcance de personas.
-      @writable = policy(@entry).update?
+      entry = policy_scope(FeedbackEntry).includes(:person, :author).find(params[:id])
+      authorize entry
+      load_entry_page(entry)
     end
 
     def capture_params
