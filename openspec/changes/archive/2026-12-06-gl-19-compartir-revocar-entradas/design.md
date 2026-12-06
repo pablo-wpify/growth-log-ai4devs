@@ -313,3 +313,41 @@ Autorizada por Pablo el 06/12/2026 (tarea 0.4).
 - **Estado:** GL-19 publicado, con el CI remoto en verde, y archivado. El
   commit del archivo y su publicación quedan pendientes, cada uno con su
   autorización.
+
+### Seguimiento posterior al archivo (06/12/2026, M652 a M660)
+
+La sección anterior describe el estado de M650, antes del commit del
+cierre.
+
+- **Código:** `46e0ff4` pasó el CI [47676809546](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47676809546) al primer intento (tarea 4.1).
+- **Purpose (M651):** las specs principales `feedback-summary` y
+  `feedback-capture` describen las entradas compartidas vigentes que la
+  cuenta recibe.
+- **Stage y commit del cierre (M652 y M653):** 22 entradas por ruta
+  explícita, con `.claude/` fuera; commit
+  `88aecf7e9af778aaed84ae0084b5bf826ef0a82c` («docs(gl-19): archivar
+  compartir y revocar entradas»), sobre `46e0ff4`, con el archivo del
+  cambio, las specs principales, los estados vigentes y los registros M649
+  a M651.
+- **Publicación (M654):** push fast-forward de un solo commit en
+  `growth-log-publico/feature/entrega-final-pp`, desde `46e0ff4`, sin
+  force, con la cuenta `pablo-wpify`; después se restauró
+  `ppeuscovich-collab`.
+- **CI [47679090270](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47679090270), intento 1 (M655 y M656):** `failure`, solo en `test`.
+  `scan_ruby`, `scan_js` y `lint` pasaron. Falló una prueba de sistema de
+  T1.3, `spec/system/people_administration_spec.rb[1:4]` («a 375 px crea
+  una persona, le asigna un líder y termina la asignación»), con el error
+  intermitente de Selenium «Node with given id does not belong to the
+  document» (699 ejemplos, 1 fallo). Es la misma falla del intento 1 del
+  CI del cierre de GL-18 ([47663926737](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47663926737)); el commit del cierre no cambia código,
+  pruebas ni configuración.
+- **Intento 2 (M657 a M659):** con la autorización de Pablo, se reintentó
+  solo el job fallido (`gh run rerun 47679090270 --failed`), una vez, y
+  `test` pasó; el run terminó en `success`. No se consultaron los
+  registros de `test` del intento 2, así que no se conoce su cantidad de
+  ejemplos.
+- **Estado:** GL-19 implementado, publicado y archivado. El código está en
+  `46e0ff4` (CI 47676809546, en verde al primer intento) y el cierre en
+  `88aecf7` (CI 47679090270, en verde en el intento 2). La prueba
+  intermitente no se modificó: corresponde a T1.3, fuera de GL-19, y queda
+  como hallazgo aparte.

@@ -8,7 +8,10 @@
 > **Estado (06/12/2026): publicado, con el CI remoto en verde, y
 > archivado.** `bin/ci` local con 699 ejemplos y 0 fallos, conformidad
 > visual de Pablo (tarea 3.2), commit `46e0ff4` y CI [47676809546](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47676809546) en `success`
-> (tarea 4.1), y archivado en M650 (tarea 4.2).
+> (tarea 4.1), y archivado en M650 (tarea 4.2). El cierre se publicó en
+> `88aecf7`; su CI [47679090270](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47679090270) falló en el intento 1
+> solo en `test`, por una falla intermitente de Selenium en una prueba de
+> sistema de T1.3, y pasó en el intento 2, al reintentar solo ese job.
 > Decisiones P-79 a P-87 resueltas por Pablo (06/12/2026).
 
 ## Origen

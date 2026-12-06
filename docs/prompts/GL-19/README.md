@@ -23,6 +23,7 @@
 | M649 | 2026-12-06 17:15:50 | publicación registrada | [Registrar la tarea 4.1 de GL-19](M649-2026-12-06-registro-4-1.md) |
 | M650 | 2026-12-06 17:18:34 | archivo del cambio | [Cerrar la tarea 4.2 y archivar GL-19](M650-2026-12-06-cierre-4-2.md) |
 | M651 | 2026-12-06 17:21:42 | ajuste de las specs principales tras el archivo | [Purpose de feedback-summary y feedback-capture](M651-2026-12-06-purpose-feedback.md) |
+| M660 | 2026-12-06 17:36:03 | seguimiento documental posterior al archivo | [Seguimiento del CI del cierre de GL-19](M660-2026-12-06-seguimiento-ci-cierre.md) |
 
 GL-19 es el primer incremento de I4 del Anexo G: compartir y revocar una
 entrada lista entre líderes que acompañan a la misma persona. M632 creó el
@@ -39,7 +40,12 @@ la tarea 4.1 y M650 archivó el cambio en
 `openspec/changes/archive/2026-12-06-gl-19-compartir-revocar-entradas/`,
 con los deltas aplicados (tarea 4.2): GL-19 quedó publicado y archivado.
 M651 ajustó los `Purpose` de las specs principales `feedback-summary` y
-`feedback-capture` a las entradas compartidas recibidas.
+`feedback-capture` a las entradas compartidas recibidas. M652 a M659, sin
+registro individual, prepararon el stage, crearon y publicaron el commit
+del cierre `88aecf7` y siguieron su CI
+[47679090270](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47679090270): el intento 1 falló solo en `test`, por una falla
+intermitente de Selenium en una prueba de T1.3, y el intento 2, que
+reintentó solo ese job, pasó. M660 registró ese seguimiento.
 
 La numeración es por posición en la transcripción, como en las demás
 etapas de la entrega final. M643 pedía registrar «desde M633», número que
