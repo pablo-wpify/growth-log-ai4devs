@@ -44,6 +44,25 @@ RSpec.describe "Administración de personas en el navegador", type: :system do
     expect(min_control_height).to be >= 44, "#{path} tiene un control de menos de 44 px"
   end
 
+  # Los formularios de personas y de asignación no usan Turbo: al enviarlos,
+  # el navegador carga un documento nuevo. Si una aserción toma un nodo del
+  # documento anterior (para leer su texto o su visibilidad, o para armar el
+  # mensaje de una búsqueda que lo encontró) y el documento cambia antes de
+  # consultarlo, Chrome responde «Node with given id does not belong to the
+  # document», un UnknownError que Capybara no reintenta. Por eso, después de
+  # cada envío se espera primero algo que solo tiene el documento nuevo, con
+  # una búsqueda que en el anterior no encuentra nada: solo XPath y
+  # `visible: :all`, sin consultas por nodo. Cuando aparece, el documento
+  # nuevo ya está cargado y las aserciones siguientes lo leen a él.
+  def expect_new_document_with(xpath)
+    expect(page).to have_xpath(xpath, visible: :all)
+  end
+
+  def active_leader_xpath(name)
+    "//ul[contains(concat(' ', normalize-space(@class), ' '), ' assignments-active ')]" \
+      "//p[@class='account-name'][normalize-space()='#{name}']"
+  end
+
   [ [ 1280, 900 ], [ 375, 812 ] ].each do |width, height|
     it "a #{width} px el listado, la ficha y los formularios no se desplazan y sus controles miden 44 px" do
       page.driver.browser.manage.window.resize_to(width, height)
@@ -65,21 +84,25 @@ RSpec.describe "Administración de personas en el navegador", type: :system do
       # Sin la validación del navegador, para recibir el error del servidor.
       page.execute_script("document.querySelector('form.admin-form').noValidate = true")
       click_button "Guardar"
+      expect_new_document_with("//*[@id='name-error']")
       expect(page).to have_css("#name-error", text: "Indicá el nombre.")
       expect(no_horizontal_scroll?).to be(true)
 
       fill_in "Nombre", with: "Ema Ejemplo"
       fill_in "Rol", with: "Analista"
       click_button "Guardar"
+      expect_new_document_with("//h1[normalize-space()='Ema Ejemplo']")
       expect(page).to have_text("Persona creada.")
       expect(page).to have_css("h1", text: "Ema Ejemplo")
 
       choose "Leo Líder (leo.lider@example.test)"
       click_button "Asignar"
+      expect_new_document_with(active_leader_xpath("Leo Líder"))
       expect(page).to have_text("Asignación creada.")
 
       choose "Luis Líder (luis.lider@example.test)"
       click_button "Asignar"
+      expect_new_document_with(active_leader_xpath("Luis Líder"))
       expect(page).to have_text("Asignación creada.")
       within(".assignments-active") { expect(page).to have_text("Leo Líder") }
 
