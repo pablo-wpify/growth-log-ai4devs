@@ -9,6 +9,7 @@
 | Mensaje | Fecha y hora (UTC) | Tipo | Archivo |
 |---|---|---|---|
 | M587 | 2026-12-05 17:50:17 | registro de un mantenimiento publicado | [Mantenimiento de seguridad de Rack (3.2.9)](M587-2026-12-05-mantenimiento-rack-3-2-9.md) |
+| M703 | 2026-12-07 13:25:11 | registro de un mantenimiento verificado en local, sin publicar | [Mantenimiento de seguridad de `websocket-driver` (0.9.2)](M703-2026-12-07-mantenimiento-websocket-driver-0-9-2.md) |
 
 Actualizaciones de dependencias por avisos de seguridad publicados
 después de un cambio, que no pertenecen a ningún ticket. Rack 3.2.8 hizo
@@ -17,6 +18,15 @@ registro propio, leyeron ese CI, actualizaron solo `Gemfile.lock` a Rack
 3.2.9 con `bin/ci` en verde en local (642 ejemplos), crearon el commit
 `f49a166` y lo publicaron, con el CI [47549586129](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47549586129) en verde. M587 registró ese
 mantenimiento.
+
+`websocket-driver` 0.9.1 hizo fallar `scan_ruby` en el CI
+[47826075894](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47826075894) sobre `0b6f1c5`, de GL-21, por dos avisos de criticidad alta.
+M700 a M702, sin registro propio, leyeron ese registro, actualizaron solo
+`Gemfile.lock` a `websocket-driver` 0.9.2, con el checksum igual al de
+RubyGems, y verificaron `bin/bundler-audit` sin vulnerabilidades y
+`bin/ci` en verde en local (704 ejemplos). M703 registró ese
+mantenimiento. Todavía sin commit, push ni CI remoto; la tarea 4.1 de
+GL-21 sigue pendiente.
 
 La numeración es por posición en la transcripción, como en las demás
 etapas de la entrega final.
