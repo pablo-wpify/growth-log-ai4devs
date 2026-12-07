@@ -144,6 +144,22 @@ button, input[type="submit"], .button {
 
 .sign-in-form input[type="email"], .sign-in-form input[type="password"] { width: 100%; }
 
+/* GL-21 (dentro de P-40): el nombre, el texto breve, el título, el aviso y
+   el formulario forman un bloque de 24 rem con el mismo borde izquierdo.
+   Mismo fondo, tipografía y botón del login; el nombre es texto, sin
+   marca. Desde 40 rem, el bloque se centra en la columna y baja para no
+   quedar pegado arriba a la izquierda. */
+.sign-in { width: 100%; max-width: 24rem; }
+
+.sign-in-product { margin: 0; color: var(--muted); font-weight: 600; }
+
+.sign-in-intro { margin: 0 0 1.5rem; color: var(--muted); }
+
+@media (min-width: 40rem) {
+  .sign-in-page { padding-top: 4rem; }
+  .sign-in-page .sign-in { margin-inline: auto; }
+}
+
 /* ---- Páginas con sesión (GL-13) ---- */
 
 body.app { background: var(--bg); color: var(--text); }

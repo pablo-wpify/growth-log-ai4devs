@@ -78,6 +78,37 @@ RSpec.describe "Presentación de la página de inicio de sesión", type: :reques
     expect(page_html.at_css("title").text).to eq("Iniciar sesión · Growth Log")
   end
 
+  # GL-21: encabezado y bloque del login (dentro de P-40).
+  def sign_in_block = page_html.at_css("main div.sign-in")
+
+  def header_texts
+    sign_in_block.element_children.take_while { |el| el.name != "form" && el["role"] != "alert" }.map { |el| el.text.strip }
+  end
+
+  it "encabeza el bloque con el nombre, el texto breve y el título, en ese orden (GL-21)" do
+    get new_session_path
+
+    expect(header_texts).to eq([ "Growth Log", "Feedback privado para líderes.", "Iniciar sesión" ])
+    expect(sign_in_block.element_children.map(&:name).first(3)).to eq(%w[p p h1])
+    expect(sign_in_block.at_css("form[action='#{session_path}']")).to be_present
+    expect(page_html.css("main h1").size).to eq(1)
+  end
+
+  it "no muestra imagen, cabecera ni promesas de registro, invitaciones o Google (GL-21)" do
+    get new_session_path
+
+    expect(page_html.css("main img, main svg, header, nav")).to be_empty
+    # El mismo criterio que `sessions_spec` («sin registro ni recuperación»), más invitaciones y Google.
+    expect(page_html.at_css("main").text).not_to match(/olvid|registr|crear cuenta|invitaci|google/i)
+  end
+
+  it "con un fallo, el aviso queda dentro del bloque, después del encabezado y antes del formulario (GL-21)" do
+    sign_in_as(user, password: generated_password)
+
+    names = sign_in_block.element_children.map { |el| el["role"] == "alert" ? "alert" : el.name }
+    expect(names).to eq(%w[p p h1 alert form])
+  end
+
   it "muestra el aviso genérico de fallo antes del formulario, sin marcar un campo" do
     sign_in_as(user, password: generated_password)
 

@@ -117,6 +117,29 @@ RSpec.describe "Presentación de la página de inicio de sesión en navegador", 
     end
   end
 
+  # GL-21: el encabezado, el aviso y el formulario forman un bloque de
+  # 24 rem con el mismo borde izquierdo; el encabezado entra completo.
+  HEADER_PARTS = %w[.sign-in-product .sign-in-intro .sign-in\ h1].freeze
+
+  [ 1280, 375 ].each do |width|
+    it "a #{width} px el encabezado, el aviso y el formulario comparten el borde izquierdo y el ancho (GL-21)" do
+      resize(width)
+      sign_in_page_with_failure
+
+      form = box(".sign-in-form")
+      parts = HEADER_PARTS.map { |selector| box(selector) } + [ box("[role=alert]") ]
+      parts.each do |part|
+        expect(part["left"]).to be_within(0.5).of(form["left"])
+        expect(part["width"]).to be <= form["width"] + 0.5
+        expect(part["right"]).to be <= page.evaluate_script("window.innerWidth")
+      end
+      tops = parts.map { |part| part["top"] }
+      expect(tops).to eq(tops.sort)
+      expect(tops.last).to be < form["top"]
+      expect(no_horizontal_scroll?).to be(true)
+    end
+  end
+
   it "a 1280 px el formulario mide 24 rem y no se estira al contenedor (P-33)" do
     resize(1280)
     visit new_session_path
