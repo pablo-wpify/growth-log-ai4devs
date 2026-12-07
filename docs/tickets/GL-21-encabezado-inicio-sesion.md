@@ -4,9 +4,13 @@
 > después de GL-20: no aparece en el repositorio, los cambios de OpenSpec,
 > las ramas ni el historial. Figura en la fila 9 del
 > [plan de la entrega final](../plan-entrega-final.md) (tarea 0.5, M694).
-> Cambio de OpenSpec:
-> [`gl-21-encabezado-inicio-sesion`](../../openspec/changes/gl-21-encabezado-inicio-sesion/proposal.md).
-> **Estado (07/12/2026): en implementación local, sin commit.** Pedido por
+> Cambio de OpenSpec, archivado:
+> [`2026-12-07-gl-21-encabezado-inicio-sesion`](../../openspec/changes/archive/2026-12-07-gl-21-encabezado-inicio-sesion/proposal.md).
+> **Estado (07/12/2026): publicado, con el CI remoto en verde, y
+> archivado (tarea 4.2, M710).** Commit `0b6f1c5`; su CI [47826075894](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47826075894) falló solo en
+> `scan_ruby` por avisos nuevos de `websocket-driver`, y el CI
+> [47832866858](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47832866858) sobre `9b3515b`, que incluye GL-21 y la
+> actualización a 0.9.2, terminó en `success`. Pedido por
 > Pablo antes del deploy del 09/12, con documentación SDD e implementación
 > sin esperar otra aprobación (como GL-12 en M241).
 

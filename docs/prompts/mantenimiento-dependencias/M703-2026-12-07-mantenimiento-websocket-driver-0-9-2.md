@@ -64,8 +64,14 @@ Verificá enlaces y espacios. Mostrame el diff y git status --short. No hagas st
   vulnerabilidades; `bin/ci` en código 0, con 704 ejemplos y 0 fallos.
 - **Clasificación:** mantenimiento de seguridad de dependencias, separado
   de GL-21; sin ticket ni cambio de OpenSpec, como el de Rack.
-- **Pendiente:** todavía no hay commit, push ni CI remoto del
-  mantenimiento, y la tarea 4.1 de GL-21 sigue pendiente.
+- **Publicación (actualizado en M709):** commit
+  `9b3515b10af5af5b4cda00588bb596a64332c51d` («fix(deps): update
+  websocket-driver to 0.9.2», M705), publicado con push fast-forward en
+  `growth-log-publico/feature/entrega-final-pp` con la cuenta
+  `pablo-wpify` (M706); CI [47832866858](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47832866858) en `success` al primer
+  intento, con `scan_ruby`, `scan_js`, `lint` y `test` en verde (M707 y
+  M708). No se informa la cantidad de ejemplos remotos. Con ese CI, la
+  tarea 4.1 de GL-21 quedó registrada en M709.
 - **Validación de este registro:** `git diff --check` y revisión de
   enlaces.
 - **Sin hacer:** cambios de código, pruebas o `Gemfile.lock` en este

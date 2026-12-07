@@ -1,7 +1,9 @@
 # Proposal
 
-> **En implementación local (07/12/2026), sin commit.** Decisiones de
-> Pablo del mismo día. Fuente:
+> **Publicado, con el CI remoto en verde, y archivado (07/12/2026).**
+> Commit `0b6f1c5`; el CI [47832866858](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47832866858) sobre `9b3515b`, que lo
+> incluye, terminó en `success` (4.1); archivado en M710 (4.2).
+> Decisiones de Pablo del 07/12/2026. Fuente:
 > `docs/tickets/GL-21-encabezado-inicio-sesion.md`.
 
 ## Why

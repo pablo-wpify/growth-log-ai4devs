@@ -25,8 +25,10 @@ M700 a M702, sin registro propio, leyeron ese registro, actualizaron solo
 `Gemfile.lock` a `websocket-driver` 0.9.2, con el checksum igual al de
 RubyGems, y verificaron `bin/bundler-audit` sin vulnerabilidades y
 `bin/ci` en verde en local (704 ejemplos). M703 registró ese
-mantenimiento. Todavía sin commit, push ni CI remoto; la tarea 4.1 de
-GL-21 sigue pendiente.
+mantenimiento. M704 a M708, sin registro propio, prepararon el stage,
+crearon el commit `9b3515b`, lo publicaron y leyeron su CI
+[47832866858](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47832866858), en verde al primer intento; M709, registrado
+en GL-21, actualizó este estado y cerró la tarea 4.1 de GL-21.
 
 La numeración es por posición en la transcripción, como en las demás
 etapas de la entrega final.

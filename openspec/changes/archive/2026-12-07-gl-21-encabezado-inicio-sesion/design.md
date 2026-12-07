@@ -1,6 +1,9 @@
 # Design
 
-> **En implementación local (07/12/2026), sin commit.** Fuente:
+> **Publicado, con el CI remoto en verde, y archivado (07/12/2026).**
+> Commit `0b6f1c5`; el CI [47832866858](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47832866858) sobre `9b3515b`, que lo
+> incluye, terminó en `success` (4.1); archivado en M710 (4.2).
+> Fuente:
 > `docs/tickets/GL-21-encabezado-inicio-sesion.md`.
 
 ## Context
@@ -100,9 +103,8 @@ Ninguna.
   página, y registra `document.hasFocus()` y `:focus-visible` en
   `mediciones.json`; las ocho capturas se regeneraron y todas muestran el
   contorno. La prueba de sistema del foco inicial sigue en verde.
-- **Pendiente:** la publicación y el archivo (grupo 4), cada paso con su
-  autorización. GL-21 ya figura en el plan (0.5) y sus pedidos están
-  registrados (M694).
+- **Publicación y archivo:** ver «Publicación» y «Archivo» (4.1 y 4.2). GL-21 ya figura en el plan (0.5) y sus
+  pedidos están registrados (M694).
 
 ### Conformidad visual (07/12/2026, tarea 3.2)
 
@@ -122,3 +124,40 @@ Ninguna.
 - **Se conservan:** la prueba de sistema del foco inicial sigue en verde, y
   la evidencia de `bin/ci` en código 0, con 704 ejemplos y 0 fallos
   (tarea 3.1).
+
+### Publicación (07/12/2026, tarea 4.1, M696 a M708)
+
+- **Stage y commit (M696 y M697):** 18 archivos por ruta explícita, con
+  `.claude/` fuera; commit `0b6f1c59099433472b89b6884d5c2f5093988d54`
+  («feat(gl-21): mejorar presentación del inicio de sesión»), sobre
+  `adcadfa`.
+- **Publicación (M698):** push fast-forward de un solo commit en
+  `growth-log-publico/feature/entrega-final-pp`, sin force, con la cuenta
+  `pablo-wpify`; después se restauró `ppeuscovich-collab`.
+- **CI [47826075894](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47826075894) (M699 y M700):** `failure` en el intento 1, solo en
+  `scan_ruby`: `bin/bundler-audit` informó CVE-2026-144293 y
+  CVE-2026-144294 (alta) de `websocket-driver` 0.9.1, publicados después
+  del último CI en verde. `test`, `lint` y `scan_js` pasaron, y
+  `bin/brakeman` no informó advertencias. GL-21 no cambió `Gemfile.lock`.
+- **Mantenimiento separado (M701 a M708):** `websocket-driver` 0.9.2 solo
+  en `Gemfile.lock`, registrado en `docs/prompts/mantenimiento-dependencias/`
+  (M703); commit `9b3515b10af5af5b4cda00588bb596a64332c51d`, sobre
+  `0b6f1c5`, que incluye GL-21 y la actualización, publicado con push
+  fast-forward.
+- **CI [47832866858](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47832866858) (M707 y M708):** `success` al primer intento, con
+  `scan_ruby`, `scan_js`, `lint` y `test` en verde. No se consultaron los
+  registros de `test`; no se informa la cantidad de ejemplos remotos.
+- **Archivo:** ver la sección siguiente (4.2).
+
+### Archivo (07/12/2026, tarea 4.2, M710)
+
+- **Archivo:** `openspec archive gl-21-encabezado-inicio-sesion -y` movió
+  el cambio a `openspec/changes/archive/2026-12-07-gl-21-encabezado-inicio-sesion/` y aplicó el delta a la spec principal
+  `sign-in-presentation`: dos requisitos agregados y uno modificado. La
+  herramienta avisó una tarea incompleta, la 4.2, que se marcó después con
+  esta evidencia.
+- **Validación:** `openspec validate --all --strict`: 24 de 24 (24 specs y
+  ningún cambio activo), código 0.
+- **Estado:** GL-21 publicado, con el CI remoto en verde, y archivado. El
+  commit del archivo y su publicación quedan pendientes, cada uno con su
+  autorización.
