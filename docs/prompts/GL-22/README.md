@@ -58,6 +58,7 @@
 | M769 | 2026-12-08 18:21:43 | stage | [Stage documental de GL-22](M769-2026-12-08-stage-documental.md) |
 | M771 | 2026-12-08 18:33:57 | registro de una decisión, actualización documental y archivo (intentado y revertido) | [Cierre de GL-22 sin Shell de Render](M771-2026-12-08-cierre-sin-shell.md) |
 | M772 | 2026-12-08 18:38:43 | ajuste del delta de OpenSpec y archivo del cambio | [Requisitos acortados y archivo de GL-22](M772-2026-12-08-archivo-gl-22.md) |
+| M773 | 2026-12-08 18:41:46 | registro de prompts, ajuste del Purpose de la spec principal y stage | [Cierre documental final de GL-22](M773-2026-12-08-cierre-documental-final.md) |
 
 GL-22 prepara el envío de las invitaciones (T1.2 de GL-04) en producción
 para la entrega del 09/12. Su antecedente, sin registro
@@ -138,7 +139,8 @@ significado, y archivó GL-22 con éxito en
 validación estricta en 24 de 24 (tarea 4.3). M768, M769 y M772 se
 registraron en M773, que también actualizó el Purpose de
 `account-invitations` (enlace genérico y código manual de un solo uso,
-como GL-21 hizo en M711) y no se registra en ese paso. La dirección del
+como GL-21 hizo en M711). M774 creó el commit documental `f6577d7`, y
+M773 se registró en M775; M774 y M775 no se registran en ese paso. La dirección del
 remitente se omite en M717 y M719; la del destinatario del envío
 controlado, en M746, y la dirección reservada para la invitación de
 prueba, en M756 y M757.
