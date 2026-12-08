@@ -1,9 +1,11 @@
 # Aceptar una invitación (T1.2 de GL-04; P-66, P-69 y P-70).
 #
-# Un enlace sirve solo si la configuración de dominios es válida, la
-# invitación existe, no se usó ni se revocó, no venció, su dominio tiene un
-# período abierto desde antes de emitirla y la cuenta sigue invitada. Si no,
-# el estado es :invalid_link, sin distinguir la causa.
+# Recibe el código que la persona escribió en la página de aceptación y
+# que llegó en el cuerpo de un POST (GL-22). Un código sirve solo si la
+# configuración de dominios es válida, la invitación existe, no se usó ni se
+# revocó, no venció, su dominio tiene un período abierto desde antes de
+# emitirla y la cuenta sigue invitada. Si no, el estado es :invalid_link,
+# sin distinguir la causa.
 #
 # Aceptar fija la contraseña de esa cuenta, y nada más: no cambia el correo
 # ni toca otra cuenta. La invitación se marca usada con una actualización
@@ -14,8 +16,14 @@ class InvitationAcceptance
     def accepted? = status == :accepted
   end
 
-  def initialize(token)
-    @token = token.to_s
+  def initialize(code)
+    @token = Invitation.normalize_code(code)
+  end
+
+  # El código normalizado, para reenviarlo en el cuerpo del formulario de
+  # contraseña; nunca en una URL.
+  def code
+    @token
   end
 
   # La invitación vigente, o nil. Reconcilia antes (M434).

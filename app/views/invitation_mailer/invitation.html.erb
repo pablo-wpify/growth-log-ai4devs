@@ -1,9 +1,13 @@
 <p>Hola, <%= @name %>.</p>
 
-<p>Te invitaron a Growth Log. Para activar tu cuenta y elegir tu contraseña, abrí este enlace:</p>
+<p>Te invitaron a Growth Log. Para activar tu cuenta y elegir tu contraseña, abrí esta página:</p>
 
 <p><%= link_to "Activar mi cuenta", @url %></p>
 
-<p>El enlace sirve una sola vez y vence el <%= @expires_at %> (hora de Argentina). Si venció, pedile uno nuevo a quien te invitó.</p>
+<p>y escribí este código de invitación:</p>
+
+<p><code><%= @code %></code></p>
+
+<p>El código sirve una sola vez y vence el <%= @expires_at %> (hora de Argentina). Si venció, pedile uno nuevo a quien te invitó.</p>
 
 <p>Si no esperabas esta invitación, podés ignorar este correo.</p>

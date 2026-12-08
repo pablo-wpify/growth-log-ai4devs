@@ -57,6 +57,27 @@ RSpec.describe Invitation, type: :model do
       expect(user.reload.invitations).to eq([ invitation ])
     end
 
+    it "es un código de 52 caracteres en base32 de Crockford, con al menos 256 bits (GL-22)" do
+      codes = Array.new(20) { create_invited_account(invited_by: admin, email_address: "c#{SecureRandom.hex(4)}@example.test").last }
+
+      expect(codes).to all(match(/\A[0-9a-hjkmnp-tv-z]{52}\z/))
+      expect(codes.uniq.size).to eq(20)
+      expect(52 * Math.log2(Invitation::CODE_ALPHABET.size)).to be >= 256
+    end
+
+    it "normaliza el código escrito a mano: grupos, espacios, mayúsculas y letras confundibles" do
+      _, invitation, code = create_invited_account(invited_by: admin)
+      grouped = Invitation.format_code(code)
+
+      expect(grouped).to match(/\A[0-9a-z]{4}(-[0-9a-z]{4}){12}\z/)
+      expect(Invitation.find_by_token(grouped)).to eq(invitation)
+      expect(Invitation.find_by_token(" #{grouped.upcase.tr("-", " ")} ")).to eq(invitation)
+      expect(Invitation.normalize_code("O0-iI-lL")).to eq("001111")
+      expect(Invitation.find_by_token(code[0..-2])).to be_nil
+      expect(Invitation.find_by_token("#{code}0")).to be_nil
+      expect(Invitation.find_by_token(nil)).to be_nil
+    end
+
     it "vence a las 72 horas de emitirse" do
       now = Time.current.change(usec: 0)
       _, invitation, = create_invited_account(invited_by: admin, at: now)

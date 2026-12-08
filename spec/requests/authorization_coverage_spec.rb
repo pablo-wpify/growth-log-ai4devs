@@ -14,7 +14,8 @@ RSpec.describe "Cobertura de autorización con sesión", type: :request do
     [ "POST", "/session" ],
     # T1.2 de GL-04: la aceptación de una invitación, sin sesión (P-72).
     [ "GET", "/invitaciones/aceptar" ],
-    [ "PATCH", "/invitaciones/aceptar" ]
+    [ "POST", "/invitaciones/aceptar" ],
+    [ "POST", "/invitaciones/activar" ]
   ].freeze
 
   # Para cada ruta: cómo pedirla y qué esperar de cada actor. En cada

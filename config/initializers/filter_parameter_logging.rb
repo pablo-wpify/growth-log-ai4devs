@@ -8,5 +8,8 @@ Rails.application.config.filter_parameters += [
   # GL-06 (F12, RN-5): el texto del feedback no aparece en los logs. El filtro
   # es por coincidencia parcial: cualquier parámetro que contenga estos
   # nombres también se filtra.
-  :context, :evidence, :impact
+  :context, :evidence, :impact,
+  # GL-22: el código de invitación viaja en el cuerpo de un POST. `:token`
+  # no lo cubre por su nombre, así que se filtra explícitamente.
+  :invitation_code
 ]

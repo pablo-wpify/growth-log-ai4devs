@@ -27,3 +27,20 @@ namespace :growth_log do
     exit(status) unless status.zero?
   end
 end
+
+namespace :growth_log do
+  namespace :correo do
+    desc "Informa qué variables del correo de producción faltan (GL-22), sin mostrar sus valores"
+    task estado: :environment do
+      require Rails.root.join("lib/production_mail_settings").to_s
+      exit ProductionMailSettings.report
+    end
+
+    desc "Comprueba el token OAuth de Gmail sin enviar correo ni mostrar valores (GL-22)"
+    task oauth: :environment do
+      require Rails.root.join("lib/production_mail_settings").to_s
+      require Rails.root.join("lib/gmail_api_delivery").to_s
+      exit ProductionMailSettings.oauth_report(delivery: GmailApiDelivery.new(ProductionMailSettings.gmail))
+    end
+  end
+end

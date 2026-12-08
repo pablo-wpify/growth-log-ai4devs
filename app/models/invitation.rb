@@ -2,6 +2,12 @@
 #
 # - La base guarda el SHA-256 del token, nunca el token, que solo viaja en
 #   el correo. SHA-256 y no bcrypt porque hay que buscar por el resumen.
+# - El token es un código de un solo uso que la persona escribe en la página
+#   de aceptación (GL-22): 52 caracteres en base32 de Crockford, 260 bits,
+#   no menos que los 256 del token anterior. Se muestra en grupos de 4 y se
+#   normaliza al leerlo (sin guiones ni espacios, en minúsculas, con «o»
+#   como 0 e «i» y «l» como 1), así un error de tipeo frecuente no lo
+#   invalida. Nunca viaja en la URL.
 # - Vence a las 72 horas de emitirse y sirve una sola vez.
 # - Como máximo una vigente (sin usar ni revocar) por cuenta: lo garantiza el
 #   índice único parcial index_invitations_one_pending_per_user.
@@ -9,6 +15,8 @@
 #   correo, y no se borra (M440): T1.3 lo usa para la regla de quien invitó.
 class Invitation < ApplicationRecord
   TTL = 72.hours
+  CODE_ALPHABET = "0123456789abcdefghjkmnpqrstvwxyz".chars.freeze
+  CODE_LENGTH = 52
   REVOCATION_REASONS = %w[ reenviada correo_corregido envio_fallido dominio_retirado ].freeze
 
   belongs_to :user
@@ -25,16 +33,33 @@ class Invitation < ApplicationRecord
     Digest::SHA256.hexdigest(token.to_s)
   end
 
-  def self.find_by_token(token)
-    return if token.blank?
-
-    find_by(token_digest: digest(token))
+  def self.generate_code
+    SecureRandom.alphanumeric(CODE_LENGTH, chars: CODE_ALPHABET)
   end
 
-  # Emite una invitación para la cuenta y devuelve [invitación, token]. El
-  # token no se guarda: solo se devuelve para el correo.
+  # El código como lo escribió la persona, en su forma canónica.
+  def self.normalize_code(input)
+    input.to_s.downcase.delete("- \t\r\n").tr("oil", "011")
+  end
+
+  # Grupos de 4 separados por guiones, para el correo.
+  def self.format_code(code)
+    normalize_code(code).scan(/.{1,4}/).join("-")
+  end
+
+  # Busca por el resumen del código normalizado. Un valor que no tiene la
+  # forma de un código no consulta la base.
+  def self.find_by_token(token)
+    code = normalize_code(token)
+    return unless code.length == CODE_LENGTH && code.chars.all? { |char| CODE_ALPHABET.include?(char) }
+
+    find_by(token_digest: digest(code))
+  end
+
+  # Emite una invitación para la cuenta y devuelve [invitación, código]. El
+  # código no se guarda: solo se devuelve para el correo.
   def self.issue!(user:, invited_by:, now: Time.current)
-    token = SecureRandom.urlsafe_base64(32)
+    token = generate_code
     invitation = create!(
       user: user,
       invited_by: invited_by,

@@ -29,13 +29,31 @@ module InvitationHelpers
     ActionMailer::Base.deliveries
   end
 
-  # El enlace del correo capturado, y su token.
+  # El enlace genérico del correo capturado (GL-22): sin código en la URL.
   def invitation_link_from(mail)
-    mail.text_part.body.decoded[%r{https?://\S+/invitaciones/aceptar\?token=\S+}]
+    mail.text_part.body.decoded[%r{https?://\S+/invitaciones/aceptar\S*}]
   end
 
-  def invitation_token_from(mail)
-    Rack::Utils.parse_query(URI(invitation_link_from(mail)).query).fetch("token")
+  # Todas las URL del correo, en el texto y en los `href` del HTML.
+  def invitation_urls_from(mail)
+    text = mail.text_part.body.decoded.scan(%r{https?://\S+})
+    html = Nokogiri::HTML(mail.html_part.body.decoded).css("a[href]").map { |link| link["href"] }
+    (text + html).uniq
+  end
+
+  # El código de un solo uso, tal como lo muestra el correo (en grupos).
+  def invitation_code_from(mail)
+    mail.text_part.body.decoded[/\b[0-9a-z]{4}(?:-[0-9a-z]{4}){12}\b/]
+  end
+
+  # Ingresar el código en la página de aceptación (POST, en el cuerpo).
+  def submit_invitation_code(code)
+    post "/invitaciones/aceptar", params: { invitation_code: code }
+  end
+
+  # Activar la cuenta con el código y la contraseña (POST, en el cuerpo).
+  def activate_invitation(code, password:, confirmation: password, **extra)
+    post "/invitaciones/activar", params: { invitation_code: code, password: password, password_confirmation: confirmation, **extra }
   end
 end
 

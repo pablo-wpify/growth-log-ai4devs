@@ -1,9 +1,13 @@
 Hola, <%= @name %>.
 
-Te invitaron a Growth Log. Para activar tu cuenta y elegir tu contraseña, abrí este enlace:
+Te invitaron a Growth Log. Para activar tu cuenta y elegir tu contraseña, abrí esta página:
 
 <%= @url %>
 
-El enlace sirve una sola vez y vence el <%= @expires_at %> (hora de Argentina). Si venció, pedile uno nuevo a quien te invitó.
+y escribí este código de invitación:
+
+<%= @code %>
+
+El código sirve una sola vez y vence el <%= @expires_at %> (hora de Argentina). Si venció, pedile uno nuevo a quien te invitó.
 
 Si no esperabas esta invitación, podés ignorar este correo.

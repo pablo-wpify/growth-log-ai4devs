@@ -33,7 +33,10 @@ module GrowthLog
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.
-    config.autoload_lib(ignore: %w[assets tasks])
+    # GL-22: production_mail_settings.rb y gmail_api_delivery.rb se requieren
+    # de forma explícita desde config/environments/production.rb, antes de que
+    # corra Zeitwerk.
+    config.autoload_lib(ignore: %w[assets tasks production_mail_settings.rb gmail_api_delivery.rb])
 
     # Configuration for the application, engines, and railties goes here.
     #

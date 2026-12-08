@@ -1,0 +1,8 @@
+<%# Formulario del código (GL-22): POST con el código en el cuerpo; nunca se completa con un valor. %>
+<%= form_with url: invitation_acceptance_path, method: :post, class: "sign-in-form", data: { turbo: false } do |form| %>
+  <div class="field">
+    <%= form.label :invitation_code, "Código de invitación" %>
+    <%= form.text_field :invitation_code, value: nil, required: true, autofocus: true, autocomplete: "one-time-code", autocapitalize: "none", spellcheck: false, maxlength: 80 %>
+  </div>
+  <%= form.submit "Continuar" %>
+<% end %>

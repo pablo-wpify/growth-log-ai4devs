@@ -1,4 +1,6 @@
 require "active_support/core_ext/integer/time"
+require_relative "../../lib/production_mail_settings"
+require_relative "../../lib/gmail_api_delivery"
 
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
@@ -53,8 +55,10 @@ Rails.application.configure do
   # Set this to true and configure the email server for immediate delivery to raise delivery errors.
   # config.action_mailer.raise_delivery_errors = false
 
-  # Set host to be used by links generated in mailer templates.
-  config.action_mailer.default_url_options = { host: "example.com" }
+  # GL-22 (ADR-8): enlaces del correo por HTTPS al host público del servicio,
+  # el RENDER_EXTERNAL_HOSTNAME que asigna Render. Sin host no se define uno
+  # de ejemplo.
+  config.action_mailer.default_url_options = ProductionMailSettings.url_options
 
   # T1.2 de GL-04 (P-70 y P-71): bloqueo de producción. Sin proveedor de
   # correo (ADR-8 abierta), sin el dominio de los enlaces configurado y sin
@@ -62,6 +66,15 @@ Rails.application.configure do
   # corrige el correo. Se habilita solo con esos tres pasos resueltos y
   # autorizados (tareas 4.3 y 4.4 de gl-04-invitaciones-cuentas).
   config.x.invitations.delivery_ready = false
+
+  # GL-22 (ADR-8): API de Gmail con OAuth 2.0 y solo el permiso gmail.send.
+  # Las credenciales OAuth y el remitente son variables secretas de Render;
+  # nunca van al repositorio. Con `delivery_ready` en falso, no se envía
+  # ningún correo.
+  ActiveSupport.on_load(:action_mailer) do
+    add_delivery_method :gmail_api, GmailApiDelivery, ProductionMailSettings.gmail
+  end
+  config.action_mailer.delivery_method = :gmail_api
 
   # Specify outgoing SMTP server. Remember to add smtp/* credentials via bin/rails credentials:edit.
   # config.action_mailer.smtp_settings = {

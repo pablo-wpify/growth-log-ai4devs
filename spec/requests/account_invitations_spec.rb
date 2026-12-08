@@ -51,7 +51,7 @@ RSpec.describe "Invitaciones de cuentas", type: :request do
       expect(response).to redirect_to("/administracion/cuentas")
       expect(invitation_mails.size).to eq(1)
       expect(invitation_mails.last.to).to eq([ "lara.lider@example.test" ])
-      expect(Invitation.find_by_token(invitation_token_from(invitation_mails.last))).to eq(user.invitations.sole)
+      expect(Invitation.find_by_token(invitation_code_from(invitation_mails.last))).to eq(user.invitations.sole)
     end
 
     it "invita una administradora que no está activa ni administra hasta aceptar" do
@@ -145,10 +145,28 @@ RSpec.describe "Invitaciones de cuentas", type: :request do
       mail = invitation_mails.last
       body = mail.text_part.body.decoded + mail.html_part.body.decoded
       expect(body).to include("Lara Líder")
-      expect(invitation_link_from(mail)).to start_with("http://example.com/invitaciones/aceptar?token=")
+      expect(invitation_link_from(mail)).to eq("http://example.com/invitaciones/aceptar")
+      expect(body).to include(invitation_code_from(mail))
       expect(body).to include("vence")
       expect(body).not_to match(/contraseña:/i)
       expect(body).not_to include("Ada Ejemplo", "Texto-privado-de-entrada")
+    end
+
+    it "el código no aparece en ningún componente de las URL del correo (GL-22)" do
+      invite(confirmed: true)
+
+      mail = invitation_mails.last
+      code = invitation_code_from(mail)
+      urls = invitation_urls_from(mail)
+      expect(code).to be_present
+      expect(urls).not_to be_empty
+      urls.each do |url|
+        uri = URI(url)
+        expect([ uri.scheme, uri.host, uri.path ]).to eq([ "http", "example.com", "/invitaciones/aceptar" ])
+        expect([ uri.userinfo, uri.query, uri.fragment ]).to all(be_nil)
+        expect(url).not_to include(code)
+        expect(url).not_to include(Invitation.normalize_code(code))
+      end
     end
 
     it "si el envío falla, la invitación queda revocada y se informa el error" do
@@ -193,7 +211,7 @@ RSpec.describe "Invitaciones de cuentas", type: :request do
       expect(original.reload.revocation_reason).to eq("reenviada")
       expect(original.invited_by).to eq(admin)
       expect(Invitation.find_by_token(old_token)).to eq(original)
-      expect(invitation_token_from(invitation_mails.last)).not_to eq(old_token)
+      expect(Invitation.normalize_code(invitation_code_from(invitation_mails.last))).not_to eq(old_token)
     end
 
     it "reenvía una invitación vencida" do

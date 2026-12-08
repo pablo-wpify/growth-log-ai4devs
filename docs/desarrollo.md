@@ -92,7 +92,11 @@ mano y poner como `DATABASE_PASSWORD` una cadena aleatoria larga.
 | `GROWTH_LOG_PG_CONTAINER` | nombre del contenedor; `growthlog-pg` |
 | `GROWTH_LOG_PG_VOLUME` | volumen de datos; `growthlog-pgdata` |
 | `GROWTH_LOG_INVITATION_DOMAINS` | dominios permitidos para invitar, separados por comas (sección 13); en local, `example.test` |
-| `GROWTH_LOG_MAIL_FROM` | remitente del correo de invitación; opcional en local |
+| `GROWTH_LOG_MAIL_FROM` | remitente del correo de invitación; opcional en local. En producción, secreta en Render: la misma cuenta de Google Workspace que autorizó el token OAuth, o un alias suyo de «Enviar como» (GL-22) |
+| `GROWTH_LOG_GMAIL_CLIENT_ID` | solo producción, secreta en Render: ID del cliente OAuth 2.0 de Google Cloud (GL-22) |
+| `GROWTH_LOG_GMAIL_CLIENT_SECRET` | solo producción, secreta en Render: secreto de ese cliente OAuth (GL-22); nunca se versiona ni se muestra |
+| `GROWTH_LOG_GMAIL_REFRESH_TOKEN` | solo producción, secreta en Render: token de actualización con solo el permiso `gmail.send`, emitido para la cuenta remitente (GL-22); nunca se versiona ni se muestra |
+| `RENDER_EXTERNAL_HOSTNAME` | solo producción; la define Render en el servicio web, no se carga a mano: host `onrender.com` de los enlaces del correo (GL-22) |
 
 Si el puerto `55440` está ocupado, cambiá `DATABASE_PORT` en `.env` antes de
 crear el contenedor.
@@ -413,8 +417,38 @@ para desarrollo.
 
 Una administradora activa invita cuentas desde «Administración» › «Cuentas»
 (`/administracion/cuentas`). La cuenta queda invitada, sin contraseña, y la
-persona la activa con el enlace del correo (`/invitaciones/aceptar`), que
-vence a las 72 horas y sirve una sola vez.
+persona la activa con el enlace y el código de un solo uso del correo. El
+código vence a las 72 horas y sirve una sola vez.
+
+- **Aceptación con código manual (GL-22):**
+  1. El correo trae un enlace genérico, `https://<host>/invitaciones/aceptar`,
+     sin el código en la ruta, la consulta ni el fragmento, y el código
+     aparte, en 13 grupos de 4 caracteres.
+  2. La página (GET) muestra solo el campo del código. No busca, no acepta
+     ni consume invitaciones, e ignora cualquier parámetro de la consulta.
+  3. La persona escribe o pega el código, con o sin guiones, en mayúsculas
+     o en minúsculas. La página lo envía por POST en el cuerpo
+     (`invitation_code`) y muestra el nombre y el correo de la cuenta, sin
+     usar la invitación.
+  4. El formulario de contraseña reenvía el código en un campo oculto, otra
+     vez por POST (`/invitaciones/activar`). Al aceptar, redirige al inicio
+     de sesión sin el código.
+  5. Un código inexistente, usado, vencido, revocado o de un dominio
+     retirado responde el mismo 404 y permite escribirlo de nuevo. El límite
+     es de 10 pedidos por IP cada 3 minutos, y las respuestas llevan
+     `no-referrer` y `no-store`.
+- **Código:** 52 caracteres en base32 de Crockford (260 bits, no menos que
+  los 256 del token anterior). La base guarda solo su SHA-256. Al leerlo se
+  quitan los guiones y espacios, se pasa a minúsculas y se toman «o» como
+  0 e «i» y «l» como 1.
+- **Exposición en la URL y en los logs:** como el código no está en
+  ninguna URL, no queda en el historial del navegador, en el `Referer`, en
+  las redirecciones ni en la línea de pedido que registra un proxy. En el
+  log de Rails, el parámetro `invitation_code` aparece como `[FILTERED]`
+  (`config/initializers/filter_parameter_logging.rb`), y el envío del
+  correo silencia el registro de Action Mailer. El código sigue en el
+  cuerpo del correo, en el cuerpo de los POST y en el campo oculto de la
+  página de contraseña, que se sirve con `no-store`.
 
 - **Dominios:** `GROWTH_LOG_INVITATION_DOMAINS` en `.env`, por ejemplo
   `example.test`. Sin la variable, vacía o con una entrada inválida, la
@@ -423,13 +457,86 @@ vence a las 72 horas y sirve una sola vez.
   para siempre las invitaciones pendientes. Después de cambiarla, reiniciá
   el servidor y abrí «Cuentas», que reconcilia la lista.
 - **Correo en local:** no sale de la máquina. Queda en `tmp/mails/`, un
-  archivo por destinatario, con el enlace de aceptación. `tmp/` no se
-  versiona.
+  archivo por destinatario, con el enlace de aceptación y el código.
+  `tmp/` no se versiona.
 - **Producción:** bloqueada (`config.x.invitations.delivery_ready = false`)
   hasta resolver ADR-8, configurar el remitente y el dominio de los enlaces,
   y revisar los logs del proxy de Render (tareas 4.3 y 4.4 de
   `gl-04-invitaciones-cuentas`). El procedimiento en Render para la lista de
   dominios se documenta en la tarea 4.3.
+- **Correo de producción (GL-22):** API de Gmail con OAuth 2.0 y solo el
+  permiso `gmail.send`, y enlaces por HTTPS al host del servicio,
+  configurados solo con las variables de la tabla de arriba. No se usa SMTP
+  ni la contraseña de la cuenta de Google. El envío sigue bloqueado hasta
+  completar las verificaciones de GL-22. Procedimiento en la sección
+  siguiente.
+
+### Correo de producción: Google Cloud, Workspace y Render (GL-22)
+
+Lo hace Pablo, con la cuenta de Google Workspace remitente. Ningún valor
+(ID del cliente, secreto, token ni dirección) se pega en el repositorio, en
+un ticket, en un prompt ni en la salida de un comando compartido.
+
+1. **Proyecto de Google Cloud** (console.cloud.google.com), creado con la
+   cuenta remitente y dentro de la organización de Workspace de su
+   dominio: si el proyecto queda fuera de la organización, la pantalla de
+   consentimiento no puede ser «Interna».
+2. **Habilitar la API de Gmail:** «APIs y servicios › Biblioteca › Gmail
+   API › Habilitar».
+3. **Pantalla de consentimiento** («Google Auth Platform» o «APIs y
+   servicios › Pantalla de consentimiento de OAuth»):
+   - tipo de usuario **Interno**: solo cuentas de la organización pueden
+     autorizar, no hace falta la verificación de Google y el token no vence
+     a los 7 días, como pasa con una app externa en modo de prueba;
+   - en «Acceso a los datos», agregar solo el permiso
+     `https://www.googleapis.com/auth/gmail.send`.
+4. **Cliente OAuth** («Clientes › Crear cliente»): tipo **Aplicación web**,
+   con el URI de redireccionamiento autorizado
+   `https://developers.google.com/oauthplayground`. Guardar el ID y el
+   secreto solo para el paso 6.
+5. **Token de actualización**, con OAuth 2.0 Playground
+   (developers.google.com/oauthplayground), en una ventana privada y con
+   la sesión de la cuenta remitente:
+   1. engranaje › «Use your own OAuth credentials», con el ID y el secreto
+      del paso 4;
+   2. en «Input your own scopes», solo
+      `https://www.googleapis.com/auth/gmail.send`, y «Authorize APIs»;
+   3. aceptar el consentimiento con la cuenta remitente y después
+      «Exchange authorization code for tokens»;
+   4. copiar el token de actualización directo al paso 6 y cerrar la
+      ventana. No usar «Revoke token»: invalidaría el token copiado.
+6. **Render** (servicio web › «Environment»): agregar como variables
+   `GROWTH_LOG_GMAIL_CLIENT_ID`, `GROWTH_LOG_GMAIL_CLIENT_SECRET`,
+   `GROWTH_LOG_GMAIL_REFRESH_TOKEN`, `GROWTH_LOG_MAIL_FROM` y
+   `GROWTH_LOG_INVITATION_DOMAINS` (P-67: revisar el valor completo antes
+   de guardar, porque quitar un dominio por error revoca sus invitaciones
+   pendientes). `RENDER_EXTERNAL_HOSTNAME` ya la define
+   Render. Guardar solo con autorización de Pablo para ese paso: «Save and
+   deploy» despliega.
+7. **Comprobación sin envío**, en el shell del servicio:
+   - `bin/rails growth_log:correo:estado` lista cada variable como
+     «presente» o «falta», sin valores, y termina con código 1 si falta
+     alguna;
+   - `bin/rails growth_log:correo:oauth` canjea el token y confirma que el
+     permiso es solo `gmail.send`, sin enviar correo ni mostrar valores.
+     Con otro permiso, o sin ese, el envío falla a propósito.
+
+**Administración de Google Workspace** (consola de administración,
+admin.google.com; lo hace una cuenta administradora del dominio):
+
+- «Seguridad › Acceso y control de datos › Controles de API»: si los
+  servicios de Google están restringidos o las apps no configuradas están
+  bloqueadas, marcar como **de confianza** el ID del cliente del paso 4 en
+  «Administrar el acceso de apps de terceros», o habilitar «Confiar en las
+  apps internas que son propiedad del dominio». Sin eso, el consentimiento
+  del paso 5 falla con un aviso de app bloqueada.
+- La API de Gmail tiene que estar habilitada para la unidad organizativa de
+  la cuenta remitente.
+
+**Vida del token:** Google revoca un token con permisos de Gmail cuando la
+cuenta cambia la contraseña, cuando se quita el acceso de la app en la
+cuenta («Seguridad › Apps de terceros») o cuando el token pasa seis meses
+sin usarse. En ese caso, repetir los pasos 5 a 7.
 
 ## Lo que todavía no hay
 

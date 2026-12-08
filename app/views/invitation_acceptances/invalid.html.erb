@@ -1,6 +1,8 @@
-<% content_for :title, "Enlace no válido · Growth Log" %>
+<% content_for :title, "Código no válido · Growth Log" %>
 
-<%# Enlace inválido (P-70): la misma respuesta para cualquier causa, sin nombrar la cuenta. %>
-<h1>Enlace no válido</h1>
+<%# Código inválido (P-70): la misma respuesta para cualquier causa, sin nombrar la cuenta. Se puede volver a escribir (GL-22). %>
+<h1>Código no válido</h1>
 
-<div class="error-summary" role="alert"><%= InvitationAcceptancesController::INVALID_LINK_MESSAGE %></div>
+<div class="error-summary" role="alert"><%= InvitationAcceptancesController::INVALID_CODE_MESSAGE %></div>
+
+<%= render "code_form" %>

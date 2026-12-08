@@ -10,7 +10,8 @@ RSpec.describe "Rutas protegidas por defecto", type: :request do
     [ "POST", "/session" ],
     # T1.2 de GL-04 (P-72): la aceptación de una invitación, sin sesión.
     [ "GET", "/invitaciones/aceptar" ],
-    [ "PATCH", "/invitaciones/aceptar" ]
+    [ "POST", "/invitaciones/aceptar" ],
+    [ "POST", "/invitaciones/activar" ]
   ].freeze
 
   def app_routes
@@ -70,7 +71,8 @@ RSpec.describe "Rutas protegidas por defecto", type: :request do
       [ "POST", "/entradas/1/comparticiones" ],
       [ "PATCH", "/comparticiones/1/revocar" ],
       [ "GET", "/invitaciones/aceptar" ],
-      [ "PATCH", "/invitaciones/aceptar" ]
+      [ "POST", "/invitaciones/aceptar" ],
+      [ "POST", "/invitaciones/activar" ]
     )
   end
 
@@ -89,8 +91,10 @@ RSpec.describe "Rutas protegidas por defecto", type: :request do
     get "/session/new"
     expect(response).to have_http_status(:ok)
 
-    # Sin token válido responde el 404 genérico de P-70, no una redirección.
+    # La página genérica del código (GL-22): sin sesión, sin redirección.
     get "/invitaciones/aceptar"
+    expect(response).to have_http_status(:ok)
+    post "/invitaciones/aceptar"
     expect(response).to have_http_status(:not_found)
   end
 

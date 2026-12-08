@@ -4,7 +4,7 @@
 # Cada operación corre en una transacción que primero reconcilia los
 # dominios (M434). Crear la cuenta y emitir la invitación se confirman antes
 # de enviar el correo; si el envío falla, la invitación queda revocada con
-# el motivo `envio_fallido` y se informa el error (P-71). El token solo
+# el motivo `envio_fallido` y se informa el error (P-71). El código solo
 # existe en memoria hasta el correo.
 #
 # Bloqueo de producción (P-71, ADR-8): sin un proveedor de correo
@@ -92,8 +92,9 @@ module AccountInvitations
   end
 
   def deliver(user, invitation, token)
-    # El cuerpo del correo lleva el enlace: el registro de Action Mailer en
-    # nivel debug lo escribiría en el log. Se silencia solo ese envío.
+    # El cuerpo del correo lleva el código (GL-22): el registro de Action
+    # Mailer en nivel debug lo escribiría en el log. Se silencia solo ese
+    # envío.
     message = InvitationMailer.invitation(user: user, token: token, expires_at: invitation.expires_at)
     logger = ActionMailer::Base.logger
     logger ? logger.silence(Logger::INFO) { message.deliver_now } : message.deliver_now

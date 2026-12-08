@@ -52,10 +52,13 @@ Rails.application.routes.draw do
     patch "personas/:id/reactivar", to: "people#reactivate", as: :reactivate_person
   end
 
-  # T1.2 de GL-04 (P-70 y P-72): aceptación pública de una invitación. El
-  # token va en la consulta, que el log escribe filtrada.
+  # T1.2 de GL-04 (P-72): aceptación pública de una invitación. GL-22: el
+  # enlace del correo es genérico y el código de un solo uso se escribe en
+  # la página y viaja solo en el cuerpo de un POST, nunca en la URL. GET solo
+  # muestra el formulario; verificar y activar son POST explícitos.
   get "invitaciones/aceptar", to: "invitation_acceptances#show", as: :invitation_acceptance
-  patch "invitaciones/aceptar", to: "invitation_acceptances#update"
+  post "invitaciones/aceptar", to: "invitation_acceptances#verify"
+  post "invitaciones/activar", to: "invitation_acceptances#create", as: :invitation_activation
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
