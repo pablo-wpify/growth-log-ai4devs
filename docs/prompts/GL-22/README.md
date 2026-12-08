@@ -24,9 +24,23 @@
 | M732 | 2026-12-08 00:35:48 | stage | [Stage de los cambios revisados de GL-22](M732-2026-12-08-stage-cambios-revisados.md) |
 | M733 | 2026-12-08 00:38:06 | registro de prompts y stage | [Registro de M730 a M732 y stage de sus archivos (GL-22)](M733-2026-12-08-registro-m730-a-m732.md) |
 | M734 | 2026-12-08 01:28:51 | registro de prompts y stage | [Registro de M733 y stage de sus archivos (GL-22)](M734-2026-12-08-registro-m733.md) |
+| M735 | 2026-12-08 01:38:32 | registro de prompts y stage | [Registro de M734 y stage de sus archivos (GL-22)](M735-2026-12-08-registro-m734.md) |
+| M737 | 2026-12-08 03:26:38 | verificación de solo lectura | [Ubicación en el checkout real de Growth Log](M737-2026-12-08-ubicacion-checkout.md) |
+| M738 | 2026-12-08 03:29:50 | commit local | [Commit local de GL-22](M738-2026-12-08-commit-local.md) |
+| M739 | 2026-12-08 03:31:44 | push | [Publicación del commit de GL-22](M739-2026-12-08-push-d1206a4.md) |
+| M740 | 2026-12-08 03:33:31 | consulta de solo lectura | [Consulta del CI de d1206a4](M740-2026-12-08-consulta-ci.md) |
+| M741 | 2026-12-08 03:39:55 | consulta de solo lectura | [Seguimiento del CI de d1206a4](M741-2026-12-08-seguimiento-ci.md) |
+| M742 | 2026-12-08 03:44:01 | despliegue y validación (detenido) | [Despliegue en Render y validación de OAuth](M742-2026-12-08-render-validacion.md) |
+| M743 | 2026-12-08 03:53:31 | revisión de código y validación local | [Validación local de la configuración de correo](M743-2026-12-08-validacion-local.md) |
+| M744 | 2026-12-08 04:01:48 | validación local | [Validación local con las credenciales nuevas](M744-2026-12-08-credenciales-nuevas.md) |
+| M745 | 2026-12-08 04:27:30 | implementación local | [Activación del envío en producción, preparada en local](M745-2026-12-08-activacion-envio.md) |
+| M746 | 2026-12-08 04:36:35 | actualización del plan de la entrega final y registro de prompts | [Estado real de GL-22 en el plan y registro de M735 y M737 a M745](M746-2026-12-08-plan-y-registro-m735-m745.md) |
+| M747 | 2026-12-08 11:51:39 | actualización de tareas y registro del diseño | [Resultado local de growth_log:correo:estado en el diseño y las tareas](M747-2026-12-08-estado-local-en-diseno-y-tareas.md) |
+| M748 | 2026-12-08 11:59:50 | registro de prompts | [Registro de M746 y M747 (GL-22)](M748-2026-12-08-registro-m746-m747.md) |
+| M749 | 2026-12-08 12:16:53 | stage (detenido) | [Stage del candidato de activación de GL-22 (detenido)](M749-2026-12-08-stage-detenido.md) |
 
 GL-22 prepara el envío de las invitaciones (T1.2 de GL-04) en producción
-para la entrega del 09/12, sin habilitarlo. Su antecedente, sin registro
+para la entrega del 09/12. Su antecedente, sin registro
 propio, es M716 (revisión de solo lectura de lo que bloqueaba las
 invitaciones). M717 preparó el envío por SMTP de Google Workspace y se
 detuvo por las credenciales, los dominios de P-67 y los logs de P-70;
@@ -52,5 +66,26 @@ OpenSpec, con un requisito aparte, y registró M727 (M729 se registró en
 M730). M731 revisó los cambios unstaged sin editar y M732 los stageó (52
 archivos); M730 a M732 se registraron y stagearon en M733, M733 se
 registró y stageó en M734, y M734 se registró en M735; el texto general de
-P-70 no cambia. La dirección del remitente se omite en M717 y M719. Sin
-commit, envío ni deploy; `delivery_ready` sigue en `false`.
+P-70 no cambia. M735 se registró en M746. En una sesión nueva, M736 es
+un mensaje de un solo punto, sin pedido ni registro propio, y M737 ubicó
+el checkout real. M738 creó el commit `d1206a4` con los 57 archivos
+staged, M739 lo publicó y M740 y M741 consultaron su CI, en verde con 734
+ejemplos y 0 fallos. M742 se detuvo porque el asistente no tiene acceso a
+Render. M743 y M744 revisaron las tareas de correo y prepararon su
+ejecución local con los valores ingresados sin eco; según Pablo, las dos
+terminaron en código 0. M745 preparó en local `delivery_ready` en `true`
+solo en producción, con `bin/ci` en código 0, sin commit ni despliegue.
+M746 actualizó el plan de la entrega final y registró M735 y M737 a M745,
+y M747 alineó el diseño y las tareas 3.2 y 3.3 con el resultado local de
+`growth_log:correo:estado` (código 0, sin faltantes, con
+`RENDER_EXTERNAL_HOSTNAME` ingresada a mano). Las dos tareas de correo se
+ejecutaron en local, no desde Render, que no tiene Shell: no están
+verificadas en el servicio. M746 y M747 se registraron en M748. M749
+pidió stagear el candidato y se detuvo sin cambios, porque hablaba de 15
+archivos modificados y la lista y el árbol tenían 14; M750 stageó las 26
+rutas (14 modificadas y 12 registros nuevos). M748 y M749 se registraron
+en M751; M750 y M751 no se registran en ese paso. La dirección del remitente se omite en M717 y M719,
+y la del destinatario del envío controlado, en M746. El candidato con
+`delivery_ready` en `true` sigue solo en el árbol local, sin commit ni
+deploy; el correo de prueba no se envió, y `d1206a4`, el commit
+publicado, tiene `delivery_ready` en `false`.

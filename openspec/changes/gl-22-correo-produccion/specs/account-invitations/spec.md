@@ -50,17 +50,20 @@ SHALL comprobar el token sin enviar correo. Ninguna MUST imprimir valores.
 - **WHEN** se ejecuta `growth_log:correo:oauth`
 - **THEN** informa si el token es válido con solo `gmail.send`, o el error saneado, sin enviar correo ni imprimir valores
 
-### Requirement: Envío bloqueado hasta verificar
-En producción, el envío de invitaciones SHALL seguir bloqueado
-(`delivery_ready` en falso) hasta verificar el remitente, el host, los
-dominios permitidos, los logs del proxy y un envío controlado; habilitarlo
-es un paso separado y autorizado. Para este cambio, la condición de los
-logs del proxy se cubre como indica «Alternativa a la revisión de los logs
-del proxy».
+### Requirement: Habilitación autorizada del envío
+En producción, el envío de invitaciones SHALL habilitarse
+(`delivery_ready` en verdadero) solo como un paso separado y autorizado por
+Pablo, después de comprobar el token con solo `gmail.send`. La condición de
+los logs del proxy se cubre con la alternativa de M728. El envío controlado
+MUST figurar pendiente hasta que se haga.
 
-#### Scenario: Producción configurada sin verificar
+#### Scenario: Producción habilitada
 - **WHEN** producción arranca con todas las variables del correo definidas
-- **THEN** `delivery_ready` sigue en falso y no se puede invitar
+- **THEN** `delivery_ready` está en verdadero y se puede invitar a los dominios permitidos
+
+#### Scenario: Envío controlado pendiente
+- **WHEN** se registra el estado de GL-22 después de habilitar el envío y antes del envío controlado
+- **THEN** el envío controlado figura pendiente, sin evidencia de entrega
 
 ### Requirement: Alternativa a la revisión de los logs del proxy
 Para este cambio, la condición de los logs del proxy SHALL darse por
@@ -72,7 +75,7 @@ P-70 no cambia fuera de este cambio.
 
 #### Scenario: Condición cubierta sin revisión
 - **WHEN** se registra el estado de la condición de los logs del proxy de GL-22
-- **THEN** figura cubierta por la alternativa de M728, consta que los logs de Render no se inspeccionaron y `delivery_ready` sigue en falso hasta los demás pasos
+- **THEN** figura cubierta por la alternativa de M728 y consta que los logs de Render no se inspeccionaron
 
 ## MODIFIED Requirements
 

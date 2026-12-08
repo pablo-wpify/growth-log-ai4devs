@@ -6,10 +6,12 @@
 > [plan de la entrega final](../plan-entrega-final.md) (tarea 0.5, M724).
 > Cambio de OpenSpec:
 > [`gl-22-correo-produccion`](../../openspec/changes/gl-22-correo-produccion/proposal.md).
-> **Estado (07/12/2026): versión OAuth y aceptación con código manual
-> implementadas y verificadas en local, sin commit** (`bin/ci` en código
-> 0, con 734 ejemplos y 0 fallos). Pedido por Pablo para la entrega del
-> 09/12. `delivery_ready` sigue en `false`.
+> **Estado (08/12/2026): versión OAuth y aceptación con código manual
+> publicadas en `d1206a4`** (CI remoto en verde, 734 ejemplos y 0 fallos).
+> Pedido por Pablo para la entrega del 09/12. **Activación del envío
+> (`delivery_ready` en `true` en producción) preparada en local, sin
+> commit**, con autorización de Pablo; el envío controlado sigue
+> pendiente.
 
 ## Problema
 
@@ -50,10 +52,16 @@ configurada.
     campos que lista la documentación de Render según Pablo (método,
     estado y URL).
   - El texto general de P-70 no cambia.
-- **Orden:** `delivery_ready` no pasa a `true`, no se envían invitaciones
-  reales y no se despliega hasta verificar el remitente, el host, los
-  dominios permitidos (P-67), los logs del proxy (P-70; para GL-22, la
-  alternativa de M728) y un envío controlado.
+- **Orden:** `delivery_ready` no pasaba a `true`, no se enviaban
+  invitaciones reales y no se desplegaba hasta verificar el remitente, el
+  host, los dominios permitidos (P-67), los logs del proxy (P-70; para
+  GL-22, la alternativa de M728) y un envío controlado.
+- **Activación (08/12/2026):** Pablo autorizó `delivery_ready` en `true`
+  solo en producción, con `growth_log:correo:oauth` en código 0 y solo
+  `gmail.send` (ejecutada en local: el plan gratuito de Render no tiene
+  Shell) y `d1206a4` Live en Render, según informó. El envío controlado,
+  que con el envío bloqueado no se puede hacer, queda como primera
+  verificación después de desplegar la activación.
 
 ## Alcance
 
@@ -64,8 +72,8 @@ configurada.
   enlaces a partir de variables de entorno, y la lista de variables que
   faltan, sin valores.
 - `config/environments/production.rb`: envío por la API de Gmail y
-  enlaces con el host del servicio por HTTPS; `delivery_ready` sigue en
-  `false`.
+  enlaces con el host del servicio por HTTPS; `delivery_ready` en `true`
+  desde la activación autorizada (tarea 4.1).
 - `lib/tasks/growth_log.rake`: `growth_log:correo:estado`, que informa qué
   variables están presentes o faltan, y `growth_log:correo:oauth`, que
   comprueba el token sin enviar correo; ninguna muestra valores.
@@ -78,8 +86,9 @@ configurada.
 
 ## Exclusiones
 
-- Activar `delivery_ready`, enviar correos reales, cambiar variables en
-  Render y desplegar.
+- Enviar correos reales, cambiar variables en Render y desplegar sin su
+  autorización. Activar `delivery_ready` quedó excluido hasta la
+  autorización del 08/12/2026.
 - Cambios de DNS o de otras pantallas, y cambios de la lógica de
   invitaciones fuera de la aceptación con código (invitar, reenviar,
   corregir el correo y los dominios no cambian).
@@ -103,7 +112,9 @@ configurada.
   servicio; sin host, no se generan enlaces con un host de ejemplo.
 - **CA5.** `growth_log:correo:estado` y `growth_log:correo:oauth` nunca
   imprimen valores.
-- **CA6.** `delivery_ready` sigue en `false` en producción.
+- **CA6.** `delivery_ready` pasa a `true` en producción solo con la
+  autorización de Pablo (08/12/2026), y el envío controlado no se da por
+  hecho sin su evidencia.
 - **CA7.** `bin/ci` en código 0 y `openspec validate --all --strict` en
   verde.
 - **CA8.** Ninguna URL del correo lleva el código en la ruta, la consulta,

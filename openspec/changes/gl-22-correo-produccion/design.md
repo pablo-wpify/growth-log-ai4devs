@@ -1,6 +1,7 @@
 # Design
 
-> **En implementación local (07/12/2026), sin commit.** Fuente:
+> **Implementado y publicado en `d1206a4`; activación del envío preparada
+> en local (08/12/2026), sin commit.** Fuente:
 > `docs/tickets/GL-22-correo-produccion.md`.
 
 ## Context
@@ -11,7 +12,7 @@
 | P-67 | solo dominios configurados; sin dominios no se invita; revisar el valor completo antes de guardarlo en Render |
 | P-70 | token en la consulta filtrada; revisar los logs del proxy de Render antes de desplegar |
 | P-71 | `deliver_now`; si el envío falla, la invitación se revoca y se informa el error; T1.2 no se publica en producción sin el correo configurado y verificado |
-| Decisiones de Pablo (07/12/2026) | API de Gmail con OAuth 2.0 y solo `gmail.send` (la cuenta no ofrece contraseñas de aplicación); dominios `wpify.app` y `lidr.co`; HTTPS con `RENDER_EXTERNAL_HOSTNAME`; sin cambios de DNS; credenciales solo en Render; `delivery_ready` en `false` |
+| Decisiones de Pablo (07/12/2026) | API de Gmail con OAuth 2.0 y solo `gmail.send` (la cuenta no ofrece contraseñas de aplicación); dominios `wpify.app` y `lidr.co`; HTTPS con `RENDER_EXTERNAL_HOSTNAME`; sin cambios de DNS; credenciales solo en Render; `delivery_ready` en `false` hasta su activación, autorizada el 08/12/2026 (D4) |
 
 ## Decisions
 
@@ -53,7 +54,8 @@ el mínimo.
 host `onrender.com`. Los enlaces van por HTTPS. Se quitó la variable
 `GROWTH_LOG_APP_HOST` de la primera versión, porque la decisión es usar el
 host de Render. Sin host no se define uno de ejemplo: generar el enlace
-falla, y con `delivery_ready` en `false` no se llega a enviar.
+falla, y el envío no sale: la invitación se revoca y se informa el error
+(P-71).
 
 ### D3. Estado sin valores
 
@@ -62,16 +64,33 @@ falla, y con `delivery_ready` en `false` no se llega a enviar.
   «falta». No imprime valores, ni siquiera parciales.
 - `growth_log:correo:oauth` canjea el token y confirma que el permiso es
   solo `gmail.send`, sin enviar correo. Imprime solo el resultado o el
-  error saneado de D1. Hace un pedido a Google: se corre en el shell de
-  Render, no en el CI.
+  error saneado de D1. Hace un pedido a Google: no se corre en el CI. El
+  plan gratuito de Render no tiene Shell, así que se corrió en local con
+  las credenciales ingresadas sin eco (D4).
 
-### D4. El bloqueo no cambia
+### D4. Activación del envío (08/12/2026)
 
-`delivery_ready` sigue en `false` en producción. Habilitarlo es otro paso,
-con su autorización, después de verificar el remitente, el host, los
-dominios (P-67), los logs del proxy (P-70) y un envío controlado. Para
-GL-22, la condición de los logs del proxy se cubre con la alternativa de
-D7 (M728).
+Primero `delivery_ready` siguió en `false` en producción, con la
+habilitación como paso aparte. El 08/12/2026 Pablo autorizó pasarlo a
+`true` solo en producción (tarea 4.1), con esta base:
+
+- **Variables:** `growth_log:correo:estado` terminó en código 0, con
+  todas las variables presentes y ninguna faltante, ejecutada en local
+  (M744) con `RENDER_EXTERNAL_HOSTNAME` ingresada a mano, según informó
+  Pablo en M746. El asistente no vio esa salida.
+- **OAuth:** `growth_log:correo:oauth` terminó en código 0, con solo
+  `gmail.send`, en la misma ejecución local con las credenciales nuevas,
+  según informó Pablo en M745. El asistente no vio esa salida.
+- **Render:** según Pablo, reporta `d1206a4` como Live. Las tareas no se
+  ejecutaron desde el servicio: el plan gratuito no tiene Shell.
+- **Logs del proxy (P-70):** cubiertos solo para GL-22 por la alternativa
+  de D7 (M728), sin inspeccionarlos.
+
+**Desvío respecto del orden original:** el envío controlado (3.5) se
+pensaba antes de activar, pero en producción no se puede enviar con
+`delivery_ready` en `false`. Queda como la primera verificación después de
+desplegar la activación, y sigue pendiente hasta que se haga y se registre
+su evidencia.
 
 ### D5. Obtención de las credenciales
 
@@ -220,6 +239,11 @@ proxy de Render antes del despliegue.
   como su cumplimiento (tarea 3.8).~~ Resuelta para GL-22 en M728 (D7):
   se acepta como alternativa, sin inspeccionar los logs.
 - Si la demo de Render cuenta como «producción» a efectos de P-71.
+- ~~Si `growth_log:correo:estado` también terminó en código 0 en local con
+  los valores de Render (tareas 3.2 y 3.3).~~ Resuelta en M746: según
+  Pablo, código 0, con todas las variables presentes y ninguna faltante,
+  en la ejecución local de M744 con `RENDER_EXTERNAL_HOSTNAME` ingresada a
+  mano. No se ejecutó desde Render.
 
 ## Registro
 
@@ -370,3 +394,53 @@ Con autorización de Pablo (tareas 1.5 y 3.1):
 - **Siguen abiertas:** las tareas 3.2, 3.3 y 3.5. `delivery_ready` sigue
   en `false`; sin envío, cambios en Render, despliegue, stage, commit ni
   push.
+
+### Activación del envío (08/12/2026, local, sin commit)
+
+- **Autorización:** Pablo pidió preparar `delivery_ready` en `true` solo en
+  producción (tarea 4.1), sin stage, commit, push, despliegue ni envío.
+- **Base informada por Pablo, sin comprobación del asistente:**
+  - `growth_log:correo:oauth` terminó en código 0, con solo `gmail.send`,
+    en local, con las credenciales nuevas ingresadas sin eco. El asistente
+    no vio esa salida ni ningún valor.
+  - Render reporta `d1206a4` como Live. Las tareas no se ejecutaron desde
+    Render: el plan gratuito no tiene Shell. El asistente no tiene acceso
+    a Render.
+  - `growth_log:correo:estado` terminó en código 0, con todas las
+    variables presentes y ninguna faltante, en la misma ejecución local
+    (M744), con `RENDER_EXTERNAL_HOSTNAME` ingresada a mano. Pablo lo
+    informó después, en M746. El asistente no vio esa salida.
+- **Cambios:**
+  - `config/environments/production.rb`: `delivery_ready = true`, con los
+    comentarios del bloqueo actualizados;
+  - `spec/config/production_mail_spec.rb`: espera `delivery_ready` en
+    `true`, con credenciales y sin ellas;
+  - comentarios de `AccountInvitations`, `ApplicationMailer` y
+    `ProductionMailSettings`;
+  - delta de `account-invitations`: «Envío bloqueado hasta verificar» pasa
+    a «Habilitación autorizada del envío», con el envío controlado
+    pendiente; el escenario de la alternativa de M728 ya no exige
+    `delivery_ready` en falso;
+  - D3, D4 y Open Questions de este diseño, tareas 2.3, 3.2, 3.6 y 4.1,
+    propuesta, ticket (estado, orden, alcance, exclusiones y CA6) y
+    `docs/desarrollo.md` (producción habilitada y comprobación en local
+    cuando Render no tiene Shell).
+- **Pruebas primero, con desvío:** la prueba se actualizó junto con la
+  configuración, no antes. Se comprobó después: con el
+  `production.rb` de `d1206a4` dio 2 ejemplos y 2 fallos, ambos por
+  `delivery_ready` en `false`; con el cambio, 2 ejemplos y 0 fallos.
+- **Verificación local:**
+  - pruebas afectadas (`spec/config`, `spec/lib`, `spec/tasks` e
+    invitaciones): 127 ejemplos, 0 fallos;
+  - `bin/rails zeitwerk:check` en verde y `bin/bundler-audit update` en
+    código 0;
+  - `openspec validate --all --strict`: 25 de 25, código 0 (la primera
+    corrida avisó que el requisito nuevo superaba los 500 caracteres y se
+    acortó);
+  - `bin/ci` en código 0: 734 ejemplos, 0 fallos, sin infracciones de
+    estilo y Brakeman sin advertencias.
+- **Pendiente:** el envío controlado (3.5) y su evidencia; el registro de
+  este pedido en `docs/prompts/GL-22/`; el plan global
+  (`docs/plan-entrega-final.md`), que sigue diciendo `delivery_ready` en
+  `false`; stage, commit, push, CI remoto y despliegue, cada uno con su
+  autorización.

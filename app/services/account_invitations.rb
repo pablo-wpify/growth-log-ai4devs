@@ -7,10 +7,10 @@
 # el motivo `envio_fallido` y se informa el error (P-71). El código solo
 # existe en memoria hasta el correo.
 #
-# Bloqueo de producción (P-71, ADR-8): sin un proveedor de correo
-# configurado y verificado no se invita, no se reenvía ni se corrige.
-# `config.x.invitations.delivery_ready` es falso en producción hasta
-# resolver ADR-8 y revisar los logs del proxy de Render (P-70).
+# Bloqueo de envío (P-71, ADR-8): con `config.x.invitations.delivery_ready`
+# en falso no se invita, no se reenvía ni se corrige. En producción quedó en
+# verdadero con GL-22 (API de Gmail con OAuth y, para P-70, el código
+# manual por POST de M728).
 module AccountInvitations
   Result = Data.define(:status, :user, :errors) do
     def success? = status == :sent

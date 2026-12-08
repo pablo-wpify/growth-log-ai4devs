@@ -6,9 +6,8 @@
 # (`RENDER_EXTERNAL_HOSTNAME`). Todo sale de variables de entorno: las
 # credenciales OAuth y el remitente son variables secretas de Render y nunca
 # se escriben en el repositorio ni en la salida de comandos. Este módulo no
-# habilita el envío: `config.x.invitations.delivery_ready` sigue en falso
-# hasta verificar el remitente, el host, los dominios (P-67), los logs del
-# proxy (P-70) y un envío controlado.
+# habilita el envío: lo habilita `config.x.invitations.delivery_ready`, en
+# verdadero en producción desde la tarea 4.1 de GL-22.
 module ProductionMailSettings
   HOST_VARIABLE = "RENDER_EXTERNAL_HOSTNAME".freeze
   REQUIRED = %w[

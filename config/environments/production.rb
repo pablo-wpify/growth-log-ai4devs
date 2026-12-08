@@ -60,17 +60,17 @@ Rails.application.configure do
   # de ejemplo.
   config.action_mailer.default_url_options = ProductionMailSettings.url_options
 
-  # T1.2 de GL-04 (P-70 y P-71): bloqueo de producción. Sin proveedor de
-  # correo (ADR-8 abierta), sin el dominio de los enlaces configurado y sin
-  # revisar los logs del proxy de Render, no se invita, no se reenvía ni se
-  # corrige el correo. Se habilita solo con esos tres pasos resueltos y
-  # autorizados (tareas 4.3 y 4.4 de gl-04-invitaciones-cuentas).
-  config.x.invitations.delivery_ready = false
+  # T1.2 de GL-04 (P-70 y P-71) y GL-22 (tarea 4.1): envío de invitaciones
+  # habilitado en producción, con autorización de Pablo. ADR-8 resuelta con
+  # la API de Gmail (abajo), enlaces al host de Render y, solo para GL-22, el
+  # código manual por POST en lugar de revisar los logs del proxy (M728).
+  # El envío controlado (tarea 3.5 de GL-22) sigue pendiente.
+  config.x.invitations.delivery_ready = true
 
   # GL-22 (ADR-8): API de Gmail con OAuth 2.0 y solo el permiso gmail.send.
   # Las credenciales OAuth y el remitente son variables secretas de Render;
-  # nunca van al repositorio. Con `delivery_ready` en falso, no se envía
-  # ningún correo.
+  # nunca van al repositorio. Sin credenciales, el envío falla sin valores
+  # por defecto y la invitación se revoca (P-71).
   ActiveSupport.on_load(:action_mailer) do
     add_delivery_method :gmail_api, GmailApiDelivery, ProductionMailSettings.gmail
   end

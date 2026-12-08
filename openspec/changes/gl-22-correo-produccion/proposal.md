@@ -23,7 +23,9 @@ de Google Workspace no ofrece contraseñas de aplicación para SMTP, y el host
   GET no acepta ni consume invitaciones, y el log filtra el código.
 - Dos tareas informan qué variables faltan y si el token es válido, sin
   mostrar valores ni enviar correo.
-- `delivery_ready` sigue en `false` hasta completar las verificaciones.
+- `delivery_ready` pasa a `true` en producción como paso separado y
+  autorizado (tarea 4.1); el envío controlado queda pendiente hasta que se
+  haga.
 
 ## Capabilities
 

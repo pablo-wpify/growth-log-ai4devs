@@ -459,17 +459,19 @@ código vence a las 72 horas y sirve una sola vez.
 - **Correo en local:** no sale de la máquina. Queda en `tmp/mails/`, un
   archivo por destinatario, con el enlace de aceptación y el código.
   `tmp/` no se versiona.
-- **Producción:** bloqueada (`config.x.invitations.delivery_ready = false`)
-  hasta resolver ADR-8, configurar el remitente y el dominio de los enlaces,
-  y revisar los logs del proxy de Render (tareas 4.3 y 4.4 de
-  `gl-04-invitaciones-cuentas`). El procedimiento en Render para la lista de
-  dominios se documenta en la tarea 4.3.
+- **Producción:** habilitada con GL-22
+  (`config.x.invitations.delivery_ready = true`, tarea 4.1 de
+  `gl-22-correo-produccion`): ADR-8 resuelta con la API de Gmail, remitente
+  y host de los enlaces por variables y, solo para GL-22, el código manual
+  por POST en lugar de revisar los logs del proxy de Render (M728). El
+  procedimiento en Render para la lista de dominios se documenta en la
+  tarea 4.3 de `gl-04-invitaciones-cuentas`.
 - **Correo de producción (GL-22):** API de Gmail con OAuth 2.0 y solo el
   permiso `gmail.send`, y enlaces por HTTPS al host del servicio,
   configurados solo con las variables de la tabla de arriba. No se usa SMTP
-  ni la contraseña de la cuenta de Google. El envío sigue bloqueado hasta
-  completar las verificaciones de GL-22. Procedimiento en la sección
-  siguiente.
+  ni la contraseña de la cuenta de Google. El envío está habilitado; el
+  envío controlado de GL-22 (tarea 3.5) sigue pendiente. Procedimiento en
+  la sección siguiente.
 
 ### Correo de producción: Google Cloud, Workspace y Render (GL-22)
 
@@ -513,7 +515,9 @@ un ticket, en un prompt ni en la salida de un comando compartido.
    pendientes). `RENDER_EXTERNAL_HOSTNAME` ya la define
    Render. Guardar solo con autorización de Pablo para ese paso: «Save and
    deploy» despliega.
-7. **Comprobación sin envío**, en el shell del servicio:
+7. **Comprobación sin envío**, en el shell del servicio o, si el plan de
+   Render no tiene Shell (el gratuito no lo tiene), en local con los mismos
+   valores ingresados sin eco y sin guardarlos (así se hizo en GL-22):
    - `bin/rails growth_log:correo:estado` lista cada variable como
      «presente» o «falta», sin valores, y termina con código 1 si falta
      alguna;

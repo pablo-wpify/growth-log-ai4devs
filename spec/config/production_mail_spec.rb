@@ -4,7 +4,8 @@ require "open3"
 
 # Configuración de producción del correo (GL-22). Arranca un proceso con
 # RAILS_ENV=production y variables ficticias, sin base de datos ni red, y
-# devuelve la forma de envío, el host de los enlaces y `delivery_ready`.
+# devuelve la forma de envío, el host de los enlaces y `delivery_ready`,
+# habilitado en producción desde la tarea 4.1 de GL-22.
 # Nunca imprime credenciales: solo si están presentes.
 RSpec.describe "Correo de producción (GL-22)" do
   PRODUCTION_MAIL_PROBE = <<~'RUBY'.freeze
@@ -27,7 +28,7 @@ RSpec.describe "Correo de producción (GL-22)" do
     JSON.parse(out.lines.last)
   end
 
-  it "envía por la API de Gmail, con enlaces HTTPS al host de Render y delivery_ready en falso" do
+  it "envía por la API de Gmail, con enlaces HTTPS al host de Render y delivery_ready en verdadero" do
     config = production_config(
       "GROWTH_LOG_GMAIL_CLIENT_ID" => "cliente-ficticio.apps.example.test",
       "GROWTH_LOG_GMAIL_CLIENT_SECRET" => SecureRandom.alphanumeric(24),
@@ -39,15 +40,15 @@ RSpec.describe "Correo de producción (GL-22)" do
       "delivery_method" => "gmail_api", "delivery_class" => "GmailApiDelivery",
       "credentials_present" => { "client_id" => true, "client_secret" => true, "refresh_token" => true },
       "url_options" => { "host" => "growth-log-ejemplo.onrender.com", "protocol" => "https" },
-      "delivery_ready" => false
+      "delivery_ready" => true
     )
   end
 
-  it "sin host ni credenciales no usa valores de ejemplo y sigue bloqueado" do
+  it "sin host ni credenciales no usa valores de ejemplo" do
     config = production_config({})
 
     expect(config["url_options"]).to eq("protocol" => "https")
     expect(config["credentials_present"].values).to all(be(false))
-    expect(config["delivery_ready"]).to be(false)
+    expect(config["delivery_ready"]).to be(true)
   end
 end
