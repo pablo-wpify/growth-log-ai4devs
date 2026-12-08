@@ -17,6 +17,7 @@
 | M806 | 2026-12-08 23:13:48 | registro de una decisión, archivo del cambio, registro de prompts, commit, push y consulta de solo lectura | [Cierre de GL-24 sin despliegue, archivo y publicación](M806-2026-12-08-cierre-sin-despliegue.md) |
 | M807 | 2026-12-08 23:16:34 | consulta de solo lectura | [Estado del CI de 2944f8c](M807-2026-12-08-ci-2944f8c.md) |
 | M808 | 2026-12-08 23:17:09 | consulta de solo lectura | [Seguimiento del CI de 2944f8c](M808-2026-12-08-seguimiento-ci.md) |
+| M810 | 2026-12-08 23:19:06 | registro de prompts, commit, push y consulta de solo lectura | [Registro de M806 a M808 y publicación](M810-2026-12-08-registro-m806-m808.md) |
 
 GL-24 implementa I5 del Anexo G (T5.1, PT-11): con la asignación
 terminada, «Personas» lista las entradas propias sobre esa persona con los
@@ -39,5 +40,8 @@ M800 a M802 se registraron en M806, que publicó el cierre en `2944f8c`
 (`355ed01..2944f8c`). M807 encontró su CI en ejecución, y M808, escrito
 directamente en Claude Code, también; M809, un reenvío idéntico de M808
 sin registro propio, lo encontró en `success`, con 753 ejemplos y 0
-fallos. M806 a M808 se registraron en M810, que no se registra en ese
-paso.
+fallos. M806 a M808 se registraron en M810, que los publicó en `d42c0f4`
+(`2944f8c..d42c0f4`). M811, M812 y M813 repitieron el texto de M808 y no
+tienen registro propio: en las dos primeras `test` seguía en ejecución, y
+en M813 el CI terminó en `success`, con 753 ejemplos y 0 fallos. M810 se
+registró en M814, que no se registra en ese paso.
