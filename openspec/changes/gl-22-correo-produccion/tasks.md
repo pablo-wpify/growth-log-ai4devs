@@ -18,6 +18,8 @@
 
 - [x] 1.6 Código de invitación fuera de la URL (pedido de Pablo del 07/12/2026): enlace genérico sin el código en ningún componente de la URL; GET sin cambios de estado y con el código en la consulta ignorado; POST válido que acepta; código inválido, vencido, revocado, usado o de un dominio retirado que no acepta, al verificar y al activar; filtro del código en los parámetros y el log de Rails; formato y normalización del código; flujo en el navegador. Evidencia: `spec/requests/invitation_acceptance_spec.rb` (reescrita), `spec/models/invitation_spec.rb`, `spec/requests/account_invitations_spec.rb`, listas de rutas y excepciones, y `spec/system/invitation_acceptance_spec.rb` (nueva); antes de implementar, 130 ejemplos y 29 fallos, todos por rutas, métodos o formato inexistentes. La prueba de navegador se escribió después del código del controlador y se comprobó que falla sin `data-turbo="false"` en el formulario del código
 
+- [x] 1.7 Regresión del origen nulo (08/12/2026): prueba de navegador con CSRF y verificación de origen activos, y pruebas de request con `Origin: null`, otro origen, sin token y con token válido sin consumir la invitación. Evidencia: la prueba de navegador falló antes del cambio con el 422 de origen `null` de Rails
+
 ## 2. Implementación
 
 - [x] 2.1 `lib/production_mail_settings.rb`. Evidencia: credenciales OAuth, host de `RENDER_EXTERNAL_HOSTNAME`, faltantes y reportes sin valores; excluido del autoload y requerido de forma explícita
@@ -25,6 +27,8 @@
 - [x] 2.3 `config/environments/production.rb`. Evidencia: `delivery_method = :gmail_api` y `default_url_options` desde `ProductionMailSettings`; `delivery_ready` en `false` hasta la tarea 4.1
 - [x] 2.4 Tareas `growth_log:correo:estado` y `growth_log:correo:oauth`, y variables y procedimiento en `docs/desarrollo.md`
 - [x] 2.5 Aceptación con código manual por POST. Evidencia: código de 52 caracteres en base32 de Crockford (260 bits) con normalización; GET solo con el formulario; POST `/invitaciones/aceptar` (verificar) y POST `/invitaciones/activar` (aceptar), sin PATCH; correo con enlace genérico y código en grupos; filtro `invitation_code`; flujo documentado en `docs/desarrollo.md`, sección 13
+
+- [x] 2.6 `Referrer-Policy: same-origin` en las páginas de aceptación, en lugar de `no-referrer`, sin cambios en CSRF. Evidencia: diseño, «Origen nulo en la aceptación»
 
 ## 3. Verificación
 

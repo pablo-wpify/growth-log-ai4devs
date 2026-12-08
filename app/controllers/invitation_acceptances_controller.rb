@@ -14,7 +14,13 @@
 # - Con la sesión de otra cuenta abierta, se pide cerrarla y no se ofrece el
 #   formulario; la sesión y la invitación no cambian.
 # - Al aceptar se vuelve al inicio de sesión sin iniciar sesión (P-69).
-# - Límite por IP (E4), `no-referrer` y `no-store` en todas sus respuestas.
+# - Límite por IP (E4), `same-origin` y `no-store` en todas sus respuestas.
+#   `same-origin` (GL-22) no envía la URL a otros sitios y deja que el
+#   navegador mande el origen real en los POST de sus propios formularios:
+#   con `no-referrer` manda `Origin: null` y la protección CSRF de Rails, que
+#   verifica el origen además del token, rechaza el envío. La URL de estas
+#   páginas no lleva el código, así que el `Referer` del propio sitio no lo
+#   expone.
 class InvitationAcceptancesController < ApplicationController
   INVALID_CODE_MESSAGE = "Este código de invitación no es válido o venció. Pedile uno nuevo a quien te invitó.".freeze
   TOO_MANY_ATTEMPTS_MESSAGE = "Demasiados intentos. Probá de nuevo en unos minutos.".freeze
@@ -68,7 +74,7 @@ class InvitationAcceptancesController < ApplicationController
 
   private
     def protect_acceptance_page
-      response.headers["Referrer-Policy"] = "no-referrer"
+      response.headers["Referrer-Policy"] = "same-origin"
       no_store
     end
 

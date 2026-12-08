@@ -277,7 +277,7 @@ RSpec.describe "Aceptación de invitaciones", type: :request do
   end
 
   describe "seguridad del código (P-70)" do
-    it "las páginas de aceptación envían no-referrer y no-store" do
+    it "las páginas de aceptación envían same-origin y no-store" do
       _, _, code = create_invited_account(invited_by: admin)
 
       [
@@ -287,8 +287,95 @@ RSpec.describe "Aceptación de invitaciones", type: :request do
         -> { accept(code, password: "corta") }
       ].each do |request|
         request.call
-        expect(response.headers["Referrer-Policy"]).to eq("no-referrer")
+        expect(response.headers["Referrer-Policy"]).to eq("same-origin")
         expect(response.headers["Cache-Control"]).to include("no-store")
+      end
+    end
+
+    # Regresión de GL-22: con `no-referrer` el navegador mandaba `Origin: null`
+    # en los POST de la página y Rails los rechazaba antes de la acción. La
+    # política nueva no relaja CSRF: siguen haciendo falta el token y un origen
+    # que sea el del propio sitio o que falte.
+    describe "protección CSRF con la verificación de origen de producción" do
+      around do |example|
+        original = ActionController::Base.allow_forgery_protection
+        ActionController::Base.allow_forgery_protection = true
+        example.run
+      ensure
+        ActionController::Base.allow_forgery_protection = original
+      end
+
+      let(:own_origin) { "http://www.example.com" }
+
+      def form_token
+        get "/invitaciones/aceptar"
+        page.at_css("input[name=authenticity_token]")["value"]
+      end
+
+      def post_code(code, token:, origin:)
+        headers = origin ? { "Origin" => origin } : {}
+        params = { invitation_code: code }
+        params[:authenticity_token] = token if token
+        post "/invitaciones/aceptar", params: params, headers: headers
+      end
+
+      it "usa la verificación de origen" do
+        expect(ActionController::Base.forgery_protection_origin_check).to be(true)
+      end
+
+      it "con token válido y el origen del sitio muestra la contraseña sin consumir la invitación" do
+        user, invitation, code = create_invited_account(invited_by: admin)
+        token = form_token
+
+        expect { post_code(code, token: token, origin: own_origin) }.not_to change { invitation.reload.attributes }
+
+        expect(response).to have_http_status(:ok)
+        expect(page.css("input[type='password']").size).to eq(2)
+        expect(invitation.used_at).to be_nil
+        expect(user.reload).to be_invited
+      end
+
+      [
+        [ "con Origin: null", "null" ],
+        [ "con el origen de otro sitio", "https://otro-sitio.example.test" ]
+      ].each do |description, origin|
+        it "#{description} rechaza el envío aunque el token sea válido, sin llegar a la acción" do
+          user, invitation, code = create_invited_account(invited_by: admin)
+          token = form_token
+          expect(InvitationAcceptance).not_to receive(:new)
+
+          expect { post_code(code, token: token, origin: origin) }.not_to change { invitation.reload.attributes }
+
+          expect(response).to have_http_status(:unprocessable_content)
+          expect(page.css("input[type='password']")).to be_empty
+          expect(page.text).not_to include("Lara Líder", "lara.lider@example.test")
+          expect(user.reload).to be_invited
+        end
+      end
+
+      it "sin token rechaza el envío aunque el origen sea el del sitio" do
+        _, invitation, code = create_invited_account(invited_by: admin)
+        form_token
+        expect(InvitationAcceptance).not_to receive(:new)
+
+        expect { post_code(code, token: nil, origin: own_origin) }.not_to change { invitation.reload.attributes }
+
+        expect(response).to have_http_status(:unprocessable_content)
+      end
+
+      it "la activación con Origin: null tampoco acepta la invitación" do
+        user, invitation, code = create_invited_account(invited_by: admin)
+        token = form_token
+        password = generated_password
+
+        expect {
+          post "/invitaciones/activar",
+            params: { invitation_code: code, password: password, password_confirmation: password, authenticity_token: token },
+            headers: { "Origin" => "null" }
+        }.not_to change { invitation.reload.attributes }
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(user.reload).to be_invited
       end
     end
 

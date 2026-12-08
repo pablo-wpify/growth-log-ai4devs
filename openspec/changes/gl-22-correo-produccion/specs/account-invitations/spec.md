@@ -149,8 +149,8 @@ cuenta ni la causa. Los intentos SHALL limitarse por dirección IP. El
 código MUST NOT viajar en la ruta, la consulta, el fragmento ni una
 redirección, y MUST NOT aparecer en los logs de la aplicación ni en los
 mensajes de error: el filtro de parámetros de Rails SHALL ocultarlo. Las
-páginas de aceptación SHALL enviar `Referrer-Policy: no-referrer` y
-`Cache-Control: no-store`.
+páginas de aceptación SHALL enviar `Referrer-Policy: same-origin` y
+`Cache-Control: no-store`, y sus POST SHALL exigir token CSRF válido.
 
 #### Scenario: Enlaces inválidos
 - **WHEN** se envían un código inexistente, uno usado, uno vencido, uno revocado y uno vigente cuyo dominio salió de la configuración
@@ -158,7 +158,15 @@ páginas de aceptación SHALL enviar `Referrer-Policy: no-referrer` y
 
 #### Scenario: Encabezados de la aceptación
 - **WHEN** se abre la página de aceptación o se envía un código
-- **THEN** la respuesta envía `Referrer-Policy: no-referrer` y `Cache-Control: no-store`
+- **THEN** la respuesta envía `Referrer-Policy: same-origin` y `Cache-Control: no-store`
+
+#### Scenario: Envío del código con la protección CSRF de producción
+- **WHEN** el navegador envía el código y la contraseña desde las páginas de aceptación, con la verificación de token y de origen activa
+- **THEN** los dos POST se aceptan, y la invitación se usa solo al activar con una contraseña válida
+
+#### Scenario: Envío sin token o desde otro origen
+- **WHEN** se envía un código sin token CSRF, o con token válido y `Origin: null` o el de otro sitio
+- **THEN** la respuesta es 422 antes de la acción, sin mostrar la cuenta ni cambiar la invitación
 
 #### Scenario: Token fuera de los logs
 - **WHEN** se envía un código por POST

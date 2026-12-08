@@ -147,7 +147,8 @@ y un código de un solo uso, y el código viaja solo en el cuerpo de un POST.
   - el mismo 404 para toda causa;
   - el límite de 10 pedidos por IP cada 3 minutos, ahora sobre GET y los
     dos POST;
-  - `no-referrer` y `no-store`;
+  - `no-store`. `no-referrer` pasó a `same-origin` (ver «Origen nulo en
+    la aceptación»);
   - el silencio del registro de Action Mailer al enviar.
 - **Logs:** `invitation_code` se agrega a `filter_parameters`; `:token` no
   lo cubre por su nombre. El filtro también rige para los parámetros de
@@ -444,3 +445,33 @@ Con autorización de Pablo (tareas 1.5 y 3.1):
   (`docs/plan-entrega-final.md`), que sigue diciendo `delivery_ready` en
   `false`; stage, commit, push, CI remoto y despliegue, cada uno con su
   autorización.
+
+### Origen nulo en la aceptación (08/12/2026, local, sin commit)
+
+- **Fallo en producción (informado por Pablo):** el POST del código en
+  `/invitaciones/aceptar` respondió 422 con
+  `ActionController::InvalidAuthenticityToken`, por `Origin: null`. El
+  rechazo ocurre en `verify_authenticity_token`, antes de `verify`, así que
+  el código no se validó ni se consumió.
+- **Causa:** las páginas de aceptación enviaban `Referrer-Policy:
+  no-referrer`. Con esa política el navegador serializa el origen de los
+  POST como `null`, también en los formularios del propio sitio, y Rails,
+  con `forgery_protection_origin_check` activo (valor por defecto),
+  rechaza el origen `null`. Las pruebas no lo detectaban porque el
+  entorno de pruebas desactiva CSRF. Afectaba también a
+  `/invitaciones/activar`.
+- **Solución:** `Referrer-Policy: same-origin` en las páginas de
+  aceptación. Los sitios externos siguen sin recibir `Referer`, y el del
+  propio sitio no lleva el código, que nunca está en la URL. CSRF no
+  cambia: sigue global, con token y verificación de origen, sin
+  excepciones para `Origin: null`.
+- **Pruebas:**
+  - Prueba de navegador con CSRF y la verificación de origen activos.
+    Antes del cambio falló con el 422 y el mensaje de origen `null` de
+    Rails; después pasa.
+  - Pruebas de request: con token válido y el origen del sitio, se muestra
+    la contraseña sin usar la invitación; con `Origin: null` o el de otro
+    sitio, 422 sin llegar a la acción; sin token, 422; activar con
+    `Origin: null` no acepta.
+- **Pendiente:** stage, commit, push, CI remoto y despliegue, cada uno con
+  autorización. La invitación ya enviada sigue vigente si no venció.

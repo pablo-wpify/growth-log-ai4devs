@@ -436,7 +436,8 @@ código vence a las 72 horas y sirve una sola vez.
   5. Un código inexistente, usado, vencido, revocado o de un dominio
      retirado responde el mismo 404 y permite escribirlo de nuevo. El límite
      es de 10 pedidos por IP cada 3 minutos, y las respuestas llevan
-     `no-referrer` y `no-store`.
+     `same-origin` y `no-store`. `no-referrer` hacía que el navegador
+     enviara `Origin: null` y Rails rechazara el POST por CSRF (GL-22).
 - **Código:** 52 caracteres en base32 de Crockford (260 bits, no menos que
   los 256 del token anterior). La base guarda solo su SHA-256. Al leerlo se
   quitan los guiones y espacios, se pasa a minúsculas y se toman «o» como
