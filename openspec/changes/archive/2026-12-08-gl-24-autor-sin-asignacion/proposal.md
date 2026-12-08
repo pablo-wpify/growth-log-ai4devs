@@ -1,7 +1,10 @@
 # Proposal
 
-> **Implementado y verificado en local, sin commit (08/12/2026).** Pedido
-> por Pablo; P-92 a P-94 decididas por Pablo; conformidad visual (M799). Fuente:
+> **Publicado y archivado, no desplegado (08/12/2026).** Pedido
+> por Pablo; P-92 a P-94 decididas por Pablo; conformidad visual (M799).
+> Publicado en `355ed01`, con el CI remoto en verde según Pablo (4.1); no
+> desplegado en producción por decisión de Pablo (4.2) y archivado (4.3,
+> M806). Fuente:
 > `docs/tickets/GL-24-autor-sin-asignacion.md`.
 
 ## Why

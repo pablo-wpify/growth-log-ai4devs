@@ -1,7 +1,9 @@
 # Design
 
-> Implementado y verificado en local, sin commit (08/12/2026). Conformidad
-> visual de Pablo registrada (M799). Fuente:
+> Publicado y archivado, no desplegado (08/12/2026). Conformidad
+> visual de Pablo registrada (M799). Publicado en `355ed01`, con el CI
+> remoto en verde según Pablo (4.1); no desplegado en producción por
+> decisión de Pablo (4.2) y archivado (4.3, M806). Fuente:
 > `docs/tickets/GL-24-autor-sin-asignacion.md`.
 
 ## Context
@@ -125,3 +127,23 @@ Ninguna. La conformidad visual está registrada (tarea 3.2, M799).
 - **Alcance:** la captura es a 1280 px; no se revisó en móvil.
 - **Pendiente, cada paso con su autorización:** commit, push y CI remoto
   (4.1), despliegue si Pablo lo decide (4.2) y archivo (4.3).
+
+### Publicación y cierre sin despliegue (08/12/2026, tareas 4.1 y 4.2, M800 a M806)
+
+- **Stage y commit (M800):** 18 rutas de GL-24; en `prompts.md`, solo su
+  fila, separada con un parche aplicado con `git apply --cached`. Commit
+  `355ed01` («feat(gl-24): listar entradas propias sin asignación»).
+- **Push (M801):** `8f96413..355ed01` en
+  `growth-log-publico/feature/entrega-final-pp`, sin force, con la cuenta
+  `pablo-wpify`.
+- **CI remoto, según informó Pablo (M806):**
+  [48183648148](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48183648148),
+  en `success`. `scan_ruby`, `scan_js` y `lint` en success, y `test` en
+  success con 753 ejemplos y 0 fallos.
+- **Decisión de Pablo (M806):** GL-24 no se despliega para esta entrega.
+  La tarea 4.2 se cierra como decisión de alcance: está publicado y con
+  el CI en verde, pero **no desplegado en producción**.
+- **Archivo (4.3, M806):** sin ajustes editoriales, `openspec archive
+  gl-24-autor-sin-asignacion -y` aplicó el requisito agregado a
+  `people-browsing` y el modificado a `feedback-capture`, y `openspec
+  validate --all --strict` dio 24 de 24.

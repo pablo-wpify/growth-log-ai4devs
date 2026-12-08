@@ -26,6 +26,6 @@
 
 ## 4. Publicación y cierre (cada paso con su autorización)
 
-- [ ] 4.1 Commit, push y CI remoto, con enlace y SHA
-- [ ] 4.2 Despliegue en Render y comprobación, si Pablo lo decide
-- [ ] 4.3 Archivo del cambio con los deltas aplicados y `openspec validate --all --strict`
+- [x] 4.1 Commit, push y CI remoto, con enlace y SHA. Evidencia: 08/12/2026: commit `355ed0150e28848233e78cb6ba751a5b0d6cb6e7` («feat(gl-24): listar entradas propias sin asignación», M800), publicado con push fast-forward de `8f96413` a `355ed01` en `growth-log-publico/feature/entrega-final-pp` con la cuenta `pablo-wpify` (M801). Según informó Pablo (M806), el CI [48183648148](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48183648148) terminó en `success`: `scan_ruby`, `scan_js` y `lint` en success, y `test` en success con 753 ejemplos y 0 fallos
+- [x] 4.2 Despliegue en Render y comprobación, si Pablo lo decide. Cerrada como decisión de alcance, sin despliegue: el 08/12/2026 (M806) Pablo decidió no desplegar GL-24 para esta entrega. GL-24 está publicado en `355ed01` y con el CI remoto en verde, pero **no está desplegado en producción**
+- [x] 4.3 Archivo del cambio con los deltas aplicados y `openspec validate --all --strict`. Evidencia: 08/12/2026, M806: `openspec validate --all --strict` dio 25 de 25, sin ajustes editoriales (los dos requisitos del delta tienen 485 caracteres). `openspec archive gl-24-autor-sin-asignacion -y` movió el cambio a `openspec/changes/archive/2026-12-08-gl-24-autor-sin-asignacion/` y aplicó un requisito agregado en `openspec/specs/people-browsing/spec.md` («Entradas sobre personas que ya no acompaña») y uno modificado en `openspec/specs/feedback-capture/spec.md` («Detalle sin acceso a la ficha»). Después, `openspec validate --all --strict` dio 24 de 24 (24 specs y ningún cambio activo). Sin commit ni push en ese paso
