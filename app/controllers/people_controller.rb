@@ -17,6 +17,7 @@ class PeopleController < ApplicationController
     authorize Person
     @people = policy_scope(Person).order(:name, :id).to_a
     @entry_stats = entry_stats_for(@people)
+    load_unassigned_entries
   end
 
   def show
@@ -26,6 +27,30 @@ class PeopleController < ApplicationController
   end
 
   private
+    # GL-24 (I5, T5.1; AM-1, 4.14, PT-11; P-92 a P-94): las entradas propias
+    # sobre personas cuya asignación con la cuenta terminó y no tiene otra
+    # activa, desde el alcance de entradas. La vista muestra solo el nombre
+    # de la persona, la fecha, el estado y el contexto recortado, con enlace
+    # al detalle y nunca a la ficha. Sin asignaciones terminadas no consulta
+    # entradas: los conteos siguen en una sola consulta (GL-14).
+    def load_unassigned_entries
+      person_ids = Assignment.where(leader: Current.user).where.not(ended_at: nil)
+                             .where.not(person_id: Assignment.active.where(leader: Current.user).select(:person_id))
+                             .distinct.pluck(:person_id)
+      @unassigned_entries = []
+      @unassigned_share_counts = {}
+      return if person_ids.empty?
+
+      @unassigned_entries = policy_scope(FeedbackEntry)
+                              .where(author: Current.user, person_id: person_ids)
+                              .joins(:person).includes(:person)
+                              .order("people.name", :person_id, :occurred_on, :created_at, :id)
+                              .to_a
+      @unassigned_share_counts = FeedbackEntryShare.open_for_author
+                                                   .where(feedback_entry_id: @unassigned_entries.select(&:ready?).map(&:id))
+                                                   .group(:feedback_entry_id).count
+    end
+
     EntryStats = Data.define(:ready, :drafts, :own, :last_fact_on) do
       def none? = ready.zero? && drafts.zero?
       # GL-19: «Registrar la primera» depende solo de las entradas propias;

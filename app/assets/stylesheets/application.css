@@ -376,6 +376,14 @@ body.app .container-wide { max-width: 72rem; }
 
 .privacy-note { color: var(--muted); font-size: 0.875rem; margin: 0.25rem 0 0; }
 
+/* GL-24 (I5, P-92): las entradas sobre personas que ya no se acompañan,
+   debajo del listado, con las filas de la cronología. */
+.unassigned-entries { margin-top: 2.5rem; }
+
+.unassigned-entries .entries { margin-top: 1rem; }
+
+.entry-row-person { font-weight: 600; }
+
 /* GL-23 (T4.2, P-88): los otros líderes de la persona, debajo del rol y el
    equipo, como dato y no como acción. */
 .person-other-leaders { margin: 0.25rem 0 0; overflow-wrap: anywhere; }

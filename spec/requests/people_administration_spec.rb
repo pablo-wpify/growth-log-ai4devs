@@ -290,7 +290,11 @@ RSpec.describe "Administración de personas", type: :request do
       delete session_path
       sign_in_as(luis)
       get people_path
-      expect(response.body).not_to include("Ada Ejemplo")
+      # GL-24 (P-92): la persona sale del listado de asignadas y su ficha no
+      # se enlaza; sus entradas propias pueden aparecer en la sección de
+      # entradas sobre personas que ya no acompaña.
+      expect(page.css("main li[data-person-row]").map(&:text).join).not_to include("Ada Ejemplo")
+      expect(page.css("main a[href='#{person_path(ada)}']")).to be_empty
       get person_path(ada)
       expect(response).to have_http_status(:not_found)
       get feedback_entry_path(entry)

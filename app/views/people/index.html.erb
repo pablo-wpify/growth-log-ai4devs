@@ -63,3 +63,23 @@
 <% else %>
   <p class="empty-state">Todavía no tenés personas asignadas. Cuando te asignen una, va a aparecer acá.</p>
 <% end %>
+
+<%# GL-24 (I5, T5.1; AM-1, 4.14, PT-11; P-92 a P-94): las entradas propias sobre personas que la cuenta ya no acompaña, con los datos mínimos y enlace solo al detalle; sin rol, equipo ni enlace a la ficha. Sin entradas así, no se muestra. %>
+<% if @unassigned_entries.any? %>
+  <section class="unassigned-entries" data-unassigned-entries aria-labelledby="unassigned-entries-title">
+    <h2 id="unassigned-entries-title">Entradas sobre personas que ya no acompañás</h2>
+    <p class="privacy-note">Podés leerlas y dejar de compartirlas, pero no editarlas.</p>
+    <ul class="entries">
+      <% @unassigned_entries.each do |entry| %>
+        <li data-unassigned-entry>
+          <%= link_to feedback_entry_path(entry), class: "entry-row", data: { status: entry.status } do %>
+            <span class="entry-row-date"><%= entry_date(entry.occurred_on) %></span>
+            <span class="entry-row-person"><%= entry.person.name %></span>
+            <span class="entry-row-status"><%= entry_status_label(entry, share_counts: @unassigned_share_counts) %></span>
+            <span class="entry-row-text"><%= entry.context.length > 80 ? "#{entry.context.first(80)}…" : entry.context %></span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>
