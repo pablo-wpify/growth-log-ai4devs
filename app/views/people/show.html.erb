@@ -8,6 +8,10 @@
 <div class="person-header">
   <h1><%= @person.name %></h1>
   <p class="person-meta"><%= person_role_and_team(@person) %></p>
+  <%# GL-23 (T4.2, 1.18; P-88 a P-91): solo los nombres de los demás líderes activos asignados; sin otros, no se muestra. %>
+  <% if @other_leaders.any? %>
+    <p class="person-other-leaders" data-other-leaders>Otros líderes: <%= @other_leaders.to_sentence(two_words_connector: " y ", last_word_connector: " y ") %></p>
+  <% end %>
   <%# GL-13 (P-38): el mismo aviso breve que el listado, una sola vez y sin panel «Quién ve qué». %>
   <p class="privacy-note">Ves solo a quienes tenés asignados y las entradas que podés ver</p>
 

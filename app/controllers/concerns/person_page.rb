@@ -1,4 +1,5 @@
-# Datos de la ficha de una persona (GL-07): resumen y cronología. Los usa la
+# Datos de la ficha de una persona (GL-07): resumen y cronología y, desde
+# GL-23, los nombres de los otros líderes. Los usa la
 # ficha y, en GL-15, el formulario completo cuando vuelve a mostrar la ficha
 # con errores de validación. Las lecturas parten siempre del alcance de
 # entradas (las propias y, desde GL-19, las compartidas con la cuenta
@@ -17,5 +18,17 @@ module PersonPage
       @share_counts = FeedbackEntryShare.open_for_author
                                         .where(feedback_entry_id: entries.where(author: Current.user).ready.select(:id))
                                         .group(:feedback_entry_id).count
+      @other_leaders = other_leaders_of(person)
+    end
+
+    # GL-23 (T4.2, 1.18, PT-12; P-89): las demás cuentas activas con una
+    # asignación activa con la persona, sin la propia, por nombre. Solo se
+    # muestran sus nombres (P-91): ni correo ni entradas.
+    def other_leaders_of(person)
+      User.active
+          .where(id: Assignment.active.where(person_id: person.id).select(:leader_id))
+          .where.not(id: Current.user.id)
+          .order(:name, :id)
+          .pluck(:name)
     end
 end

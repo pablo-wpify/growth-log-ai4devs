@@ -55,10 +55,10 @@ RSpec.describe "Entradas compartidas en la ficha y el listado", type: :request d
       expect(page.text).not_to include("Todavía no registraste entradas")
     end
 
-    it "la ficha no lista a los otros líderes de la persona (P-85) ni ofrece compartir" do
+    it "la ficha nombra a los otros líderes (GL-23, T4.2) pero no ofrece compartir (P-91)" do
       get person_path(ada)
       expect(page.css("main form").map { |f| f["action"] }.grep(/comparticiones/)).to be_empty
-      expect(page.at_css(".person-header").text).not_to include("Luis Líder")
+      expect(page.at_css(".person-header [data-other-leaders]").text.squish).to eq("Otros líderes: Luis Líder")
     end
 
     it "el listado cuenta la recibida y su fecha, y una recibida no oculta «Registrar la primera»" do
