@@ -51,8 +51,10 @@
 > conformidad visual (tareas 3.1 a 3.3). El 02/12/2026 se publicó en esta
 > rama en `32a48fe`, con el CI [46890045293](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46890045293)
 > en verde (4.1), y se archivó en `4fb3dfe`, también publicado, con el CI
-> [46939878402](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46939878402) en verde (4.2). Sin
-> despliegue en producción.
+> [46939878402](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46939878402) en verde (4.2). En
+> ese momento no estaba desplegada en producción. Según el estado
+> informado por Pablo el 08/12/2026, T1.2 y T1.3 figuran en el código
+> desplegado en Render con `a721699`.
 > El 06/12/2026 se agregó GL-18, borrador documental de la baja y la
 > reactivación de personas (T7.1 del Anexo G), con P-74 a P-78 decididas
 > por Pablo el mismo día (secciones 2, 5.7 y 6). Ese día se implementó y
@@ -75,6 +77,10 @@
 > Según Pablo, tras quitar `GROWTH_LOG_DEMO_INSTANCE` de Render, el deploy
 > de `a721699` terminó con éxito y una persona invitada activó su cuenta
 > (secciones 2 y 6).
+> El 08/12/2026 se registró la decisión de Pablo sobre la fecha de la
+> entrega (entre el 08/12/2026 y el 09/12/2026), el estado de la demo con
+> `a721699`, lo que falta para presentar y el estado vigente de lo
+> diferido del MVP (secciones 1, 1.1, 2 y 6).
 
 ## 1. Punto de partida
 
@@ -89,10 +95,9 @@
     comprobación manual de Pablo, quedó diferida al cierre de esta entrega
     (M245), cuando la interfaz sea definitiva.
   - GL-10 cerrado con la comprobación manual en Render parcial (CA8).
-  - Lo diferido sigue pendiente: GL-04, I4, I5, I6, I7, I8 e I9 (plan de la
-    entrega 2, sección 5, «Diferido»). De GL-04, la tarea T1.3 tiene un
-    borrador documental desde el 22/11/2026 (M429), y las invitaciones
-    (T1.2), desde el 23/11/2026 (M431).
+  - Lo diferido al empezar esta entrega: GL-04, I4, I5, I6, I7, I8 e I9
+    (plan de la entrega 2, sección 5, «Diferido»). Su estado vigente está
+    en la sección 2, «MVP diferido».
 
 ### 1.1. Estado al 21/11/2026
 
@@ -129,12 +134,12 @@
   `people-browsing` de GL-14 quedó ajustado a la spec vigente (tarea 4.4).
   Todas sus tareas están completas, incluida la revisión del borrador por
   Pablo (tarea 0.3, 19/11/2026).
-- **Demo:** sirve `cad6afe`, el código de la entrega 2, sin GL-13.
-  **Pendiente:** decidir si se actualiza para la entrega final.
+- **Demo:** al 21/11/2026 servía `cad6afe`, el código de la entrega 2, sin
+  GL-13. El estado vigente está en la sección 6, punto 4.
 - **Forma de entrega:** según lo observado por Pablo, el Typeform permite
-  elegir «Entrega final» y pide el enlace de la rama. **Pendiente de
-  confirmar con Julio:** la fecha de la entrega y los criterios concretos
-  de revisión de la demo.
+  elegir «Entrega final» y pide el enlace de la rama. Pablo decidió que la
+  entrega se realiza entre el 08/12/2026 y el 09/12/2026 (sección 6,
+  punto 5).
 
 ## 2. Secuencia
 
@@ -145,20 +150,50 @@
 | 3 | [GL-16](tickets/GL-16-ruby-4-0-10.md) | Ruby 4.0.10, la versión que pide Brakeman 8.1.1 por CVE-2026-132825 | **publicado y archivado** el 21/11/2026: commit `d2c6db4`, CI [44938564609](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/44938564609) en verde (M398 y M401) | — | — |
 | 4 | [GL-14](tickets/GL-14-mejoras-listado-personas.md) | Mejoras funcionales del listado «Personas» | **publicado y archivado** el 21/11/2026: commit `ca2d5da`, CI [44938564609](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/44938564609) en verde (M395 y M401); decisiones P-41 a P-53 aprobadas (M257 y M258) | GL-05, GL-06, GL-07; GL-13 para los tokens y componentes; GL-16 para publicar (`bin/ci`) | — |
 | 5 | [GL-17](tickets/GL-17-presentacion-listado-personas.md) | Presentación del listado «Personas»: total y aviso en dos líneas, y «Registrar la primera» como acción secundaria (alternativa B de M405) | **publicado y archivado**: commit `1c2f513`, CI [45026017961](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/45026017961) en verde (M424) y archivo el 22/11/2026 en [`2026-11-22-gl-17-presentacion-listado-personas`](../openspec/changes/archive/2026-11-22-gl-17-presentacion-listado-personas/) (M425); borrador en M408, P-54 y P-55 aprobadas (M415), implementado en M417 con `bin/ci` en código 0 y conformidad visual de Pablo (M420) | GL-14 y GL-13, archivados | — |
-| 6 | [GL-04](tickets/GL-04-administracion-personas-asignaciones.md) | Administración de personas y asignaciones (T1.3 del Anexo G): crear y editar personas, asignar líderes y terminar asignaciones, solo con el rol administrativo. Antes, invitaciones y alta de cuentas (T1.2 del Anexo G): invitar líderes y administradoras, aceptar con contraseña propia y administrar las cuentas invitadas | **T1.2 publicada y archivada** (cambio `gl-04-invitaciones-cuentas`; borrador en M431, decisiones en M432 a M436, implementación en M442, `bin/ci` en código 0 desde M443, conformidad visual en M445, publicada en `5ff4380` con el CI en verde en M452 y archivada en M454), sin despliegue. **T1.3 implementada y verificada en local** (cambio `gl-04-administracion-personas-asignaciones`; borrador en M429, decisiones en M440 y M441; aprobación para implementar, `bin/ci` en código 0 y conformidad visual el 01/12/2026). **T1.3 publicada y archivada** el 02/12/2026: commit `32a48fe40522d9eedb498ee6c44a271580c1dc38`, CI [46890045293](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46890045293) en verde, y archivo en `4fb3dfe7d4d1fcf385c7ad7d549b97e737cf62c3` ([`2026-12-02-gl-04-administracion-personas-asignaciones`](../openspec/changes/archive/2026-12-02-gl-04-administracion-personas-asignaciones/)), CI [46939878402](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46939878402) en verde; publicados en esta rama, sin despliegue en producción | GL-02, GL-03, GL-05 y GL-13, archivados; T1.2 antes que T1.3 (P-73); para desplegar T1.2 en producción, ADR-8 resuelta y el correo verificado (P-71), y los logs del proxy de Render revisados (P-70) | P-56 a P-63 (decididas en M440 y M441); P-64 a P-73 (aprobadas, M432 y M433) |
+| 6 | [GL-04](tickets/GL-04-administracion-personas-asignaciones.md) | Administración de personas y asignaciones (T1.3 del Anexo G): crear y editar personas, asignar líderes y terminar asignaciones, solo con el rol administrativo. Antes, invitaciones y alta de cuentas (T1.2 del Anexo G): invitar líderes y administradoras, aceptar con contraseña propia y administrar las cuentas invitadas | **T1.2 publicada y archivada** (cambio `gl-04-invitaciones-cuentas`; borrador en M431, decisiones en M432 a M436, implementación en M442, `bin/ci` en código 0 desde M443, conformidad visual en M445, publicada en `5ff4380` con el CI en verde en M452 y archivada en M454). **T1.3 implementada y verificada en local** (cambio `gl-04-administracion-personas-asignaciones`; borrador en M429, decisiones en M440 y M441; aprobación para implementar, `bin/ci` en código 0 y conformidad visual el 01/12/2026). **T1.3 publicada y archivada** el 02/12/2026: commit `32a48fe40522d9eedb498ee6c44a271580c1dc38`, CI [46890045293](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46890045293) en verde, y archivo en `4fb3dfe7d4d1fcf385c7ad7d549b97e737cf62c3` ([`2026-12-02-gl-04-administracion-personas-asignaciones`](../openspec/changes/archive/2026-12-02-gl-04-administracion-personas-asignaciones/)), CI [46939878402](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46939878402) en verde; publicados en esta rama. **Despliegue:** según el estado informado por Pablo, figura en el código desplegado en Render con `a721699`; no se validó directamente desde Render | GL-02, GL-03, GL-05 y GL-13, archivados; T1.2 antes que T1.3 (P-73); para desplegar T1.2 en producción, ADR-8 resuelta y el correo verificado (P-71), y los logs del proxy de Render revisados (P-70): cubierto en GL-22, con la alternativa de M728 para P-70 | P-56 a P-63 (decididas en M440 y M441); P-64 a P-73 (aprobadas, M432 y M433) |
 | 7 | [GL-18](tickets/GL-18-baja-reactivacion-personas.md) | Baja y reactivación de personas desde la ficha de administración (T7.1 del Anexo G; criterios 1.6, 1.7 y 1.14) | **publicado y archivado** (cambio archivado en [`2026-12-06-gl-18-baja-reactivacion-personas`](../openspec/changes/archive/2026-12-06-gl-18-baja-reactivacion-personas/)): P-74 a P-78 resueltas por Pablo (tarea 0.3); implementado en M608 con `bin/ci` en código 0, con 662 ejemplos y 0 fallas; conformidad visual de Pablo (tarea 3.2, M610), con observaciones menores no bloqueantes; publicado en `935b5e945d8d715568855235f42505f6f6775474` con el CI [47661073034](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47661073034) en verde (4.1) y archivado en M619 (4.2); cierre publicado en `2434dccc7266573f249c6af30d1934f13c08e834`, con el CI [47663926737](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47663926737) en verde en el intento 2 (el intento 1 falló solo en `test`, por una falla intermitente de Selenium en una prueba de sistema de T1.3) | T1.3 de GL-04, archivada (en el Anexo G, T7.1 depende solo de T1.3). GL-03 y GL-05, archivados, son antecedentes: aportan el alcance de personas y el estado activo que GL-18 reutiliza. No requiere ADR-8 ni despliegue | — (P-74 a P-78 resueltas) |
 | 8 | [GL-19](tickets/GL-19-compartir-revocar-entradas.md) | Compartir y revocar una entrada lista: primer incremento de I4 (T4.1, T4.3, T4.4, T4.6 y el efecto de T4.5 sobre las comparticiones; criterios 3.9, 4.8 a 4.10, 5.6, 5.7, 5.9, 5.10 y 5.12, y las ramas de compartidas de 1.9, 1.15, 4.2, 4.3, 4.12 y 4.13) | **publicado y archivado** (cambio archivado en [`2026-12-06-gl-19-compartir-revocar-entradas`](../openspec/changes/archive/2026-12-06-gl-19-compartir-revocar-entradas/)): P-79 a P-87 resueltas por Pablo (tarea 0.3); `bin/ci` local en verde (699 ejemplos, 0 fallos) y conformidad visual de Pablo (tarea 3.2); publicado en `46e0ff4c33efd6af0fd95f0d6edcc5f61237a9e0` con el CI [47676809546](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47676809546) en `success` al primer intento (tarea 4.1) y archivado en M650 (tarea 4.2); cierre publicado en `88aecf7e9af778aaed84ae0084b5bf826ef0a82c`, con el CI [47679090270](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47679090270) en verde en el intento 2 (el intento 1 falló solo en `test`, por la falla intermitente de Selenium en una prueba de sistema de T1.3, que no se modificó); seguimiento publicado en `bf109b09deb93e4a36342f101266f9c93e63166e`, con el CI [47706478202](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47706478202) en verde al primer intento Fuera de alcance: el feed y los filtros (I6), la vista del autor sin asignación (I5), la revocación administrativa (I8) y los nombres de otros líderes en la ficha (T4.2) | GL-04 T1.3 (asignaciones con terminar y reasignar), GL-06, GL-07 y GL-15 (entradas, detalle, resumen y cronología) y GL-18 (persona inactiva con asignaciones conservadas), archivados. P-79 resolvió la propuesta adicional de ADR-4 que el Anexo G marcaba como bloqueante de I4 | — (P-79 a P-87 resueltas) |
 | 9 | [GL-21](tickets/GL-21-encabezado-inicio-sesion.md) | Encabezado y jerarquía de la página de inicio de sesión: el nombre «Growth Log», el texto «Feedback privado para líderes.» y el título, en un bloque de 24 rem, dentro de P-40 y sin funcionalidad nueva | **publicado y archivado** (cambio archivado en [`2026-12-07-gl-21-encabezado-inicio-sesion`](../openspec/changes/archive/2026-12-07-gl-21-encabezado-inicio-sesion/); pedido en M688 y orden del encabezado corregido en M689): `bin/ci` en código 0 con 704 ejemplos y 0 fallos (tarea 3.1); conformidad visual de Pablo, con observaciones menores no bloqueantes (tarea 3.2, M692); commit `0b6f1c59099433472b89b6884d5c2f5093988d54`, cuyo CI [47826075894](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47826075894) pasó `test`, `lint` y `scan_js` y falló solo en `scan_ruby` por dos avisos nuevos de `websocket-driver` 0.9.1; el commit `9b3515b10af5af5b4cda00588bb596a64332c51d` incluye GL-21 y la actualización a 0.9.2, con el CI [47832866858](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47832866858) en `success` (tarea 4.1); archivado en M710 (tarea 4.2) | GL-11 (spec `sign-in-presentation`) y GL-13 (P-40), archivados | — (decisiones de Pablo del 07/12/2026: dentro de P-40; el nombre como texto, sin marca; sin promesas de registro, invitaciones ni Google) |
 | 10 | [GL-22](tickets/GL-22-correo-produccion.md) | Correo de invitaciones en producción: envío por la API de Gmail con OAuth 2.0 y solo `gmail.send`, enlaces por HTTPS con el host que asigna Render y estado de la configuración sin mostrar valores, sin habilitar el envío; prepara T9.2 del Anexo G (entrega real de invitaciones) | **envío habilitado y desplegado en producción (`d7a0590` y `a721699`); invitación y aceptación comprobadas en producción solo con `wpify.app`; 3.2 y 3.3 cerradas por decisión de Pablo con alcance reducido (M771); `lidr.co` sin probar, en seguimiento; archivado (M772)** (cambio [`gl-22-correo-produccion`](../openspec/changes/archive/2026-12-08-gl-22-correo-produccion/proposal.md)): pedido en M717 con SMTP de Google Workspace y reemplazado en M719 por la API de Gmail con OAuth, porque la cuenta no ofrece contraseñas de aplicación; 20 ejemplos de GL-22 en verde, `bin/rails zeitwerk:check` en verde y `bin/bundler-audit update` en código 0; `bin/ci`, primera corrida en código 1 (724 ejemplos, 1 fallo intermitente en `spec/system/people_listing_spec.rb`, ajeno a GL-22) y segunda corrida en código 0 (724 ejemplos, 0 fallos) (tareas 1.5 y 3.1, M720 y M721). Adaptado después para que el código de invitación no viaje en la URL: enlace genérico y código manual enviado por POST como `invitation_code`, filtrado de los logs de Rails; `bin/ci` en código 0 con 734 ejemplos y 0 fallos (tarea 3.7). Pablo aceptó ese flujo, solo para GL-22, como alternativa a la revisión de los logs del proxy de P-70 (M728, tareas 3.4 y 3.8); los logs de Render no se inspeccionaron. En Render, según Pablo (M725), las variables OAuth, el remitente y los dominios de P-67 se guardaron con «Save only». **Estado al 08/12/2026:** commit `d1206a4` publicado (M738 y M739), con el CI remoto en verde ([47979546532](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47979546532), 734 ejemplos, 0 fallos; M740 y M741). Según Pablo, Render informa el servicio Production como Live en `d1206a4`, y las variables OAuth nuevas se guardaron antes de ese deploy. Ese commit tiene `delivery_ready` en `false`: el envío sigue deshabilitado en el servicio. El commit Live no es lo mismo que la rama vinculada (linked branch) del servicio, que no se registra aquí porque no se confirmó en el panel. Las tareas de correo no se ejecutaron desde el servicio: el plan de Render no ofrece Shell. **En local**, según Pablo, con los valores ingresados sin eco y el hostname cargado a mano solo para esa prueba (M744): `growth_log:correo:estado` en código 0, con todas las variables presentes y ninguna faltante, y `growth_log:correo:oauth` en código 0, con solo el permiso `gmail.send`; el asistente no vio esas salidas. **Activación preparada solo en el árbol local** (M745): `delivery_ready` en `true` en `config/environments/production.rb`, con `bin/ci` en código 0 (734 ejemplos, 0 fallos) y `openspec validate --all --strict` en 25 de 25. **Publicada en `d7a0590`**, con el CI remoto en verde ([48061677273](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48061677273), 734 ejemplos, 0 fallos; tarea 4.1). **Arreglo del origen nulo en `a721699`:** el primer intento de aceptar la invitación en producción respondió 422 por `Origin: null`, causado por `Referrer-Policy: no-referrer`, que pasó a `same-origin` sin cambiar CSRF; el CI remoto quedó en verde ([48105451193](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48105451193), 741 ejemplos, 0 fallos). **Deploy, según Pablo (08/12/2026):** el primer deploy de `a721699` falló en `bin/render-build.sh`, porque la tarea demo encontró dos cuentas fuera del conjunto demo y se negó sin crear ni modificar registros. Pablo quitó `GROWTH_LOG_DEMO_INSTANCE` de Render y el deploy siguiente terminó con éxito (tarea 4.2). **Prueba en producción, según Pablo:** la persona invitada ingresó el código, eligió contraseña, activó la cuenta e inició sesión en Personas, que mostró que todavía no tenía personas asignadas. La invitación quedó consumida (tarea 3.5). Eso confirma el envío y la aceptación en producción, pero no la ejecución de las tareas de correo desde Render, que no tiene Shell. **Cierre sin Shell (M771):** Pablo dio por satisfechas 3.2 y 3.3 con esa evidencia y la configuración `wpify.app,lidr.co` informada como guardada en Render. No se afirma que ambos dominios ni esos comandos se probaron en producción. **Seguimiento: `lidr.co` no se probó**; queda fuera de la prueba controlada, para que lo prueben los usuarios más adelante. **Archivo (4.3):** el primer intento se revirtió porque tres requisitos MODIFIED del delta superaban los 500 caracteres. En M772 se acortaron, con el detalle pasado a escenarios sin cambiar su significado, y el cambio se archivó en `openspec/changes/archive/2026-12-08-gl-22-correo-produccion/`, con `openspec validate --all --strict` en 24 de 24 | T1.2 de GL-04, publicada y archivada. En el Anexo G, T9.2 depende de T1.2 y de T9.1 (despliegue solo con el CI en verde) | ADR-8: proveedor elegido por Pablo para GL-22 (API de Gmail con OAuth, M719); el Anexo D, de referencia histórica, lo registra abierto. Para habilitar el envío (P-71). **Configurado en Render** (M725; las OAuth nuevas, guardadas antes del deploy de `d1206a4`, según Pablo): credenciales OAuth, remitente y dominios de P-67, `wpify.app` y `lidr.co` (M719). **Validado solo en local** (M744): `growth_log:correo:estado` y `growth_log:correo:oauth` en código 0; no desde el servicio, que no tiene Shell (tareas 3.2 y 3.3, abiertas). **Hecho:** activación publicada y desplegada (4.1 y 4.2), y envío controlado con aceptación en producción, según Pablo (3.5). **Cerradas por decisión de Pablo (M771), con alcance reducido:** 3.2 y 3.3. Las tareas de correo solo se ejecutaron en local, y en producción solo se probó `wpify.app`. **Seguimiento:** probar `lidr.co`, a cargo de los usuarios. **Archivado** (4.3, M772). Logs del proxy de Render (P-70, 3.4): reemplazados solo para GL-22 por el código manual por POST (M728), sin inspeccionarlos; que el proxy no registre el cuerpo es una inferencia, no una comprobación. La administración de Workspace solo intervendría si la validación muestra un bloqueo de los controles de API; hoy no hay ninguno observado |
-| — | GL-11, tarea 3.3 | Comprobación manual de Pablo y archivo | **cerrado: comprobado, archivado y publicado**; cierre publicado en `259e6bd7086f4718b440768cda00a65661c98f9d` con el CI [47123307431](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47123307431) en verde (M572): comprobación manual de Pablo conforme (tarea 3.3, M558); 4.1 supersedida, no ejecutada según el criterio original, y 4.2 no aplicable (M560); archivo el 03/12/2026 en [`2026-12-03-gl-11-presentacion-inicio-sesion`](../openspec/changes/archive/2026-12-03-gl-11-presentacion-inicio-sesion/), con la spec nueva `sign-in-presentation` (M561). Antes: pendiente (M245); entorno local preparado para la comprobación de Pablo, y la tarea 3.3 y CA7 aclarados respecto del diseño vigente (M540) | GL-13, GL-15, GL-14, GL-17 y GL-04, si se implementan. **Cumplidas para la comprobación local (M540):** GL-13, GL-15, GL-14 y GL-17, archivados; GL-04 cumple porque T1.2 y T1.3 están implementadas, publicadas y archivadas en esta rama. T1.2 sigue sin despliegue en producción por ADR-8 (P-71) | — |
+| — | GL-11, tarea 3.3 | Comprobación manual de Pablo y archivo | **cerrado: comprobado, archivado y publicado**; cierre publicado en `259e6bd7086f4718b440768cda00a65661c98f9d` con el CI [47123307431](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47123307431) en verde (M572): comprobación manual de Pablo conforme (tarea 3.3, M558); 4.1 supersedida, no ejecutada según el criterio original, y 4.2 no aplicable (M560); archivo el 03/12/2026 en [`2026-12-03-gl-11-presentacion-inicio-sesion`](../openspec/changes/archive/2026-12-03-gl-11-presentacion-inicio-sesion/), con la spec nueva `sign-in-presentation` (M561). Antes: pendiente (M245); entorno local preparado para la comprobación de Pablo, y la tarea 3.3 y CA7 aclarados respecto del diseño vigente (M540) | GL-13, GL-15, GL-14, GL-17 y GL-04, si se implementan. **Cumplidas para la comprobación local (M540):** GL-13, GL-15, GL-14 y GL-17, archivados; GL-04 cumple porque T1.2 y T1.3 están implementadas, publicadas y archivadas en esta rama. En ese momento T1.2 no estaba desplegada por ADR-8 (P-71); según el estado informado por Pablo, figura en el código desplegado en Render con `a721699`, sin validación directa desde Render | — |
 
-**El orden de lo diferido lo decide Pablo:** GL-04, compartir y revocar
-(I4), el autor sin asignación (I5), el feed y los filtros (I6), y I7, I8 e
-I9. De I7, la baja y la reactivación de personas (T7.1) recibió el ID
-GL-18; el resto de I7 sigue diferido. De I4, el primer incremento
-(compartir y revocar una entrada lista) recibió el ID GL-19; T4.2 y la
-rama del feed siguen pendientes. Cada uno recibe su ID cuando se
-planifique, sin reutilizar números.
+**Para presentar la entrega (entre el 08/12/2026 y el 09/12/2026):**
+
+1. Comprobar en la demo de Render, con `a721699`, el recorrido que se va a
+   mostrar: el acceso de las cuentas y la disponibilidad de los datos
+   ficticios (sección 6, punto 4).
+2. Completar el Typeform con el enlace de la rama
+   `feature/entrega-final-pp` (sección 6, punto 5).
+
+`lidr.co` no bloquea esta entrega. No se probó en la invitación
+controlada de GL-22 y queda como seguimiento para que lo prueben los
+usuarios.
+
+**MVP diferido (Anexo G), estado vigente.** GL-04 (T1.2 y T1.3) y GL-22
+ya no son diferidos.
+
+- **I4:** GL-19 cubrió el primer incremento (T4.1, T4.3, T4.4, T4.6 y el
+  efecto de T4.5 sobre las comparticiones). Sigue pendiente T4.2, los
+  nombres de los otros líderes en la ficha, y la rama del feed se completa
+  con I6.
+- **I5:** T5.1, la vista mínima del autor sin asignación y la revocación
+  sin asignación.
+- **I6:** T6.1, el feed con alcance, orden y paginación, y T6.2, los
+  filtros sin recargar en el feed y en la ficha.
+- **I7:** GL-18 cubrió T7.1 (baja y reactivación de personas). Siguen T7.2,
+  la desactivación de cuentas con invalidación de sus sesiones; T7.3, la
+  protección del último administrador, y T7.4, la cuenta con las dos
+  funciones.
+- **I8:** T8.1, la consulta y la revocación administrativa de las
+  comparticiones.
+- **I9:** GL-22 cubrió T9.2, la entrega real de invitaciones. Siguen T9.3,
+  los backups con restauración probada, y T9.4, el seguimiento de errores
+  sin contenido de feedback. Sobre T9.1, los despliegues de esta entrega se
+  hicieron después de un CI en verde; no se probó que un CI en rojo
+  impida desplegar.
+
+El orden de lo diferido lo decide Pablo. Cada tarea recibe su ID cuando
+se planifique, sin reutilizar números.
 GL-13 no los adelanta. Solo prevé su presentación en el mapa de pantallas
 de su diseño. El formulario «+ Feedback» (T2.1, diferido en la entrega 2
 por P-11) recibió el ID GL-15 el 17/11/2026.
@@ -429,14 +464,24 @@ Compartir y revocar una entrada lista. Aprobarlas no autoriza implementar
    la revisión del borrador (tarea 0.3).
 3. GL-16 y GL-14: cerrados. Publicados en `d2c6db4` y `ca2d5da`, con
    el CI remoto en verde, y archivados el 21/11/2026 (M401).
-4. Demo: decidir si se actualiza para la entrega final. Hoy sirve
-   `cad6afe`, sin GL-13.
-5. Con Julio: confirmar la fecha de la entrega final y los criterios
-   concretos de revisión de la demo.
+4. Demo: según Pablo, Render desplegó `a721699`.
+   - **Deploy:** el primer build de ese commit falló porque la tarea demo
+     encontró dos cuentas fuera del conjunto demo y se negó sin crear ni
+     modificar registros. Pablo quitó `GROWTH_LOG_DEMO_INSTANCE`, y el
+     build siguiente solo migró y terminó con éxito.
+   - **Datos de la demo:** sin esa variable, el build ya no carga ni
+     revisa los datos de la demo.
+   - **Sin comprobar:** el acceso de las cuentas demo y la
+     disponibilidad de sus datos ficticios con `a721699`. Por eso no se
+     afirma que la demo esté lista.
+   - **Paso de entrega:** comprobar el recorrido que se va a mostrar.
+5. Fecha de la entrega: Pablo decidió que se realiza entre el 08/12/2026
+   y el 09/12/2026. **Paso de entrega:** completar el Typeform
+   («Entrega final») con el enlace de la rama `feature/entrega-final-pp`.
 6. GL-11, tarea 3.3: al cierre de esta entrega (M245). Sus dependencias
    están cumplidas para la comprobación local: GL-04 está implementado,
-   publicado y archivado en esta rama (T1.2 y T1.3), aunque T1.2 sigue
-   sin despliegue en producción por ADR-8. En M540 se preparó el entorno
+   publicado y archivado en esta rama (T1.2 y T1.3). En ese momento T1.2
+   no estaba desplegada por ADR-8; según el estado informado por Pablo, figura en el código desplegado en Render con `a721699`; no se validó directamente desde Render. En M540 se preparó el entorno
    local con datos ficticios y se aclaró que «no cambiaron» significa que
    GL-11 no introdujo regresiones respecto del diseño vigente aprobado en
    GL-13 y GL-15. La comprobación de Pablo resultó conforme (M558); la 4.1
@@ -461,7 +506,7 @@ Compartir y revocar una entrada lista. Aprobarlas no autoriza implementar
    `openspec/changes/archive/2026-12-02-gl-04-administracion-personas-asignaciones/`,
    con el commit `4fb3dfe7d4d1fcf385c7ad7d549b97e737cf62c3`, también
    publicado, y el CI [46939878402](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46939878402) en
-   verde (4.2). Cerrado en la rama, sin despliegue en producción.
+   verde (4.2). Cerrado en la rama. **Despliegue:** según el estado informado por Pablo, figura en el código desplegado en Render con `a721699`; no se validó directamente desde Render.
 9. GL-04 (T1.2): Pablo decidió P-64 a P-73 (M432 y M433; tarea 0.3
    completa). En M440 sumó las dependencias de T1.3: la atribución de
    invitaciones y el enlace a «Cuentas». En M442 autorizó implementar, y
@@ -504,10 +549,12 @@ Compartir y revocar una entrada lista. Aprobarlas no autoriza implementar
    - **M496 a M502:** commit `e8b272e` con el registro de M491 a M495,
      publicado. CI [46532779595](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/46532779595) en verde. M496, M497 y M499 se
      detuvieron por la atribución del intento 2, resuelta en M500.
-     **Pendiente:** producción (4.3 y 4.4), cada paso con su autorización.
-   - **Producción:** no se despliega hasta resolver ADR-8 (P-71) y
-     revisar los logs del proxy de Render (P-70). Mientras tanto,
-     `config.x.invitations.delivery_ready` la bloquea.
+   - **Producción:** el despliegue esperaba ADR-8 (P-71) y la revisión
+     de los logs del proxy de Render (P-70), con
+     `config.x.invitations.delivery_ready` como bloqueo. GL-22 resolvió
+     ADR-8 con la API de Gmail, cubrió P-70 con la alternativa de M728 y
+     habilitó el envío. Según el estado informado por Pablo, figura en el código desplegado en Render con `a721699`; no se validó directamente desde Render, y una invitación a
+     `wpify.app` se aceptó en producción (GL-22, punto 13).
    - Por P-73, T1.3 va después.
 10. GL-18 (T7.1): P-74 a P-78 resueltas (tarea 0.3) e implementado y
     verificado en local (M608): `bin/ci` en código 0, con 662 ejemplos y 0
@@ -517,7 +564,9 @@ Compartir y revocar una entrada lista. Aprobarlas no autoriza implementar
     archivado en M619 (4.2). El cierre se publicó en `2434dcc`, con el CI
     [47663926737](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47663926737) en verde en el intento 2
     (el intento 1 falló solo en `test`, por una falla intermitente de
-    Selenium en una prueba de T1.3). Cerrado en la rama, sin despliegue.
+    Selenium en una prueba de T1.3). Cerrado en la rama. Según el estado
+    informado por Pablo, figura en el código desplegado en Render con
+    `a721699`; no se validó directamente desde Render.
     Depende solo de T1.3, ya cerrada; GL-03 y GL-05, archivados, son
     antecedentes, no dependencias. No necesita ADR-8 ni despliegue.
 11. GL-19 (primer incremento de I4): publicado y archivado, con P-79 a
@@ -538,8 +587,8 @@ Compartir y revocar una entrada lista. Aprobarlas no autoriza implementar
     `scan_ruby` por avisos nuevos de `websocket-driver`, y el CI
     [47832866858](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47832866858) sobre `9b3515b`, que incluye GL-21 y la
     actualización a 0.9.2, terminó en `success` (tarea 4.1), y se archivó
-    en M710 (tarea 4.2). Si se actualiza la demo para el 09/12, eso se
-    decide aparte (punto 4).
+    en M710 (tarea 4.2). Está incluido en `a721699`, desplegado según
+    Pablo (punto 4).
 13. GL-22 (correo de invitaciones en producción): pedido por Pablo en M717
     y adaptado en M719 a la API de Gmail con OAuth 2.0 y solo
     `gmail.send`, sin SMTP ni contraseñas. Implementado y verificado en
