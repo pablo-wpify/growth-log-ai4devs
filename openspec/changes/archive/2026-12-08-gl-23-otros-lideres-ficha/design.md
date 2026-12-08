@@ -1,7 +1,10 @@
 # Design
 
 > Implementado y verificado en local, sin commit (08/12/2026). Decisiones
-> P-88 a P-91 aprobadas y conformidad visual registrada (M781). Fuente:
+> P-88 a P-91 aprobadas y conformidad visual registrada (M781). Publicado
+> en `6898279`, con el CI remoto en verde, según Pablo (tarea 4.1). No se
+> despliega para esta entrega, por decisión de Pablo (4.2), y está
+> archivado (4.3, M790). Fuente:
 > `docs/tickets/GL-23-otros-lideres-ficha.md`.
 
 ## Context
@@ -99,3 +102,37 @@ visual está registrada (tarea 3.2).
 - **Conformidad visual (M781):** registrada sobre esa captura (tarea 3.2).
 - **Pendiente, cada paso con su autorización:** commit, push y CI remoto
   (4.1), despliegue si Pablo lo decide (4.2) y archivo (4.3).
+
+### Publicación (08/12/2026, tarea 4.1, M782 a M789)
+
+- **Stage separado:** M782 se detuvo porque el plan mezclaba cambios de
+  M778 con los de GL-23. En M783 se stageó solo la parte de M778, con un
+  parche parcial aplicado con `git apply --cached`, sin tocar el árbol de
+  trabajo.
+- **Commits:** `1a77aab` («docs(plan): actualizar estado de entrega
+  final», M784) y, sobre él, `6898279` («feat(gl-23): mostrar otros
+  líderes en ficha», M786), con las 17 rutas de GL-23 (M785).
+- **Push (M787):** `278f000..6898279` en
+  `growth-log-publico/feature/entrega-final-pp`, sin force, con la cuenta
+  `pablo-wpify`.
+- **CI remoto, según informó Pablo (M789):**
+  [48161293091](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48161293091),
+  en `success`. `scan_ruby`, `scan_js` y `lint` en success, y `test` en
+  success con 746 ejemplos y 0 fallos.
+- **Pendiente:** el despliegue, si Pablo lo decide (4.2), y el archivo
+  (4.3).
+
+### Cierre sin despliegue y archivo (08/12/2026, tareas 4.2 y 4.3, M790)
+
+- **Decisión de Pablo:** GL-23 no se despliega para esta entrega, porque
+  no es un requisito para presentarla. La tarea 4.2 se cierra como
+  decisión de alcance, no como un despliegue realizado.
+- **Estado:** implementado, publicado en `6898279` y con el CI remoto en
+  verde
+  ([48161293091](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48161293091)),
+  pero **no desplegado en producción**.
+- **Archivo (4.3):** el cuerpo de «Ficha con datos mínimos» bajó de 510 a
+  497 caracteres al pasar la referencia «(1.18, T4.2)» al escenario de
+  PT-12, sin cambiar la regla. `openspec archive gl-23-otros-lideres-ficha
+  -y` aplicó los dos requisitos modificados a `people-browsing` y
+  `entry-sharing`, y `openspec validate --all --strict` dio 24 de 24.

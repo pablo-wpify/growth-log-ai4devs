@@ -1,7 +1,10 @@
 # Proposal
 
 > **Implementado y verificado en local, sin commit (08/12/2026).** Pedido
-> por Pablo; P-88 a P-91 aprobadas y conformidad visual registrada (M781). Fuente: `docs/tickets/GL-23-otros-lideres-ficha.md`.
+> por Pablo; P-88 a P-91 aprobadas y conformidad visual registrada (M781).
+> Publicado en `6898279`, con el CI remoto en verde según Pablo (4.1); no
+> desplegado en producción por decisión de Pablo (4.2) y archivado (4.3,
+> M790). Fuente: `docs/tickets/GL-23-otros-lideres-ficha.md`.
 
 ## Why
 

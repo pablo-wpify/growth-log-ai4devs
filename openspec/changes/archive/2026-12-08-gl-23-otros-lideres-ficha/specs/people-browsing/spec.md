@@ -6,7 +6,7 @@ equipo, o la indicación de que falta uno, y un enlace de vuelta a
 «Personas». Además SHALL ofrecer «Captura rápida» y el resumen y la
 cronología de las entradas visibles para la cuenta, según
 `feedback-summary`. SHALL mostrar los nombres de los demás líderes
-activos asignados a la persona (1.18, T4.2). MUST NOT mostrar sus datos de
+activos asignados a la persona. MUST NOT mostrar sus datos de
 contacto, entradas de otras cuentas sin compartición vigente ni datos que
 ningún criterio vigente pida.
 
@@ -20,7 +20,7 @@ ningún criterio vigente pida.
 
 #### Scenario: Otros líderes de la persona
 - **WHEN** dos líderes activos tienen una asignación activa con la misma persona y uno abre su ficha
-- **THEN** ve «Otros líderes:» con el nombre del otro, sin su correo ni sus entradas privadas (PT-12)
+- **THEN** ve «Otros líderes:» con el nombre del otro, sin su correo ni sus entradas privadas (1.18, T4.2, PT-12)
 
 #### Scenario: Quiénes se nombran
 - **WHEN** la persona tiene además una cuenta invitada, una desactivada y un líder con la asignación terminada

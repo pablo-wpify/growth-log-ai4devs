@@ -3,12 +3,16 @@
 > Ticket de la entrega final de Growth Log. GL-23 es el siguiente ID libre
 > después de GL-22: no aparece en el repositorio, los cambios de OpenSpec,
 > las ramas ni el historial. Cambio de OpenSpec:
-> [`gl-23-otros-lideres-ficha`](../../openspec/changes/gl-23-otros-lideres-ficha/proposal.md).
-> **Estado (08/12/2026): implementado y verificado en local, sin commit.**
+> [`gl-23-otros-lideres-ficha`](../../openspec/changes/archive/2026-12-08-gl-23-otros-lideres-ficha/proposal.md),
+> archivado (M790).
+> **Estado (08/12/2026): publicado en `6898279`, con el CI remoto en verde
+> según Pablo ([48161293091](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48161293091), 746 ejemplos y 0 fallos; tarea 4.1).**
 > Pedido por Pablo («Implementemos I4 / T4.2 de Anexo G»), con
 > documentación SDD e implementación en el mismo paso, como GL-21. Pablo
 > aprobó P-88 a P-91 y dio su conformidad visual sobre la captura real de
-> la ficha (M781). Faltan commit, push, CI remoto y archivo.
+> la ficha (M781). **No está desplegado en producción:** Pablo decidió no
+> desplegarlo para esta entrega, porque no es un requisito para
+> presentarla (M790). El cambio está archivado.
 
 ## Problema
 
