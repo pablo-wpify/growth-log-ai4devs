@@ -407,6 +407,11 @@ Detalle y decisiones (P-27 a P-31) en el
   - Instala las gemas, compila los assets y migra.
   - Invoca la tarea solo si el panel tiene `GROWTH_LOG_DEMO_INSTANCE`.
   - Si un paso falla, falla el build.
+- **Con cuentas reales (GL-22, 08/12/2026):** cuando la base tiene cuentas
+  fuera del conjunto demo, la tarea se niega y el build falla, sin crear
+  ni modificar registros. Así falló el primer deploy de `a721699`, según
+  Pablo. Pablo quitó `GROWTH_LOG_DEMO_INSTANCE` de Render, y desde
+  entonces el build solo migra.
 - **En local**, la tarea y el script se comprueban solo con las pruebas
   (`bundle exec rspec`); no hace falta ejecutarlos a mano.
 

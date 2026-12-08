@@ -90,7 +90,8 @@ habilitación como paso aparte. El 08/12/2026 Pablo autorizó pasarlo a
 pensaba antes de activar, pero en producción no se puede enviar con
 `delivery_ready` en `false`. Queda como la primera verificación después de
 desplegar la activación, y sigue pendiente hasta que se haga y se registre
-su evidencia.
+su evidencia. Se hizo después del despliegue (ver «Despliegue y prueba en
+producción»).
 
 ### D5. Obtención de las credenciales
 
@@ -239,7 +240,8 @@ proxy de Render antes del despliegue.
   de la URL (D6) se acepta en lugar del token en la consulta y alcanza
   como su cumplimiento (tarea 3.8).~~ Resuelta para GL-22 en M728 (D7):
   se acepta como alternativa, sin inspeccionar los logs.
-- Si la demo de Render cuenta como «producción» a efectos de P-71.
+- Si la demo de Render cuenta como «producción» a efectos de P-71. Sigue
+  abierta al archivar; se sigue en el plan de la entrega final.
 - ~~Si `growth_log:correo:estado` también terminó en código 0 en local con
   los valores de Render (tareas 3.2 y 3.3).~~ Resuelta en M746: según
   Pablo, código 0, con todas las variables presentes y ninguna faltante,
@@ -475,3 +477,111 @@ Con autorización de Pablo (tareas 1.5 y 3.1):
     `Origin: null` no acepta.
 - **Pendiente:** stage, commit, push, CI remoto y despliegue, cada uno con
   autorización. La invitación ya enviada sigue vigente si no venció.
+
+### Despliegue y prueba en producción (08/12/2026, informado por Pablo)
+
+Lo que sigue lo informó Pablo; el asistente no vio Render, el correo ni la
+base de producción. No se registran el código de invitación, contraseñas,
+el destinatario ni otros secretos.
+
+- **CI remoto de `a721699`:**
+  [48105451193](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48105451193),
+  en `success`, con `scan_ruby`, `scan_js`, `lint` y `test` en success y
+  741 ejemplos, 0 fallos (consultado por el asistente).
+- **Primer deploy de `a721699`, fallido:** falló en `bin/render-build.sh`.
+  La tarea demo (GL-10) encontró dos cuentas fuera del conjunto demo y se
+  negó, sin crear ni modificar registros. Es la guarda de `DemoData`, que
+  se niega si la base tiene registros que no son de la demo.
+- **Variable quitada:** Pablo quitó `GROWTH_LOG_DEMO_INSTANCE` de Render.
+  Sin ella, `bin/render-build.sh` solo migra y no invoca la tarea demo.
+- **Deploy siguiente:** terminó con éxito.
+- **Prueba en producción (3.5 y 4.2):** la persona invitada ingresó el
+  código, eligió contraseña, activó la cuenta e inició sesión en Personas,
+  que mostró que todavía no tenía personas asignadas. La invitación quedó
+  consumida.
+- **Qué confirma:** el envío por la API de Gmail y la aceptación con
+  código manual en producción, incluido el arreglo del origen nulo.
+- **Qué no confirma:** `growth_log:correo:estado` y
+  `growth_log:correo:oauth` no se ejecutaron desde Render, porque el plan
+  no tiene Shell; solo en local (M744). Tampoco que el valor completo de
+  `GROWTH_LOG_INVITATION_DOMAINS` en Render sea `wpify.app,lidr.co`. Las
+  tareas 3.2 y 3.3 siguen abiertas.
+- **Desvíos:**
+  - el envío controlado se hizo después de desplegar la activación (D4);
+  - el primer intento de aceptar falló con un 422, corregido en
+    `a721699`;
+  - el primer deploy de `a721699` falló por la tarea demo.
+- **Pendiente:**
+  - 3.2 y 3.3, que exigen comprobaciones desde el servicio;
+  - el archivo del cambio (4.3), con su autorización;
+  - el registro de estos pedidos en `docs/prompts/GL-22/`.
+
+### Cierre sin Shell de Render (M771, 08/12/2026)
+
+Decisión de Pablo para cerrar GL-22 sin pagar Shell de Render:
+
+- **Probado en producción:** el envío y la activación de punta a punta,
+  con una invitación a una cuenta de `wpify.app` (3.5 y 4.2).
+- **Informado por Pablo, sin comprobación desde el servicio:**
+  `GROWTH_LOG_INVITATION_DOMAINS` guardada en Render con
+  `wpify.app,lidr.co`.
+- **No probado:**
+  - `lidr.co`: queda para que lo prueben los usuarios más adelante,
+    como seguimiento fuera de la prueba controlada;
+  - `growth_log:correo:estado` y `growth_log:correo:oauth` desde Render,
+    por falta de Shell. Solo se ejecutaron en local (M744).
+- **Tareas:** 3.2 y 3.3 se cierran por esta decisión, con el alcance
+  reducido escrito en cada una, como 3.4 con M728. No se declara que
+  ambos dominios ni esos comandos se probaron en producción.
+- **Archivo, sin bloqueo de honestidad:** ningún requisito del delta
+  exige probar los dos dominios ni ejecutar las tareas desde Render. La
+  regla de `openspec/config.yaml` que impide archivar se refiere a
+  criterios que solo se verifican en GitHub Actions, y el CI de
+  `a721699` está en verde. La limitación quedaría en estas tareas y este
+  diseño, y el seguimiento de `lidr.co` y la pregunta abierta sobre P-71,
+  en el plan de la entrega final.
+- **Archivo intentado y revertido (bloqueo técnico):** `openspec archive
+  gl-22-correo-produccion -y` aplicó el delta a
+  `openspec/specs/account-invitations/spec.md` (5 requisitos agregados y 4
+  modificados), pero después `openspec validate --all --strict` dio 23 de
+  24, con la spec principal rechazada. Tres requisitos MODIFIED del delta
+  superan los 500 caracteres:
+  - «Enlace de un solo uso y con vencimiento»: 514;
+  - «Aceptar la invitación»: 742;
+  - «Enlace inválido sin revelar la causa»: 632.
+
+  La validación del cambio no lo detectaba. Corregirlo exige reescribir
+  el texto de esos requisitos y pasar detalle a escenarios, sin cambiar
+  su significado, y eso no estaba autorizado. El archivo se revirtió: el
+  cambio volvió a `openspec/changes/gl-22-correo-produccion/` y la spec
+  principal, a su versión de `a721699`; `openspec validate --all
+  --strict` volvió a 25 de 25. La tarea 4.3 sigue abierta.
+- **Propuesta para desbloquear, sujeta a la aprobación de Pablo:** en el
+  delta, dividir esos tres requisitos o pasar sus detalles a escenarios,
+  sin cambiar su significado, hasta quedar debajo de 500 caracteres. Luego
+  repetir el archivo y la validación estricta.
+
+### Archivo (M772, 08/12/2026)
+
+- **Requisitos acortados en el delta, con aprobación de Pablo:** cada
+  cuerpo queda por debajo de 500 caracteres y el detalle pasa a
+  escenarios, sin cambiar el significado:
+  - «Enlace de un solo uso y con vencimiento», de 514 a 413 caracteres,
+    con el escenario nuevo «Código en grupos»;
+  - «Aceptar la invitación», de 742 a 445 caracteres. El GET que no busca,
+    no acepta y no consume, y el reenvío del código por POST, pasan a los
+    escenarios «Página genérica» y «Código vigente»;
+  - «Enlace inválido sin revelar la causa», de 632 a 465 caracteres. La
+    lista de causas se completa en «Enlaces inválidos», con el código
+    reemplazado. Se suman los escenarios «Configuración de dominios
+    inválida», «Límite por dirección IP» y «Código fuera de la URL», y el
+    filtro de Rails pasa a «Token fuera de los logs». El rechazo de un
+    origen nulo o ajeno pasa al cuerpo.
+- **Validación y archivo:** `openspec validate --all --strict` dio 25 de
+  25. `openspec archive gl-22-correo-produccion -y` aplicó 5 requisitos
+  agregados y 4 modificados a la spec principal. Después, 24 de 24 y
+  `git diff --check` en código 0.
+- **Siguen vigentes:** las limitaciones de «Cierre sin Shell de Render».
+  `lidr.co` no se probó, y las tareas de correo no se ejecutaron desde
+  Render. El seguimiento de `lidr.co` y la pregunta sobre P-71 quedan en
+  el plan de la entrega final.

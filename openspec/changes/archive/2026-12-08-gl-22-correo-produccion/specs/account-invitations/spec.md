@@ -81,16 +81,19 @@ P-70 no cambia fuera de este cambio.
 
 ### Requirement: Enlace de un solo uso y con vencimiento
 Cada invitación SHALL tener un código aleatorio de un solo uso, de no menos
-de 256 bits, del que la base guarda solo un resumen, nunca el código. El
-código SHALL vencer a las 72 horas de emitirse y MUST dejar de servir al
-vencer, al usarse o al reenviarse, también ante dos usos simultáneos. Una
-cuenta MUST tener como máximo una invitación vigente, y reenviar SHALL
-crear un código nuevo. El código SHALL poder escribirse a mano: se muestra
-en grupos y se acepta con o sin separadores y sin distinguir mayúsculas.
+de 256 bits, del que la base guarda solo un resumen. El código SHALL vencer
+a las 72 horas de emitirse y MUST dejar de servir al vencer, al usarse o al
+reenviarse, también ante dos usos simultáneos. Una cuenta MUST tener como
+máximo una invitación vigente, y reenviar SHALL crear un código nuevo. El
+código SHALL poder escribirse a mano.
 
 #### Scenario: Token fuera de la base
 - **WHEN** se crea una invitación
 - **THEN** ninguna columna de la base contiene el código
+
+#### Scenario: Código en grupos
+- **WHEN** se muestra el código de una invitación
+- **THEN** aparece separado en grupos para escribirlo a mano
 
 #### Scenario: Código escrito a mano
 - **WHEN** se escribe un código vigente con guiones, espacios o en mayúsculas
@@ -109,25 +112,21 @@ en grupos y se acepta con o sin separadores y sin distinguir mayúsculas.
 - **THEN** el código anterior deja de servir y el nuevo es el único vigente
 
 ### Requirement: Aceptar la invitación
-La página de aceptación SHALL ser genérica: GET MUST mostrar solo el
-formulario del código, sin buscar, aceptar ni consumir invitaciones, aunque
-la consulta traiga un código. El código SHALL enviarse solo en el cuerpo de
-un POST. Con un código vigente y sin sesión, la página SHALL mostrar el
-nombre y el correo de la cuenta y el formulario de contraseña, sin usar la
-invitación; ese formulario SHALL reenviar el código por POST para
-establecer la contraseña según la política. Al aceptar, la cuenta SHALL
-quedar activa, la invitación usada, y SHALL volverse al inicio de sesión
-sin crear una sesión. La aceptación MUST actuar solo sobre la cuenta
-invitada y MUST NOT cambiar el correo. Ninguna administradora MUST ver ni
-fijar la contraseña.
+La página de aceptación SHALL ser genérica, y el código SHALL enviarse solo
+en el cuerpo de un POST. Verificar un código vigente MUST NOT usar la
+invitación. Establecer una contraseña válida según la política SHALL
+activar la cuenta, usar la invitación y volver al inicio de sesión sin
+crear una sesión. La aceptación MUST actuar solo sobre la cuenta invitada
+y MUST NOT cambiar el correo. Ninguna administradora MUST ver ni fijar la
+contraseña.
 
 #### Scenario: Página genérica
 - **WHEN** se abre la página de aceptación por GET, con o sin un código vigente en la consulta
-- **THEN** se ve solo el formulario del código, sin datos de ninguna cuenta, y la invitación no cambia
+- **THEN** se ve solo el formulario del código, sin datos de ninguna cuenta; no se busca, acepta ni consume ninguna invitación
 
 #### Scenario: Código vigente
 - **WHEN** se envía por POST un código vigente sin sesión
-- **THEN** se ven el nombre y el correo de la cuenta y el formulario de contraseña, y la invitación sigue vigente
+- **THEN** se ven el nombre y el correo de la cuenta y el formulario de contraseña, que reenvía el código por POST en el cuerpo, y la invitación sigue vigente
 
 #### Scenario: Aceptación con contraseña válida
 - **WHEN** quien recibió el código vigente establece una contraseña de 15 caracteres o más
@@ -142,19 +141,25 @@ fijar la contraseña.
 - **THEN** se le pide cerrar la sesión, no se ofrece el formulario, la sesión no cambia y la invitación sigue vigente
 
 ### Requirement: Enlace inválido sin revelar la causa
-Un código inexistente, usado, vencido, reemplazado o revocado, de un
-dominio retirado o enviado con la configuración inválida SHALL responder
-404 con el mismo mensaje, al verificarlo y al activar, sin nombrar la
-cuenta ni la causa. Los intentos SHALL limitarse por dirección IP. El
-código MUST NOT viajar en la ruta, la consulta, el fragmento ni una
-redirección, y MUST NOT aparecer en los logs de la aplicación ni en los
-mensajes de error: el filtro de parámetros de Rails SHALL ocultarlo. Las
-páginas de aceptación SHALL enviar `Referrer-Policy: same-origin` y
-`Cache-Control: no-store`, y sus POST SHALL exigir token CSRF válido.
+Todo código inválido SHALL responder 404 con el mismo mensaje, al
+verificarlo y al activar, sin nombrar la cuenta ni la causa, y los
+intentos SHALL limitarse por dirección IP. El código MUST NOT viajar en
+ninguna URL ni redirección, ni aparecer en los logs o los mensajes de
+error. Las páginas de aceptación SHALL enviar `Referrer-Policy:
+same-origin` y `Cache-Control: no-store`, y sus POST SHALL exigir un token
+CSRF válido y MUST rechazar un origen nulo o ajeno.
 
 #### Scenario: Enlaces inválidos
-- **WHEN** se envían un código inexistente, uno usado, uno vencido, uno revocado y uno vigente cuyo dominio salió de la configuración
+- **WHEN** se envían un código inexistente, uno usado, uno vencido, uno reemplazado, uno revocado y uno vigente cuyo dominio salió de la configuración
 - **THEN** las respuestas son 404 con el mismo mensaje y ninguna cuenta se activa
+
+#### Scenario: Configuración de dominios inválida
+- **WHEN** se envía un código vigente con la configuración de dominios inválida
+- **THEN** la respuesta es 404 con el mismo mensaje y ninguna cuenta se activa
+
+#### Scenario: Límite por dirección IP
+- **WHEN** una dirección IP supera el límite de intentos en la aceptación
+- **THEN** los pedidos siguientes se rechazan durante la ventana del límite
 
 #### Scenario: Encabezados de la aceptación
 - **WHEN** se abre la página de aceptación o se envía un código
@@ -168,9 +173,13 @@ páginas de aceptación SHALL enviar `Referrer-Policy: same-origin` y
 - **WHEN** se envía un código sin token CSRF, o con token válido y `Origin: null` o el de otro sitio
 - **THEN** la respuesta es 422 antes de la acción, sin mostrar la cuenta ni cambiar la invitación
 
+#### Scenario: Código fuera de la URL
+- **WHEN** se verifica o se acepta un código
+- **THEN** ninguna ruta, consulta, fragmento ni redirección lo contiene
+
 #### Scenario: Token fuera de los logs
 - **WHEN** se envía un código por POST
-- **THEN** el log de la petición muestra el parámetro filtrado y no su valor
+- **THEN** el filtro de parámetros de Rails lo oculta: el log de la petición y los mensajes de error muestran el parámetro filtrado y no su valor
 
 #### Scenario: Redirección sin código
 - **WHEN** se acepta una invitación

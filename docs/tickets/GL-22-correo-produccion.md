@@ -5,13 +5,29 @@
 > las ramas ni el historial. Figura en la fila 10 del
 > [plan de la entrega final](../plan-entrega-final.md) (tarea 0.5, M724).
 > Cambio de OpenSpec:
-> [`gl-22-correo-produccion`](../../openspec/changes/gl-22-correo-produccion/proposal.md).
-> **Estado (08/12/2026): versión OAuth y aceptación con código manual
-> publicadas en `d1206a4`** (CI remoto en verde, 734 ejemplos y 0 fallos).
-> Pedido por Pablo para la entrega del 09/12. **Activación del envío
-> (`delivery_ready` en `true` en producción) preparada en local, sin
-> commit**, con autorización de Pablo; el envío controlado sigue
-> pendiente.
+> [`gl-22-correo-produccion`](../../openspec/changes/archive/2026-12-08-gl-22-correo-produccion/proposal.md), archivado.
+> **Estado (08/12/2026): envío habilitado y desplegado en producción.**
+> La versión OAuth y la aceptación con código manual se publicaron en
+> `d1206a4`, y la activación (`delivery_ready` en `true`) en `d7a0590`.
+> El arreglo del 422 por `Origin: null` al aceptar se publicó en
+> `a721699` (CI remoto en verde, 741 ejemplos y 0 fallos). Según Pablo,
+> el primer deploy de `a721699` falló por la tarea demo; tras quitar
+> `GROWTH_LOG_DEMO_INSTANCE`, el siguiente terminó con éxito, y una
+> persona invitada activó su cuenta e inició sesión.
+> **Cierre sin Shell (M771):** Pablo dio por satisfechas las tareas 3.2 y
+> 3.3 con alcance reducido.
+> - El envío y la activación se probaron de punta a punta en producción
+>   con una invitación a `wpify.app`.
+> - La configuración `wpify.app,lidr.co` está guardada en Render, según
+>   Pablo.
+> - **`lidr.co` no se probó:** queda como seguimiento, para que lo
+>   prueben los usuarios.
+> - `growth_log:correo:estado` y `growth_log:correo:oauth` no se
+>   ejecutaron desde Render.
+>
+> **Archivado (M772):** tres requisitos del delta se acortaron, con el
+> detalle pasado a escenarios y el mismo significado, y el cambio se
+> archivó con la spec principal actualizada.
 
 ## Problema
 

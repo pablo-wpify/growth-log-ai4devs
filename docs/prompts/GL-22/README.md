@@ -38,6 +38,26 @@
 | M747 | 2026-12-08 11:51:39 | actualización de tareas y registro del diseño | [Resultado local de growth_log:correo:estado en el diseño y las tareas](M747-2026-12-08-estado-local-en-diseno-y-tareas.md) |
 | M748 | 2026-12-08 11:59:50 | registro de prompts | [Registro de M746 y M747 (GL-22)](M748-2026-12-08-registro-m746-m747.md) |
 | M749 | 2026-12-08 12:16:53 | stage (detenido) | [Stage del candidato de activación de GL-22 (detenido)](M749-2026-12-08-stage-detenido.md) |
+| M750 | 2026-12-08 12:22:13 | stage | [Stage de las 26 rutas del candidato de activación (GL-22)](M750-2026-12-08-stage-26-rutas.md) |
+| M751 | 2026-12-08 12:23:58 | registro de prompts y stage | [Registro de M748 y M749 (GL-22)](M751-2026-12-08-registro-m748-m749.md) |
+| M752 | 2026-12-08 12:33:30 | commit local (detenido) | [Commit local de activación de GL-22 (detenido)](M752-2026-12-08-commit-detenido.md) |
+| M753 | 2026-12-08 12:34:31 | commit local | [Commit local de activación de GL-22](M753-2026-12-08-commit-d7a0590.md) |
+| M754 | 2026-12-08 12:37:59 | push y consulta de solo lectura | [Publicación de d7a0590 y consulta de su CI](M754-2026-12-08-push-d7a0590.md) |
+| M755 | 2026-12-08 12:40:00 | consulta de solo lectura | [Resultado del CI de d7a0590](M755-2026-12-08-ci-d7a0590.md) |
+| M756 | 2026-12-08 13:07:00 | investigación de solo lectura | [Acceso de administrador en producción sin Shell](M756-2026-12-08-acceso-administrador.md) |
+| M757 | 2026-12-08 13:11:03 | preparación de un procedimiento local | [Pasos para crear el administrador desde la máquina local](M757-2026-12-08-script-crear-administrador.md) |
+| M758 | 2026-12-08 13:15:33 | copia de un archivo local | [Copia del script en Descargas](M758-2026-12-08-script-en-descargas.md) |
+| M759 | 2026-12-08 13:23:41 | corrección de un script local | [Corrección del script de creación del administrador](M759-2026-12-08-correccion-script.md) |
+| M761 | 2026-12-08 16:08:03 | corrección e implementación local | [Corrección del 422 al aceptar invitaciones (origen nulo)](M761-2026-12-08-origen-nulo-aceptacion.md) |
+| M762 | 2026-12-08 16:19:40 | stage y commit local (detenido) | [Stage y commit del arreglo del origen nulo (detenido)](M762-2026-12-08-commit-arreglo-detenido.md) |
+| M763 | 2026-12-08 16:21:27 | corrección puntual y commit local | [Commit local del arreglo del origen nulo](M763-2026-12-08-commit-a721699.md) |
+| M764 | 2026-12-08 16:23:49 | push y consulta de solo lectura | [Publicación de a721699 y consulta de su CI](M764-2026-12-08-push-a721699.md) |
+| M766 | 2026-12-08 16:29:20 | consulta de solo lectura | [Resultado del CI de a721699](M766-2026-12-08-ci-a721699.md) |
+| M767 | 2026-12-08 16:47:26 | actualización documental | [Cierre de la documentación con el deploy y la prueba en producción](M767-2026-12-08-cierre-documentacion.md) |
+| M768 | 2026-12-08 17:41:11 | registro de prompts | [Registro de M750 a M767 (GL-22)](M768-2026-12-08-registro-m750-a-m767.md) |
+| M769 | 2026-12-08 18:21:43 | stage | [Stage documental de GL-22](M769-2026-12-08-stage-documental.md) |
+| M771 | 2026-12-08 18:33:57 | registro de una decisión, actualización documental y archivo (intentado y revertido) | [Cierre de GL-22 sin Shell de Render](M771-2026-12-08-cierre-sin-shell.md) |
+| M772 | 2026-12-08 18:38:43 | ajuste del delta de OpenSpec y archivo del cambio | [Requisitos acortados y archivo de GL-22](M772-2026-12-08-archivo-gl-22.md) |
 
 GL-22 prepara el envío de las invitaciones (T1.2 de GL-04) en producción
 para la entrega del 09/12. Su antecedente, sin registro
@@ -84,8 +104,41 @@ verificadas en el servicio. M746 y M747 se registraron en M748. M749
 pidió stagear el candidato y se detuvo sin cambios, porque hablaba de 15
 archivos modificados y la lista y el árbol tenían 14; M750 stageó las 26
 rutas (14 modificadas y 12 registros nuevos). M748 y M749 se registraron
-en M751; M750 y M751 no se registran en ese paso. La dirección del remitente se omite en M717 y M719,
-y la del destinatario del envío controlado, en M746. El candidato con
-`delivery_ready` en `true` sigue solo en el árbol local, sin commit ni
-deploy; el correo de prueba no se envió, y `d1206a4`, el commit
-publicado, tiene `delivery_ready` en `false`.
+en M751. M752 se detuvo porque esperaba el SHA del stage de M750 y,
+tras M751, el stage tenía 28 archivos con otro SHA; M753 creó el commit
+`d7a0590` (activación), M754 lo publicó y M755 leyó su CI, en verde con
+734 ejemplos. M756 investigó cómo obtener un administrador en producción
+sin Shell, M757 preparó un script para crearlo desde la máquina de Pablo
+contra la base externa, M758 lo copió a Descargas y M759 lo corrigió;
+M760 («si»), sin registro propio, confirmó reemplazar la copia. La
+continuación automática de la sesión no es un mensaje de Pablo y no se
+numera. M761 corrigió el 422 al aceptar invitaciones (`Origin: null` por
+`Referrer-Policy: no-referrer`, que pasó a `same-origin`), con `bin/ci`
+en código 0 y 741 ejemplos; M762 se detuvo antes del commit por una
+línea en blanco final, y M763 la quitó y creó `a721699`. M764 lo publicó
+y encontró el CI en ejecución; M765, sin registro propio, es un reenvío
+idéntico de M764 que se detuvo sin publicar, y M766 leyó el CI, en verde
+con 741 ejemplos. M767 cerró la documentación con lo informado por Pablo:
+el primer deploy de `a721699` falló por la tarea demo, se quitó
+`GROWTH_LOG_DEMO_INSTANCE`, el deploy siguiente terminó con éxito y una
+persona invitada activó su cuenta (tareas 3.5, 3.6, 4.1 y 4.2; 3.2, 3.3
+y 4.3 siguen abiertas). M750 a M759, M761 a M764, M766 y M767 se
+registraron en M768, que no se registra en ese paso. M769 stageó esa
+documentación (23 rutas), y M770, una copia pegada del informe del
+asistente, sin pedido, no tiene registro propio. En M771 Pablo decidió cerrar GL-22 sin pagar Shell de
+Render. 3.2 y 3.3 se cerraron con alcance reducido: el envío y la
+activación se probaron solo con `wpify.app`, `lidr.co` queda en
+seguimiento y las tareas de correo no se ejecutaron desde Render. El
+archivo se intentó y se revirtió en ese paso, porque tres requisitos del
+delta superaban los 500 caracteres en la spec principal. M771 se registró
+en el mismo paso, a pedido, y su registro conserva ese estado. M772
+acortó esos requisitos, con el detalle pasado a escenarios sin cambiar su
+significado, y archivó GL-22 con éxito en
+`openspec/changes/archive/2026-12-08-gl-22-correo-produccion/`, con la
+validación estricta en 24 de 24 (tarea 4.3). M768, M769 y M772 se
+registraron en M773, que también actualizó el Purpose de
+`account-invitations` (enlace genérico y código manual de un solo uso,
+como GL-21 hizo en M711) y no se registra en ese paso. La dirección del
+remitente se omite en M717 y M719; la del destinatario del envío
+controlado, en M746, y la dirección reservada para la invitación de
+prueba, en M756 y M757.
