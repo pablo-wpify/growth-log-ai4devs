@@ -18,6 +18,8 @@
 | M788 | 2026-12-08 21:13:12 | consulta de solo lectura | [CI de 6898279](M788-2026-12-08-ci-6898279.md) |
 | M789 | 2026-12-08 21:15:34 | registro de la publicación y registro de prompts | [Registro de la tarea 4.1 de GL-23 y de los pedidos desde M774](M789-2026-12-08-registro-4-1.md) |
 | M790 | 2026-12-08 21:23:03 | registro de una decisión, archivo del cambio y registro de prompts | [Cierre de GL-23 sin despliegue y archivo](M790-2026-12-08-cierre-sin-despliegue.md) |
+| M791 | 2026-12-08 21:29:30 | stage parcial, commit, push y consulta de solo lectura | [Cierre documental de GL-23: commit y publicación](M791-2026-12-08-publicacion-d695c3f.md) |
+| M792 | 2026-12-08 21:34:22 | consulta de solo lectura | [CI de d695c3f](M792-2026-12-08-ci-d695c3f.md) |
 
 GL-23 implementa T4.2 del Anexo G: la ficha del líder nombra a los demás
 líderes activos asignados a la persona (1.18, PT-12), y reemplaza la
@@ -42,4 +44,7 @@ es un requisito para presentarla: está publicado y con el CI en verde,
 pero no desplegado en producción (4.2, cerrada como decisión de alcance).
 El cambio se archivó en
 `openspec/changes/archive/2026-12-08-gl-23-otros-lideres-ficha/` (4.3).
-M790 se registró en el mismo paso, a pedido.
+M790 se registró en el mismo paso, a pedido. M791 publicó el cierre
+documental en `d695c3f` (`6898279..d695c3f`), y M792 encontró su CI en
+`success`, con 746 ejemplos y 0 fallos. M791 y M792 se registraron en
+M793, que no se registra en ese paso.

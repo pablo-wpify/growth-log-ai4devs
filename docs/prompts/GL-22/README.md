@@ -59,6 +59,9 @@
 | M771 | 2026-12-08 18:33:57 | registro de una decisión, actualización documental y archivo (intentado y revertido) | [Cierre de GL-22 sin Shell de Render](M771-2026-12-08-cierre-sin-shell.md) |
 | M772 | 2026-12-08 18:38:43 | ajuste del delta de OpenSpec y archivo del cambio | [Requisitos acortados y archivo de GL-22](M772-2026-12-08-archivo-gl-22.md) |
 | M773 | 2026-12-08 18:41:46 | registro de prompts, ajuste del Purpose de la spec principal y stage | [Cierre documental final de GL-22](M773-2026-12-08-cierre-documental-final.md) |
+| M774 | 2026-12-08 18:43:58 | commit local | [Commit local del cierre documental de GL-22](M774-2026-12-08-commit-f6577d7.md) |
+| M775 | 2026-12-08 18:45:33 | registro de prompts, commit, push y consulta de solo lectura | [Registro de M773 y publicación documental de GL-22](M775-2026-12-08-publicacion-278f000.md) |
+| M776 | 2026-12-08 18:48:11 | consulta de solo lectura | [Estado del CI de 278f000](M776-2026-12-08-ci-278f000.md) |
 
 GL-22 prepara el envío de las invitaciones (T1.2 de GL-04) en producción
 para la entrega del 09/12. Su antecedente, sin registro
@@ -140,7 +143,12 @@ validación estricta en 24 de 24 (tarea 4.3). M768, M769 y M772 se
 registraron en M773, que también actualizó el Purpose de
 `account-invitations` (enlace genérico y código manual de un solo uso,
 como GL-21 hizo en M711). M774 creó el commit documental `f6577d7`, y
-M773 se registró en M775; M774 y M775 no se registran en ese paso. La dirección del
+M773 se registró en M775, que lo publicó con su commit `278f000`
+junto con `f6577d7` (push `a721699..278f000`). M776 encontró el CI de
+`278f000` en ejecución. M777, sin registro propio, repitió el pedido con
+una copia pegada del informe del asistente, y en esa consulta el CI
+terminó en `success`, con 741 ejemplos y 0 fallos. M774 a M776 se
+registraron en M789. La dirección del
 remitente se omite en M717 y M719; la del destinatario del envío
 controlado, en M746, y la dirección reservada para la invitación de
 prueba, en M756 y M757.
