@@ -1,7 +1,12 @@
-<%# Navegación interna de la administración (T1.3 de GL-04; P-56): «Personas · Cuentas», con la sección abierta marcada. %>
+<%# Navegación interna de la administración (T1.3 de GL-04; P-56): «Personas · Cuentas», con la sección abierta marcada. GL-28 (P-103) suma «Comparticiones». %>
 <%# Los errores de asignación se muestran en la ficha desde AssignmentsController. %>
-<% people_section = %w[ people assignments ].include?(controller_name) %>
+<% section = case controller_name
+             when "people", "assignments" then "people"
+             when "shares" then "shares"
+             else "accounts"
+             end %>
 <nav aria-label="Administración" class="section-nav">
-  <%= link_to "Personas", administration_people_path, "aria-current": (people_section ? "page" : nil) %>
-  <%= link_to "Cuentas", administration_accounts_path, "aria-current": (people_section ? nil : "page") %>
+  <%= link_to "Personas", administration_people_path, "aria-current": (section == "people" ? "page" : nil) %>
+  <%= link_to "Cuentas", administration_accounts_path, "aria-current": (section == "accounts" ? "page" : nil) %>
+  <%= link_to "Comparticiones", administration_shares_path, "aria-current": (section == "shares" ? "page" : nil) %>
 </nav>

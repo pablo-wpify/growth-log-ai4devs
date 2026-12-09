@@ -57,6 +57,10 @@ Rails.application.routes.draw do
     # las de T1.3, sin PUT.
     patch "personas/:id/baja", to: "people#deactivate", as: :deactivate_person
     patch "personas/:id/reactivar", to: "people#reactivate", as: :reactivate_person
+    # GL-28 (I8, T8.1; P-103 y P-105): comparticiones vigentes y su
+    # revocación administrativa con motivo, separada de la del autor.
+    get "comparticiones", to: "shares#index", as: :shares
+    patch "comparticiones/:id/revocar", to: "shares#revoke", as: :revoke_share
   end
 
   # T1.2 de GL-04 (P-72): aceptación pública de una invitación. GL-22: el

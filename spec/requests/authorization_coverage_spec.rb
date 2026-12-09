@@ -248,6 +248,38 @@ RSpec.describe "Cobertura de autorización con sesión", type: :request do
         spec.expect(spec.second_leader.reload).not_to spec.be_admin
       end
     },
+    # GL-28 (I8, T8.1): consulta y revocación administrativa de
+    # comparticiones. El líder sin permisos recibe 404 sin ver la compartición
+    # y la compartición no cambia.
+    [ "GET", "/administracion/comparticiones" ] => {
+      request: ->(spec) do
+        spec.coverage_share
+        spec.get "/administracion/comparticiones"
+      end,
+      authorized_actor: ADMIN,
+      authorized: ->(spec) do
+        spec.expect(spec.response).to spec.have_http_status(:ok)
+        spec.expect(spec.response.body).to spec.include("Lara Líder")
+      end,
+      unauthorized: ->(spec) do
+        ADMIN_DENIED.call(spec)
+        spec.expect(spec.response.body).not_to spec.include("Lara Líder")
+      end
+    },
+    [ "PATCH", "/administracion/comparticiones/:id/revocar" ] => {
+      request: ->(spec) do
+        spec.patch "/administracion/comparticiones/#{spec.coverage_share.id}/revocar", params: { share: { revocation_reason: "Motivo de cobertura" } }
+      end,
+      authorized_actor: ADMIN,
+      authorized: ->(spec) do
+        spec.expect(spec.response).to spec.redirect_to("/administracion/comparticiones")
+        spec.expect(spec.coverage_share.reload.revocation_reason).to spec.eq("Motivo de cobertura")
+      end,
+      unauthorized: ->(spec) do
+        ADMIN_DENIED.call(spec)
+        spec.expect(spec.coverage_share.reload.revoked_at).to spec.be_nil
+      end
+    },
     # Administración de personas y asignaciones (T1.3 de GL-04): el actor
     # autorizado es una administradora sin asignaciones; el actor sin
     # permisos recibe 404 sin cambios en personas ni asignaciones.
@@ -431,6 +463,16 @@ RSpec.describe "Cobertura de autorización con sesión", type: :request do
   # Una cuenta invitada por la administradora, para corregir y reenviar.
   def invited_target
     @invited_target ||= create_invited_account(invited_by: admin_actor, email_address: "previa@example.test", name: "Previa").first
+  end
+
+  # GL-28: una entrada lista de `leader` compartida con `second_leader`,
+  # para las rutas de la administración de comparticiones.
+  def coverage_share
+    @coverage_share ||= begin
+      ready = FeedbackEntry.create!(author: leader, person: person, occurred_on: Date.new(2026, 11, 12), context: "Contexto-compartido",
+                                    dimension: "teamwork", signal: "positive", status: "ready")
+      FeedbackEntryShare.create!(feedback_entry: ready, recipient: second_leader, assignment: assign(second_leader, person), shared_by: leader)
+    end
   end
 
   # Borrador completo de `leader` sobre Ada, para las rutas de entradas.

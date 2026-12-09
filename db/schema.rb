@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_06_170000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -77,6 +77,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_170000) do
     t.bigint "revoked_by_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.text "revocation_reason"
     t.index ["assignment_id"], name: "index_feedback_entry_shares_on_assignment_id"
     t.index ["feedback_entry_id", "assignment_id"], name: "index_feedback_entry_shares_one_open_per_assignment", unique: true, where: "(revoked_at IS NULL)"
     t.index ["feedback_entry_id"], name: "index_feedback_entry_shares_on_feedback_entry_id"
@@ -85,6 +86,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_170000) do
     t.index ["shared_by_id"], name: "index_feedback_entry_shares_on_shared_by_id"
     t.check_constraint "(revoked_at IS NULL) = (revoked_by_id IS NULL)", name: "feedback_entry_shares_revocation_complete"
     t.check_constraint "recipient_id <> shared_by_id", name: "feedback_entry_shares_recipient_not_author"
+    t.check_constraint "revocation_reason IS NULL OR revoked_at IS NOT NULL AND btrim(revocation_reason) <> ''::text", name: "feedback_entry_shares_revocation_reason_present"
   end
 
   create_table "invitation_domain_periods", force: :cascade do |t|

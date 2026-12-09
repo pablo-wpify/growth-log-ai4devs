@@ -1,7 +1,8 @@
 # Compartición de una entrada lista con otro líder (GL-19; D2, ADR-4, P-79,
 # P-80 y P-87). Ligada a la asignación activa del destinatario al compartir;
 # la lectura exige que esa asignación siga activa y la persona esté activa.
-# Revocar registra cuándo y quién, sin borrar la fila.
+# Revocar registra cuándo y quién, sin borrar la fila; la revocación
+# administrativa (GL-28, AM-3) registra además el motivo.
 class FeedbackEntryShare < ApplicationRecord
   belongs_to :feedback_entry
   belongs_to :recipient, class_name: "User"
@@ -22,11 +23,30 @@ class FeedbackEntryShare < ApplicationRecord
   # «Lista · compartida con N»: sin revocar y con la asignación ligada activa.
   scope :open_for_author, -> { unrevoked.joins(:assignment).merge(Assignment.active) }
 
+  # GL-28 (P-104): las vigentes de «Comparticiones» en la administración son
+  # las mismas que cuenta el autor, también con la persona inactiva. No une
+  # `feedback_entries`: el autor es quien compartió y la persona sale de la
+  # asignación del destinatario.
+  scope :open_for_administration, -> { open_for_author }
+
   # Revoca una sola vez: si ya estaba revocada, no cambia nada (como terminar
   # una asignación, P-60). Devuelve si la revocó.
   def revoke!(by:)
     now = Time.current
     self.class.unrevoked.where(id: id).update_all(revoked_at: now, revoked_by_id: by.id, updated_at: now) == 1
+  end
+
+  # Revocación administrativa (GL-28; AM-3, P-105): motivo obligatorio, sin
+  # espacios solos. Solo revoca una compartición vigente y nunca sobrescribe
+  # una revocación anterior. Devuelve :revoked, :reason_required o :not_open.
+  def revoke_by_administration(by:, reason:)
+    reason = reason.to_s.strip
+    return :reason_required if reason.empty?
+
+    now = Time.current
+    revoked = self.class.open_for_administration.where(id: id)
+                  .update_all(revoked_at: now, revoked_by_id: by.id, revocation_reason: reason, updated_at: now)
+    revoked == 1 ? :revoked : :not_open
   end
 
   private

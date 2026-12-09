@@ -105,6 +105,7 @@ RSpec.describe "Navegación con sesión", type: :request do
   # solo para administradoras activas. Desde T1.3 (tarea 1.5) lleva a la
   # administración de personas, y las vistas de administración muestran la
   # navegación interna «Personas · Cuentas», con la sección abierta marcada.
+  # GL-28 (P-103) suma «Comparticiones».
   describe "enlace «Administración»" do
     def internal_nav
       page.at_css("nav[aria-label='Administración']")
@@ -136,13 +137,14 @@ RSpec.describe "Navegación con sesión", type: :request do
         "/administracion/personas/#{ada.id}" => "Personas",
         "/administracion/personas/#{ada.id}/editar" => "Personas",
         "/administracion/cuentas" => "Cuentas",
-        "/administracion/cuentas/nueva" => "Cuentas"
+        "/administracion/cuentas/nueva" => "Cuentas",
+        "/administracion/comparticiones" => "Comparticiones"
       }.each do |path, section|
         get path
         expect(header.at_css("a[aria-current='page']")&.text&.strip).to eq("Administración"), "cabecera sin «Administración» actual en #{path}"
         links = internal_nav.css("a")
-        expect(links.map { |a| a.text.strip }).to eq(%w[ Personas Cuentas ]), "sin navegación interna en #{path}"
-        expect(links.map { |a| a["href"] }).to eq(%w[ /administracion/personas /administracion/cuentas ])
+        expect(links.map { |a| a.text.strip }).to eq(%w[ Personas Cuentas Comparticiones ]), "sin navegación interna en #{path}"
+        expect(links.map { |a| a["href"] }).to eq(%w[ /administracion/personas /administracion/cuentas /administracion/comparticiones ])
         expect(internal_nav.at_css("a[aria-current='page']").text.strip).to eq(section), "sección mal marcada en #{path}"
       end
     end

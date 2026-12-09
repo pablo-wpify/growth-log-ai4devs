@@ -11,5 +11,7 @@ Rails.application.config.filter_parameters += [
   :context, :evidence, :impact,
   # GL-22: el código de invitación viaja en el cuerpo de un POST. `:token`
   # no lo cubre por su nombre, así que se filtra explícitamente.
-  :invitation_code
+  :invitation_code,
+  # GL-28 (P-106): el motivo de una revocación administrativa.
+  :revocation_reason
 ]

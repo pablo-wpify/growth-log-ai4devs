@@ -26,6 +26,12 @@ module Administration
         policy_scope(Assignment, policy_scope_class: AdministrationPolicy::Scope)
       end
 
+      # GL-28 (I8): comparticiones por el mismo alcance de administración,
+      # sin FeedbackEntryPolicy ni el alcance de entradas.
+      def administered_shares
+        policy_scope(FeedbackEntryShare, policy_scope_class: AdministrationPolicy::Scope)
+      end
+
       # Ficha de administración de una persona (P-57), también con 422
       # cuando falla asignar (P-63). Nada de esto consulta feedback.
       def render_person_page(person, status: :ok, assignment_error: nil)

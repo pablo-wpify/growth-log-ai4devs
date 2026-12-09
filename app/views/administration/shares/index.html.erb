@@ -1,0 +1,49 @@
+<% content_for :title, "Comparticiones · Administración · Growth Log" %>
+<% content_for :main_class, "container-wide" %>
+
+<%# GL-28 (I8, T8.1; 1.13, AM-3; P-102 a P-108): comparticiones vigentes con los metadatos mínimos (persona, autor, destinatario y fecha y hora), sin correos ni nada de la entrada. Revocar pide un motivo y la confirmación del navegador; el motivo no se muestra nunca. %>
+<h1>Comparticiones</h1>
+<p class="privacy-note">Ves quién compartió una entrada, con quién, sobre qué persona y cuándo. El contenido de las entradas no se muestra. El motivo de una revocación queda registrado y no se muestra.</p>
+
+<% if @shares.any? %>
+  <ul class="account-list share-list">
+    <% @shares.each do |share| %>
+      <% author = share.shared_by.name %>
+      <% recipient = share.recipient.name %>
+      <% person = share.assignment.person.name %>
+      <% error = @reason_errors[share.id] %>
+      <% field_id = "share_#{share.id}_revocation_reason" %>
+      <li class="account-row share-row">
+        <p class="account-name"><%= person %></p>
+        <p class="account-meta">Compartida por <%= author %> con <%= recipient %> · <%= administration_date_time(share.created_at) %></p>
+        <%= form_with url: administration_revoke_share_path(share), method: :patch, scope: :share, class: "entry-form share-revoke-form",
+              data: { turbo_confirm: "¿Revocar la compartición de #{author} con #{recipient} sobre #{person}? #{recipient} va a dejar de leer la entrada." } do |form| %>
+          <%= hidden_field_tag :pagina, @page if @page > 1 %>
+          <div class="field">
+            <%= form.label :revocation_reason, "Motivo", for: field_id %>
+            <%= form.text_area :revocation_reason, id: field_id, rows: 2, required: true, value: nil,
+                  "aria-invalid": (error ? "true" : nil), "aria-describedby": (error ? "#{field_id}-error" : nil) %>
+            <% if error %>
+              <p class="field-error" id="<%= field_id %>-error"><%= error %></p>
+            <% end %>
+          </div>
+          <%= form.submit "Revocar compartición", class: "button" %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+
+  <% if @pages > 1 %>
+    <nav class="feed-pagination" aria-label="Páginas">
+      <% if @page > 1 %>
+        <%= link_to "← Anterior", administration_shares_path(pagina: @page - 1), rel: "prev", class: "button" %>
+      <% end %>
+      <span>Página <%= @page %> de <%= @pages %></span>
+      <% if @page < @pages %>
+        <%= link_to "Siguiente →", administration_shares_path(pagina: @page + 1), rel: "next", class: "button" %>
+      <% end %>
+    </nav>
+  <% end %>
+<% else %>
+  <p class="empty-state">No hay comparticiones vigentes.</p>
+<% end %>

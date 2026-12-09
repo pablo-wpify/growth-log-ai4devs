@@ -46,6 +46,12 @@ module AdministrationHelper
     time.in_time_zone.strftime("%d/%m/%Y")
   end
 
+  # GL-28 (P-102): fecha y hora de una compartición, para distinguir dos del
+  # mismo autor con el mismo destinatario sobre la misma persona.
+  def administration_date_time(time)
+    time.in_time_zone.strftime("%d/%m/%Y %H:%M")
+  end
+
   def assignment_creator_label(assignment)
     assignment.assigned_by ? "Creada por #{assignment.assigned_by.name}" : "Sin registro de quién la creó"
   end

@@ -58,4 +58,64 @@ RSpec.describe FeedbackEntryShare, type: :model do
     first.update!(revoked_at: Time.current, revoked_by: author)
     expect(share.save).to be(true)
   end
+
+  # GL-28 (I8, T8.1; AM-3, 1.13; P-104 y P-105): revocación administrativa
+  # con motivo obligatorio, sin sobrescribir una revocación anterior. La
+  # del autor sigue sin motivo (P-81).
+  describe "revocación administrativa" do
+    let!(:admin) { create_admin }
+    let!(:record) { share.tap(&:save!) }
+
+    it "registra quién, cuándo y el motivo, sin espacios sobrantes" do
+      expect(record.revoke_by_administration(by: admin, reason: "  Pedido de Recursos Humanos  ")).to eq(:revoked)
+
+      record.reload
+      expect([ record.revoked_by, record.revocation_reason ]).to eq([ admin, "Pedido de Recursos Humanos" ])
+      expect(record.revoked_at).to be_within(5.seconds).of(Time.current)
+    end
+
+    it "sin motivo, o solo con espacios, no revoca" do
+      [ nil, "", "   \n " ].each do |reason|
+        expect(record.revoke_by_administration(by: admin, reason: reason)).to eq(:reason_required)
+      end
+      expect(record.reload.revoked_at).to be_nil
+    end
+
+    it "no sobrescribe una revocación anterior del autor" do
+      record.revoke!(by: author)
+      expect(record.revoke_by_administration(by: admin, reason: "Motivo tardío")).to eq(:not_open)
+
+      record.reload
+      expect([ record.revoked_by, record.revocation_reason ]).to eq([ author, nil ])
+    end
+
+    it "no revoca una compartición con la asignación del destinatario terminada (P-104)" do
+      lara_assignment.update!(ended_at: Time.current)
+      expect(record.revoke_by_administration(by: admin, reason: "Motivo")).to eq(:not_open)
+      expect(record.reload.revoked_at).to be_nil
+    end
+
+    it "revoca una compartición sobre una persona inactiva (P-104)" do
+      ada.update!(active: false)
+      expect(record.revoke_by_administration(by: admin, reason: "Motivo")).to eq(:revoked)
+    end
+
+    it "la revocación del autor sigue sin motivo (P-81)" do
+      expect(record.revoke!(by: author)).to be(true)
+      expect(record.reload.revocation_reason).to be_nil
+    end
+
+    it "la base no admite un motivo vacío ni un motivo sin revocación" do
+      [ { revoked_at: Time.current, revoked_by_id: admin.id, revocation_reason: "  " }, { revocation_reason: "Motivo" } ].each do |columns|
+        expect { FeedbackEntryShare.transaction(requires_new: true) { record.update_columns(columns) } }
+          .to raise_error(ActiveRecord::StatementInvalid, /revocation_reason/)
+      end
+    end
+  end
+
+  it "el alcance administrativo de vigentes coincide con el del autor y no lee entradas (P-104)" do
+    expect(FeedbackEntryShare.open_for_administration.to_sql).not_to include("feedback_entries")
+    record = share.tap(&:save!)
+    expect(FeedbackEntryShare.open_for_administration).to eq([ record ])
+  end
 end
