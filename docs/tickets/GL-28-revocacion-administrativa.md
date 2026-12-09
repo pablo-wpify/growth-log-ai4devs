@@ -86,6 +86,10 @@ tenía una prueba de punta a punta que incluyera el feed.
   Pablo (M854). No está desplegado en producción.
 - **Archivo (M854):** cambio archivado en
   [`openspec/changes/archive/2026-12-09-gl-28-revocacion-administrativa`](../../openspec/changes/archive/2026-12-09-gl-28-revocacion-administrativa/).
+- **Cierre documental (M854):** commit `75d7255` («docs(gl-28): archivar
+  incremento sin desplegar»); su CI [48302832048](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48302832048), consultado en M866, terminó en
+  `success` al primer intento, con `scan_ruby`, `scan_js`, `lint` y
+  `test` en success y 818 ejemplos y 0 fallos.
 
 ## Pendiente
 

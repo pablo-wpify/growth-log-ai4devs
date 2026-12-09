@@ -1,6 +1,9 @@
 # Design
 
-> Implementado y verificado en local, sin commit (09/12/2026). Fuente:
+> Publicado y archivado, no desplegado (09/12/2026). Publicado en
+> `4ecc443`, con el CI remoto en verde según Pablo (4.1); el despliegue se
+> difiere al despliegue final conjunto, por decisión de Pablo (4.2, M866),
+> y archivado (4.3, M866). Fuente:
 > `docs/tickets/GL-29-respaldo-y-errores.md`.
 
 ## Context
@@ -103,6 +106,16 @@ producción. No se agregan scripts ni requisitos de respaldo.
 - **T9.3:** evidencia informada por Pablo, registrada en el ticket; el
   asistente no vio la salida real de la verificación.
 - **Verificación local:** ver la tarea 3.1.
-- **Pendiente:** commit, push, CI remoto, despliegue y archivo, cada uno
-  con autorización; T9.1 y, fuera de T9.3, los respaldos periódicos, la
+- **Publicación (4.1):** commit `4ecc443` (M861) y CI [48369969807](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48369969807) en `success`
+  al primer intento, con 821 ejemplos y 0 fallos en `test`, según Pablo
+  (M865).
+- **Despliegue (4.2):** diferido al despliegue final conjunto, por
+  decisión de Pablo (M866). GL-29 no está desplegado en producción.
+- **Archivo (4.3, M866):** `openspec validate --all --strict` dio 27 de 27
+  antes del archivo. Después, 26 de 27, porque la spec nueva
+  `error-logging` quedó con el `Purpose` provisorio que escribe
+  `openspec archive`; con el `Purpose` escrito, como en GL-19 (M651), 27
+  de 27, sin cambiar requisitos. Delta aplicado: `error-logging` (2
+  agregados, spec nueva).
+- **Pendiente:** el despliegue final conjunto; T9.1 y, fuera de T9.3, los respaldos periódicos, la
   retención y el vencimiento de la base gratuita.

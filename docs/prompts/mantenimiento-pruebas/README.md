@@ -65,4 +65,7 @@ patrón los otros dos ejemplos con envíos sin Turbo: «Corregir los datos»
 (2 corridas con fallas de 80 antes) y «corrige el correo de una cuenta
 invitada» (sin fallas en 160 corridas antes, 80 de ellas con la CPU
 cargada; ajuste preventivo). Después, 200 de 200 corridas de los dos
-ejemplos y 20 de 20 del archivo completo; sin commit.
+ejemplos y 20 de 20 del archivo completo. M861 la publicó en `643b6a1`,
+y M863 (con M864) siguió su CI [48369908997](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48369908997) hasta `success` al primer intento,
+con 818 ejemplos y 0 fallos; M861 a M865 se registraron en la etapa de
+GL-29, porque también publicaron GL-29.

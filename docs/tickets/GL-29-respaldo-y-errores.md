@@ -3,8 +3,12 @@
 > Ticket de la entrega final de Growth Log. GL-29 es el siguiente ID libre
 > después de GL-28: no aparece en el repositorio, los cambios de OpenSpec,
 > las ramas ni el historial (comprobado el 09/12/2026, M860). Cambio de
-> OpenSpec: [`gl-29-respaldo-y-errores`](../../openspec/changes/gl-29-respaldo-y-errores/proposal.md).
-> **Estado (09/12/2026): implementado y verificado en local, sin commit.**
+> OpenSpec: [`gl-29-respaldo-y-errores`](../../openspec/changes/archive/2026-12-09-gl-29-respaldo-y-errores/proposal.md),
+> archivado (M866).
+> **Estado (09/12/2026): publicado en `4ecc443`, con el CI remoto en verde
+> según Pablo (tarea 4.1, M861 a M865), y archivado; no está desplegado en
+> producción.** El despliegue se hará en el despliegue final conjunto, por
+> decisión de Pablo (M866).
 > Pedido por Pablo («Implementá el plan aprobado para I9 y GL-27», M860),
 > a partir del análisis de I9 (M855) y del plan del asistente, aprobados
 > con sus recomendaciones (P-110 a P-113). La restauración de T9.3 la hizo
@@ -102,7 +106,25 @@
 - Servicios externos de seguimiento de errores.
 - Despliegue: lo decide Pablo después de publicar.
 
+## Publicación (09/12/2026)
+
+- **Commit (M861):** `4ecc443c2555103f5ec385d59438c3f66f7e6af4`
+  («feat(gl-29): registrar errores de base sin contenido y documentar la
+  restauración probada»), sobre `643b6a1` (GL-27), con 17 rutas de GL-29
+  y solo su fila de `prompts.md`.
+- **Publicación (M861):** push fast-forward `643b6a1..4ecc443` en
+  `growth-log-publico/feature/entrega-final-pp`, sin force y sin `origin`,
+  con la cuenta `pablo-wpify`; después se restauró `ppeuscovich-collab`.
+- **CI [48369969807](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48369969807) (M863 y M864):** `success` al primer intento, con
+  `scan_ruby`, `scan_js`, `lint` y `test` en success y 821 ejemplos y 0
+  fallos, según el resultado informado por Pablo (M865).
+
+- **Despliegue:** diferido al despliegue final conjunto, por decisión de
+  Pablo (M866). No está desplegado en producción.
+- **Archivo (M866):** cambio archivado en
+  [`openspec/changes/archive/2026-12-09-gl-29-respaldo-y-errores`](../../openspec/changes/archive/2026-12-09-gl-29-respaldo-y-errores/),
+  con la spec nueva `error-logging`.
+
 ## Pendiente
 
-- Commit, push y CI remoto, con autorización.
-- Despliegue y archivo, con autorización.
+- Desplegar GL-29 en el despliegue final conjunto y comprobarlo.

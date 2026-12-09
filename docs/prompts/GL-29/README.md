@@ -14,6 +14,10 @@
 | M858 | 2026-12-09 14:03:56 | corrección de un procedimiento, fuera del repositorio | [Corregir la verificación de la copia cifrada](M858-2026-12-09-corregir-verificacion.md) |
 | M859 | 2026-12-09 17:11:31 | análisis y plan, sin edición | [Plan de I9 (T9.3 y T9.4) y de GL-27](M859-2026-12-09-plan-i9-gl-27.md) |
 | M860 | 2026-12-09 17:23:09 | fase documental e implementación (SDD) y mantenimiento de pruebas | [Implementar I9 (GL-29) y completar GL-27](M860-2026-12-09-implementar-gl-29-gl-27.md) |
+| M861 | 2026-12-09 18:06:41 | stage, commit, push y consulta de solo lectura | [Commits y publicación de GL-27 y GL-29](M861-2026-12-09-commits-gl-27-gl-29.md) |
+| M863 | 2026-12-09 18:09:03 | consulta de solo lectura | [CI de GL-27 y GL-29](M863-2026-12-09-ci-643b6a1-4ecc443.md) |
+| M865 | 2026-12-09 18:14:16 | registro documental | [Registro de la publicación de GL-27 y GL-29](M865-2026-12-09-registro-publicacion.md) |
+| M866 | 2026-12-09 18:23:28 | consulta de solo lectura, archivo del cambio y registro documental | [CI de `75d7255` y archivo de GL-29](M866-2026-12-09-ci-75d7255-archivo.md) |
 
 M855 pidió analizar I9 antes de implementar, sin cambios; el asistente
 comprobó en local que un error de PostgreSQL copiaba la fila rechazada en
@@ -26,4 +30,13 @@ en M860 (P-110 a P-113). M859 y M860 cubren también GL-27, del
 [mantenimiento de pruebas](../mantenimiento-pruebas/README.md), y se
 registran aquí. El ticket es
 [GL-29](../../tickets/GL-29-respaldo-y-errores.md). M855 a M860 se
-registraron en M860.
+registraron en M860. M861 publicó GL-27 en `643b6a1` y GL-29 en `4ecc443`,
+en dos commits separados; M862 es un reenvío idéntico, sin registro
+propio. M863 (con M864, reenvío idéntico sin registro propio) siguió los
+CI [48369908997](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48369908997) y [48369969807](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48369969807) hasta `success` al primer intento, con 818 y 821
+ejemplos y 0 fallos. M865 registró esos resultados, informados por
+Pablo, en el mismo paso. M866 consultó el CI de `75d7255`, el cierre de
+GL-28, que terminó en `success` con 818 ejemplos ([48302832048](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48302832048), anotado en el
+[ticket de GL-28](../../tickets/GL-28-revocacion-administrativa.md));
+difirió el despliegue de GL-29 al despliegue final conjunto y archivó el
+cambio. Se registró en el mismo paso.

@@ -1,6 +1,9 @@
 # Proposal
 
-> **Implementado y verificado en local, sin commit (09/12/2026).** Fuente:
+> **Publicado y archivado, no desplegado (09/12/2026).** Publicado en
+> `4ecc443`, con el CI remoto en verde según Pablo (4.1); el despliegue se
+> difiere al despliegue final conjunto (4.2, M866) y el cambio está
+> archivado (4.3, M866). Fuente:
 > `docs/tickets/GL-29-respaldo-y-errores.md`.
 
 ## Why

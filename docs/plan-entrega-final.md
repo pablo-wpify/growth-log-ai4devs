@@ -92,8 +92,9 @@
 > (secciones 2, 5.12 y 6). También se agregó GL-28, I8 del Anexo G (T8.1),
 > que se publicó en `a6cb857` y se archivó; su despliegue se difiere al
 > despliegue final conjunto, por decisión de Pablo (secciones 2, 5.13 y 6).
-> También se agregó GL-29, I9 del Anexo G (T9.3 y T9.4), implementado y
-> verificado en local, sin commit (secciones 2, 5.14 y 6).
+> También se agregó GL-29, I9 del Anexo G (T9.3 y T9.4), que se publicó
+> en `4ecc443` y se archivó; su despliegue se difiere al despliegue final
+> conjunto, por decisión de Pablo (secciones 2, 5.14 y 6).
 
 ## 1. Punto de partida
 
@@ -173,7 +174,7 @@
 | 13 | [GL-25](tickets/GL-25-feed-y-filtros.md) | Feed «Feedback» con alcance, orden y paginación, y filtros sin recargar en el feed y en la ficha (I6, T6.1 y T6.2 del Anexo G; criterios 4.6, 4.7, 4.11, 5.1 a 5.5, 5.7, 5.8 y 5.10; PT-3 y PT-4 en el feed) | **publicado y archivado, no desplegado** (cambio archivado en [`2026-12-08-gl-25-feed-y-filtros`](../openspec/changes/archive/2026-12-08-gl-25-feed-y-filtros/)): pedido por Pablo el 08/12/2026 (M817), con implementación en el mismo paso; P-95 a P-97 decididas por Pablo; `bin/ci` en código 0 con 773 ejemplos y 0 fallos; conformidad visual de Pablo a 1280 px (M819), sin revisión en móvil; publicado en `5adb46f` con el CI [48213696649](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48213696649) en verde, según Pablo (4.1); no se despliega para esta entrega por decisión de Pablo, que puede reconsiderarse después (4.2, M823), y archivado (4.3, M823) | T3.1 y T5.1 (GL-07 y GL-24); alcance de entradas de GL-19 | P-95 a P-97 (decididas) |
 | 14 | [GL-26](tickets/GL-26-ciclo-de-vida-cuentas.md) | Ciclo de vida de cuentas: desactivar cuentas e invalidar sus sesiones, proteger a la última administradora y cuenta con las dos funciones (I7, T7.2 a T7.4 del Anexo G; criterios 1.11, 1.12, 1.21 y 5.11; PT-5, PT-6 y PT-9) | **publicado y archivado, no desplegado** (cambio archivado en [`2026-12-09-gl-26-ciclo-de-vida-cuentas`](../openspec/changes/archive/2026-12-09-gl-26-ciclo-de-vida-cuentas/)): pedido por Pablo el 09/12/2026 (M828), con implementación en el mismo paso; P-98 a P-101 decididas por Pablo, incluida la decisión bloqueante del Anexo G sobre el rol; `bin/ci` en código 0 con 793 ejemplos y 0 fallos; conformidad visual de Pablo a 1280 px (M829), sin revisión en móvil; publicado en `71f9876` con el CI [48280727127](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48280727127) en verde, según Pablo (4.1); no se despliega en esta entrega por decisión de Pablo (4.2, M834), y archivado (4.3, M834) | T7.2: E2 y T4.6; T7.3: T7.2; T7.4: T7.2 y T6.1 (GL-25). T7.1 es GL-18 | P-98 a P-101 (decididas) |
 | 15 | [GL-28](tickets/GL-28-revocacion-administrativa.md) | Revocación administrativa: la administración consulta las comparticiones vigentes con metadatos mínimos y revoca una con motivo obligatorio, sin leer la entrada (I8, T8.1 del Anexo G; criterio 1.13; PT-1 y PT-10) | **publicado y archivado, no desplegado** (cambio archivado en [`2026-12-09-gl-28-revocacion-administrativa`](../openspec/changes/archive/2026-12-09-gl-28-revocacion-administrativa/)): pedido por Pablo el 09/12/2026 (M849), con implementación en el mismo paso, a partir del análisis previo (M847); P-102 a P-109 aprobadas por Pablo, incluida la decisión bloqueante del Anexo G sobre los metadatos; `bin/ci` en código 0 con 818 ejemplos y 0 fallos; conformidad visual de Pablo a 1280 y 375 px y del motivo vacío a 375 px (M850); publicado en `a6cb857` con el CI [48298996951](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48298996951) en verde, según Pablo (4.1); despliegue diferido al despliegue final conjunto, por decisión de Pablo (4.2, M854), y archivado (4.3, M854) | T4.4 (GL-19) y T6.1 (GL-25) | P-102 a P-109 (decididas) |
-| 16 | [GL-29](tickets/GL-29-respaldo-y-errores.md) | Restauración probada y errores sin feedback: la restauración offline de una copia manual cifrada de la base de Render en un PostgreSQL 18.7 descartable, y los errores de base de datos registrados sin el mensaje ni la causa original (I9, T9.3 y T9.4 del Anexo G; RN-5, ADR-8) | **implementado y verificado en local, sin commit** (cambio [`gl-29-respaldo-y-errores`](../openspec/changes/gl-29-respaldo-y-errores/proposal.md)): pedido por Pablo el 09/12/2026 (M860), a partir del análisis de I9 (M855) y del plan aprobado (M859 y M860); P-110 a P-113 aprobadas por Pablo. T9.3, cumplida con alcance acotado según la verificación informada por Pablo: inventario del dump comparado con la base restaurada, sin comparar cada valor con producción | T9.1 (sigue abierta) | P-110 a P-113 (aprobadas) |
+| 16 | [GL-29](tickets/GL-29-respaldo-y-errores.md) | Restauración probada y errores sin feedback: la restauración offline de una copia manual cifrada de la base de Render en un PostgreSQL 18.7 descartable, y los errores de base de datos registrados sin el mensaje ni la causa original (I9, T9.3 y T9.4 del Anexo G; RN-5, ADR-8) | **publicado y archivado, no desplegado** (cambio archivado en [`2026-12-09-gl-29-respaldo-y-errores`](../openspec/changes/archive/2026-12-09-gl-29-respaldo-y-errores/)): pedido por Pablo el 09/12/2026 (M860), a partir del análisis de I9 (M855) y del plan aprobado (M859 y M860); P-110 a P-113 aprobadas por Pablo. T9.3, cumplida con alcance acotado según la verificación informada por Pablo: inventario del dump comparado con la base restaurada, sin comparar cada valor con producción; `bin/ci` en código 0 con 821 ejemplos y 0 fallos; publicado en `4ecc443` con el CI [48369969807](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48369969807) en verde, según Pablo (4.1, M865); despliegue diferido al despliegue final conjunto, por decisión de Pablo (4.2, M866), y archivado (4.3, M866) | T9.1 (sigue abierta) | P-110 a P-113 (aprobadas) |
 | — | GL-11, tarea 3.3 | Comprobación manual de Pablo y archivo | **cerrado: comprobado, archivado y publicado**; cierre publicado en `259e6bd7086f4718b440768cda00a65661c98f9d` con el CI [47123307431](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47123307431) en verde (M572): comprobación manual de Pablo conforme (tarea 3.3, M558); 4.1 supersedida, no ejecutada según el criterio original, y 4.2 no aplicable (M560); archivo el 03/12/2026 en [`2026-12-03-gl-11-presentacion-inicio-sesion`](../openspec/changes/archive/2026-12-03-gl-11-presentacion-inicio-sesion/), con la spec nueva `sign-in-presentation` (M561). Antes: pendiente (M245); entorno local preparado para la comprobación de Pablo, y la tarea 3.3 y CA7 aclarados respecto del diseño vigente (M540) | GL-13, GL-15, GL-14, GL-17 y GL-04, si se implementan. **Cumplidas para la comprobación local (M540):** GL-13, GL-15, GL-14 y GL-17, archivados; GL-04 cumple porque T1.2 y T1.3 están implementadas, publicadas y archivadas en esta rama. En ese momento T1.2 no estaba desplegada por ADR-8 (P-71); según el estado informado por Pablo, figura en el código desplegado en Render con `a721699`, sin validación directa desde Render | — |
 
 **Para presentar la entrega (entre el 08/12/2026 y el 09/12/2026):**
@@ -215,7 +216,8 @@ ya no son diferidos.
   una copia manual en una base descartable; los respaldos periódicos, la
   retención y el vencimiento de la base gratuita quedan fuera), y T9.4,
   los errores de base de datos sin contenido de feedback en los logs;
-  implementado y verificado en local, sin commit. Sobre T9.1, los
+  publicado en `4ecc443` y archivado; se desplegará en el despliegue
+  final conjunto, por decisión de Pablo. Sobre T9.1, los
   despliegues de esta entrega se hicieron después de un CI en verde; no se
   probó que un CI en rojo impida desplegar.
 
@@ -823,7 +825,13 @@ su recomendación (M859); Pablo las aprobó al pedir la implementación
     `openspec/changes/archive/2026-12-09-gl-28-revocacion-administrativa/` (4.3, M854).
 19. GL-29 (I9: T9.3 y T9.4, restauración probada y errores sin
     feedback): pedido por Pablo el 09/12/2026 (M860), con P-110 a P-113
-    aprobadas por Pablo; implementado y verificado en local, sin commit.
+    aprobadas por Pablo; implementado y verificado en local (`bin/ci` en
+    código 0 con 821 ejemplos y 0 fallos). Publicado en `4ecc443`, con el
+    CI remoto en verde según Pablo (4.1, M865). **No está desplegado en
+    producción:** Pablo decidió desplegarlo en el despliegue final
+    conjunto (4.2, M866). Archivado en
+    `openspec/changes/archive/2026-12-09-gl-29-respaldo-y-errores/` (4.3,
+    M866).
     Siguen T9.1 y, fuera de T9.3, los respaldos periódicos, la retención
     y el vencimiento de la base gratuita de Render.
 

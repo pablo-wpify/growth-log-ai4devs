@@ -10,8 +10,8 @@
 > intento.** Pedido por Pablo (M842). Commit `65d59e5` y CI
 > [48293159307](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48293159307)
 > en `success` (M843 y M844). **Ampliación (09/12/2026, M860):** los
-> otros dos ejemplos con envíos sin Turbo, implementada y verificada en
-> local, sin commit.
+> otros dos ejemplos con envíos sin Turbo, publicada en `643b6a1` con el
+> CI [48369908997](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48369908997) en `success` (M861 a M865).
 
 ## Problema
 
@@ -125,6 +125,27 @@ fijas ni reintentos:
 - `openspec validate --all --strict`: 27 de 27, con el cambio de GL-29
   activo.
 
+**Publicación de la ampliación (09/12/2026):**
+
+- **Commit (M861):** `643b6a191158e5ad322aa8044ef0ef0d45d805fc`
+  («test(gl-27): estabilizar los otros ejemplos de invitaciones sin
+  Turbo»), sobre `75d7255`, con la prueba, este ticket, el README de
+  mantenimiento de pruebas, M843, M844 y M848 y solo la fila
+  «Mantenimiento de pruebas» de `prompts.md`.
+- **Publicación (M861):** push fast-forward `75d7255..643b6a1` en
+  `growth-log-publico/feature/entrega-final-pp`, sin force y sin `origin`,
+  con `pablo-wpify`; después se restauró `ppeuscovich-collab`. GL-29 se
+  publicó a continuación en `4ecc443`.
+- **CI [48369908997](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48369908997) (M863 y M864):** `success` al primer intento, con
+  `scan_ruby`, `scan_js`, `lint` y `test` en success y 818 ejemplos y 0
+  fallos, según el resultado informado por Pablo (M865). El CI de
+  `4ecc443` también pasó, con 821 ejemplos.
+- **Alcance de esta evidencia:** es la primera corrida remota con la
+  ampliación; la evidencia de estabilidad adicional sigue siendo la
+  local (200 de 200).
+- **Enlace:** en `643b6a1`, el README de mantenimiento de pruebas enlaza a
+  la etapa de GL-29, que recién existe desde `4ecc443`.
+
 ## Pendiente
 
-- Commit, push y CI remoto de la ampliación, con autorización.
+- Ninguno propio de GL-27.
