@@ -1,8 +1,10 @@
 # Proposal
 
-> **Implementado y verificado en local, sin commit (09/12/2026).** Pedido
+> **Publicado y archivado, no desplegado (09/12/2026).** Pedido
 > por Pablo; P-98 a P-101 decididas por Pablo; conformidad visual a 1280 px
-> (M829), sin revisión en móvil. Fuente:
+> (M829), sin revisión en móvil. Publicado en `71f9876`, con el CI remoto
+> en verde según Pablo (4.1); no desplegado en producción por decisión de
+> Pablo (4.2) y archivado (4.3, M834). Fuente:
 > `docs/tickets/GL-26-ciclo-de-vida-cuentas.md`.
 
 ## Why

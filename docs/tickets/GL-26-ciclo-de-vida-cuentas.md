@@ -3,14 +3,18 @@
 > Ticket de la entrega final de Growth Log. GL-26 es el siguiente ID libre
 > después de GL-25: no aparece en el repositorio, los cambios de OpenSpec,
 > las ramas ni el historial. Cambio de OpenSpec:
-> [`gl-26-ciclo-de-vida-cuentas`](../../openspec/changes/gl-26-ciclo-de-vida-cuentas/proposal.md).
-> **Estado (09/12/2026): implementado y verificado en local, sin commit.**
+> [`gl-26-ciclo-de-vida-cuentas`](../../openspec/changes/archive/2026-12-09-gl-26-ciclo-de-vida-cuentas/proposal.md),
+> archivado (M834).
+> **Estado (09/12/2026): publicado en `71f9876`, con el CI remoto en verde
+> según Pablo ([48280727127](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48280727127), 793 ejemplos y 0
+> fallos; tarea 4.1), y archivado; no está desplegado en producción.**
 > Pedido por Pablo («Implementemos I7 del Anexo G: únicamente T7.2, T7.3 y
 > T7.4»), con documentación SDD e implementación en el mismo paso. P-98 a
 > P-101 son respuestas de Pablo a una sola consulta del asistente.
 > Conformidad visual de Pablo a 1280 px sobre la captura del listado de
-> cuentas (M829); sin revisión en móvil. Faltan commit, push, CI remoto y
-> archivo. T7.1 ya estaba cubierta por GL-18.
+> cuentas (M829); sin revisión en móvil. **No está desplegado en
+> producción:** Pablo decidió no desplegarlo en esta entrega (M834). El
+> cambio está archivado. T7.1 ya estaba cubierta por GL-18.
 
 ## Problema
 

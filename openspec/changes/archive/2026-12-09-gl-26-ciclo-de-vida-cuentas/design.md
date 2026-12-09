@@ -1,7 +1,9 @@
 # Design
 
-> Implementado y verificado en local, sin commit (09/12/2026). Conformidad
-> visual de Pablo a 1280 px (M829); sin revisión en móvil. Fuente:
+> Publicado y archivado, no desplegado (09/12/2026). Conformidad visual de
+> Pablo a 1280 px (M829); sin revisión en móvil. Publicado en `71f9876`,
+> con el CI remoto en verde según Pablo (4.1); no desplegado en
+> producción por decisión de Pablo (4.2) y archivado (4.3, M834). Fuente:
 > `docs/tickets/GL-26-ciclo-de-vida-cuentas.md`.
 
 ## Context
@@ -124,3 +126,21 @@ M829); no hubo revisión en móvil.
   desplazamiento horizontal).
 - **Pendiente, cada paso con su autorización:** commit, push y CI remoto
   (4.1), despliegue si Pablo lo decide (4.2) y archivo (4.3).
+
+### Publicación y cierre sin despliegue (09/12/2026, tareas 4.1 y 4.2, M830 a M834)
+
+- **Commit y push (M830):** 19 rutas de GL-26, commit `71f9876`
+  («feat(gl-26): desactivar cuentas y proteger la última administradora»),
+  push `b1b2e6a..71f9876` en `growth-log-publico/feature/entrega-final-pp`,
+  sin force, con la cuenta `pablo-wpify`.
+- **CI remoto, según informó Pablo (M834):**
+  [48280727127](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48280727127),
+  en `success`: `scan_ruby`, `scan_js`, `lint` y `test` en success, con
+  793 ejemplos y 0 fallos.
+- **Decisión de Pablo (M834):** GL-26 no se despliega en esta entrega. La
+  tarea 4.2 se cierra como decisión de alcance: está publicado y con el CI
+  en verde, pero **no está desplegado en producción**.
+- **Archivo (4.3, M834):** `openspec archive gl-26-ciclo-de-vida-cuentas
+  -y` creó la spec `account-lifecycle` con 6 requisitos. Su Purpose quedó
+  con el texto provisorio y la validación estricta lo rechazó; se escribió
+  a partir de la propuesta, sin cambiar requisitos, y dio 26 de 26.
