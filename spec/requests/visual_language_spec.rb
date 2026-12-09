@@ -70,8 +70,9 @@ RSpec.describe "Lenguaje visual común", type: :request do
     it "marca las páginas con sesión y no muestra destinos inexistentes" do
       expect(page_html.at_css("body")["class"].to_s.split).to include("app")
       nav = page_html.at_css("nav").text
-      expect(nav).to include("Personas", "Cerrar sesión")
-      expect(nav).not_to include("Feedback", "Administración")
+      # GL-25 (I6): «Feedback» existe; «Administración», solo para administradoras.
+      expect(nav).to include("Personas", "Feedback", "Cerrar sesión")
+      expect(nav).not_to include("Administración")
     end
   end
 

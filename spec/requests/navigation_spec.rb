@@ -72,7 +72,10 @@ RSpec.describe "Navegación con sesión", type: :request do
     forms = page.css("form")
     expect(forms.size).to eq(1)
     expect(forms.first["action"]).to eq(session_path)
-    expect(page.text).not_to match(/feedback|captura r[aá]pida|administr|crear|editar|asignar|nueva persona/i)
+    # GL-25 (I6): «Feedback» es un destino de la cabecera; en el contenido del
+    # listado siguen sin aparecer funciones inexistentes.
+    expect(page.at_css(".site-nav").text).to include("Feedback")
+    expect(page.at_css("main").text).not_to match(/feedback|captura r[aá]pida|administr|crear|editar|asignar|nueva persona/i)
   end
 
   # Delta de people-browsing (GL-06 y GL-15): la ficha ofrece «Captura

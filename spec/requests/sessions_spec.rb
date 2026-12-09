@@ -29,7 +29,8 @@ RSpec.describe "Inicio y cierre de sesión", type: :request do
       expect(Session.where(user: user).count).to eq(1)
 
       follow_redirect!
-      expect(response.body).to include("Sesión iniciada como Luis Líder")
+      # GL-25: el prefijo va en su propio elemento; el texto de la cuenta no cambia.
+      expect(Nokogiri::HTML(response.body).at_css(".site-account").text).to eq("Sesión iniciada como Luis Líder")
     end
 
     it "acepta el correo con mayúsculas y espacios alrededor" do

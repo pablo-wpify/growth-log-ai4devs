@@ -142,10 +142,11 @@ RSpec.describe "Administración de personas en el navegador", type: :system do
   end
 
   it "muestra el foco por teclado en el listado, la ficha y los formularios" do
-    expect_focus_ring("/administracion/personas", steps: 8, includes: [ "Personas", "Cuentas", "Nueva persona", "Ada Ejemplo" ])
-    expect_focus_ring("/administracion/personas/#{ada.id}", steps: 10, includes: [ "Editar", "Terminar asignación", "assignment[leader_id]", "Asignar" ])
-    expect_focus_ring("/administracion/personas/nueva", steps: 9, includes: [ "person[name]", "person[role]", "person[team]", "Guardar" ])
-    expect_focus_ring("/administracion/personas/#{ada.id}/editar", steps: 9, includes: [ "person[name]", "person[role]", "person[team]", "Guardar" ])
+    # GL-25: «Feedback» suma un paso de Tab en la cabecera de cada página.
+    expect_focus_ring("/administracion/personas", steps: 9, includes: [ "Personas", "Cuentas", "Nueva persona", "Ada Ejemplo" ])
+    expect_focus_ring("/administracion/personas/#{ada.id}", steps: 11, includes: [ "Editar", "Terminar asignación", "assignment[leader_id]", "Asignar" ])
+    expect_focus_ring("/administracion/personas/nueva", steps: 10, includes: [ "person[name]", "person[role]", "person[team]", "Guardar" ])
+    expect_focus_ring("/administracion/personas/#{ada.id}/editar", steps: 10, includes: [ "person[name]", "person[role]", "person[team]", "Guardar" ])
   end
 
   # Hallazgo visual de la tarea 3.2: a 375 px, el <select> cerrado cortaba

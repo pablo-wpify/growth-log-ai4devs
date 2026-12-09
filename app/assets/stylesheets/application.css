@@ -376,6 +376,46 @@ body.app .container-wide { max-width: 72rem; }
 
 .privacy-note { color: var(--muted); font-size: 0.875rem; margin: 0.25rem 0 0; }
 
+/* GL-25 (I6; GL-13, 6.1): filtros de entradas en el feed y en la ficha,
+   selects con su etiqueta encima y «Limpiar»; en pantallas angostas se
+   apilan a todo el ancho. */
+.entry-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem; margin: 1rem 0; }
+
+.entry-filters[hidden] { display: none; }
+
+.entry-filter { display: grid; gap: 0.25rem; min-width: 10rem; }
+
+.entry-filter label { color: var(--muted); font-size: 0.875rem; }
+
+/* Mismo campo que los controles de «Personas» (GL-14): borde, 44 px y la
+   tipografía de la página. */
+.entry-filter select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.entry-filter-actions { display: flex; gap: 0.5rem; align-items: center; }
+
+/* El botón común fija su display: sin esta regla, «hidden» no lo ocultaría. */
+.entry-filter-actions [hidden] { display: none; }
+
+@media (max-width: 30rem) {
+  .entry-filter, .entry-filter-actions { flex: 1 1 100%; }
+}
+
+/* GL-25: filas del feed con la persona aparte del enlace al detalle (5.3). */
+.feed-row { display: grid; gap: 0.25rem; }
+
+.feed-person { margin: 0; font-weight: 600; }
+
+.feed-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.25rem; }
+
 /* GL-24 (I5, P-92): las entradas sobre personas que ya no se acompañan,
    debajo del listado, con las filas de la cronología. */
 .unassigned-entries { margin-top: 2.5rem; }
@@ -625,8 +665,26 @@ turbo-frame#feedback_form { display: block; }
      nombre y los dos destinos; abajo la cuenta y «Cerrar sesión». La
      cabecera de un líder, con un solo destino, no cambia. */
   .site-nav:has(> a + a) { grid-template-columns: minmax(0, 1fr) auto auto; }
-  .site-nav:has(> a + a) a { padding: 0 0.5rem; }
-  .site-nav:has(> a + a) .site-account { grid-column: 1 / 3; }
+  .site-nav:has(> a + a) a { padding: 0 0.375rem; }
+  /* GL-25 (I6): con «Feedback», un líder tiene dos destinos. La cuenta
+     queda en la primera columna y «Cerrar sesión» ocupa las dos de la
+     derecha, para que la tercera mida solo lo que «Feedback» y el nombre
+     de la aplicación no se parta. */
+  .site-nav:has(> a + a) .site-account { grid-column: 1 / 2; }
+  .site-nav:has(> a + a) .sign-out { grid-column: 2 / 4; justify-self: end; }
+  /* Una administradora tiene tres destinos, que no entran en
+     la primera fila junto al nombre: arriba quedan el nombre, la cuenta y
+     «Cerrar sesión»; un salto de línea (::before) baja los tres destinos a
+     la segunda fila, con su ancho natural. Sigue en dos filas (M444). */
+  .site-nav:has(> a + a + a) { display: flex; flex-wrap: wrap; gap: 0.25rem 0.375rem; }
+  .site-nav:has(> a + a + a)::before { content: ""; order: 1; flex-basis: 100%; }
+  .site-nav:has(> a + a + a) > a { order: 2; padding: 0 0.375rem; }
+  .site-nav:has(> a + a + a) .site-account { flex: 1 1 0; min-width: 0; text-align: right; }
+  /* En esa cabecera, el prefijo «Sesión iniciada como» se oculta a la vista
+     y sigue disponible para lectores de pantalla; queda visible el nombre. */
+  .site-nav:has(> a + a + a) .site-account-prefix {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
   /* GL-15: en el formulario completo, cada acción ocupa su fila con el mismo
      ancho y 44 px de alto; «Cancelar» sigue siendo un enlace. */
   .entry-form-panel .actions { display: grid; grid-template-columns: minmax(0, 1fr); }

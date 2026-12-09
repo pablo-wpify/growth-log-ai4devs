@@ -24,6 +24,9 @@ Rails.application.routes.draw do
   # desde el detalle de la entrada. Rutas explícitas, sin PUT.
   post "entradas/:id/comparticiones", to: "feedback_entry_shares#create", as: :feedback_entry_shares
   patch "comparticiones/:id/revocar", to: "feedback_entry_shares#revoke", as: :revoke_feedback_entry_share
+  # GL-25 (I6, T6.1 y T6.2): feed «Feedback» de las entradas visibles, con
+  # filtros y página en la consulta (P-95, P-97). Solo lectura.
+  get "feedback", to: "feed#index", as: :feed
 
   # T1.2 de GL-04 (P-72): cuentas en la vista de administración, en español y
   # bajo /administracion como la administración de personas de T1.3. Rutas

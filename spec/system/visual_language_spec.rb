@@ -122,7 +122,9 @@ RSpec.describe "Lenguaje visual común en navegador", type: :system do
         expect(page).to have_css(".site-nav a[aria-current=page]", text: "Personas")
         expect(style(".site-nav a[aria-current=page]", "fontWeight").to_i).to be >= 600
         expect(style(".site-nav a[aria-current=page]", "backgroundColor")).not_to eq("rgba(0, 0, 0, 0)")
-        expect(page).to have_no_link("Feedback")
+        # GL-25 (I6): «Feedback» ya existe y no es el destino actual.
+        expect(page).to have_link("Feedback")
+        expect(page).to have_no_css(".site-nav a[aria-current=page]", text: "Feedback")
         expect(page).to have_no_link("Administración")
         expect(height(".site-nav a[aria-current=page]")).to be >= 44
         expect(height(".sign-out button")).to be >= 44

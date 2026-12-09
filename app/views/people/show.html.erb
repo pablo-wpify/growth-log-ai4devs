@@ -71,9 +71,34 @@
 <section class="timeline" data-timeline aria-labelledby="timeline-title">
   <h2 id="timeline-title">Vista cronológica</h2>
   <% if @timeline.any? %>
-    <ul class="entries">
+    <%# GL-25 (T6.2; 4.6, 4.7; P-96): filtros de la cronología en el navegador, sobre las filas que ya mostró el servidor con el alcance de la cuenta. No son un formulario, no tocan el resumen y, sin JavaScript, quedan ocultos. %>
+    <div data-controller="timeline-filter">
+      <div class="entry-filters" hidden data-timeline-filter-target="controls">
+        <div class="entry-filter">
+          <label for="timeline-status">Estado</label>
+          <select id="timeline-status" autocomplete="off" data-timeline-filter-target="status" data-action="change->timeline-filter#apply">
+            <%= options_for_select([ [ "Todos", "" ], [ "Listas", "ready" ], [ "Borradores", "draft" ] ], "") %>
+          </select>
+        </div>
+        <div class="entry-filter">
+          <label for="timeline-signal">Señal</label>
+          <select id="timeline-signal" autocomplete="off" data-timeline-filter-target="signal" data-action="change->timeline-filter#apply">
+            <%= options_for_select([ [ "Todas", "" ] ] + FeedbackEntry::SIGNALS.invert.to_a, "") %>
+          </select>
+        </div>
+        <div class="entry-filter">
+          <label for="timeline-dimension">Dimensión</label>
+          <select id="timeline-dimension" autocomplete="off" data-timeline-filter-target="dimension" data-action="change->timeline-filter#apply">
+            <%= options_for_select([ [ "Todas", "" ] ] + FeedbackEntry::DIMENSIONS.invert.to_a, "") %>
+          </select>
+        </div>
+        <div class="entry-filter-actions">
+          <button type="button" class="button" hidden data-timeline-filter-target="clear" data-action="timeline-filter#clear">Limpiar filtros</button>
+        </div>
+      </div>
+    <ul class="entries" data-timeline-filter-target="list">
       <% @timeline.each do |entry| %>
-        <li>
+        <li data-timeline-filter-target="row" data-status="<%= entry.status %>" data-signal="<%= entry.signal %>" data-dimension="<%= entry.dimension %>">
           <%= link_to feedback_entry_path(entry), class: "entry-row", data: { status: entry.status } do %>
             <span class="entry-row-date"><%= entry_date(entry.occurred_on) %></span>
             <span class="entry-row-status"><%= timeline_status_label(entry, share_counts: @share_counts) %></span>
@@ -84,6 +109,8 @@
         </li>
       <% end %>
     </ul>
+      <p class="empty-state" hidden role="status" data-timeline-filter-target="noResults">Ninguna entrada coincide con los filtros</p>
+    </div>
   <% else %>
     <p class="empty-state">Todavía no registraste entradas sobre <%= @person.name %>.</p>
   <% end %>

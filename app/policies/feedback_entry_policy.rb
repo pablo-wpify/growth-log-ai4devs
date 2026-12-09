@@ -11,6 +11,9 @@
 # El rol de administrador no aparece en ninguna condición (PP-8): no lee,
 # no comparte ni revoca (la revocación administrativa es I8).
 class FeedbackEntryPolicy < ApplicationPolicy
+  # GL-25: el feed lo ve toda cuenta identificada; qué entradas aparecen lo
+  # decide el alcance (Scope), no esta regla.
+  def index? = user.present?
   def show? = author? || shared_with_user?
   def create? = author? && writable_person?
   def update? = author? && writable_person?

@@ -70,6 +70,8 @@ RSpec.describe "Rutas protegidas por defecto", type: :request do
       # GL-19 (P-83 y P-86): compartir y revocar desde el detalle.
       [ "POST", "/entradas/1/comparticiones" ],
       [ "PATCH", "/comparticiones/1/revocar" ],
+      # GL-25 (I6): el feed «Feedback».
+      [ "GET", "/feedback" ],
       [ "GET", "/invitaciones/aceptar" ],
       [ "POST", "/invitaciones/aceptar" ],
       [ "POST", "/invitaciones/activar" ]

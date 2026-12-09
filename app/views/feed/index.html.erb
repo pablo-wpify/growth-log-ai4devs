@@ -1,0 +1,73 @@
+<% content_for :title, "Feedback · Growth Log" %>
+<% content_for :main_class, "container-wide" %>
+
+<h1>Feedback</h1>
+<%# GL-25 (mock 4): qué entradas aparecen, una sola vez y con el tratamiento discreto del aviso de privacidad. %>
+<p class="privacy-note">Ves tus entradas y las que otros líderes compartieron con vos. Las privadas de otros líderes no aparecen.</p>
+
+<%# GL-25 (T6.2; P-95): filtros en la consulta, aplicados en el servidor sobre las entradas visibles. Con JavaScript, cada cambio envía el formulario al Turbo Frame de resultados y actualiza la URL, sin recargar la página (4.6); sin JavaScript, «Filtrar» recarga. %>
+<%= form_with url: feed_path, method: :get, class: "entry-filters", data: { feed_filters: "", controller: "auto-submit", turbo_frame: "feed_results", turbo_action: "advance" } do %>
+  <div class="entry-filter">
+    <%= label_tag "estado", "Estado" %>
+    <%= select_tag "estado", options_for_select(FeedController::STATES.invert, @filters[:estado]), data: { action: "change->auto-submit#submit" } %>
+  </div>
+  <div class="entry-filter">
+    <%= label_tag "senal", "Señal" %>
+    <%= select_tag "senal", options_for_select([ [ "Todas", "" ] ] + FeedbackEntry::SIGNALS.invert.to_a, @filters[:senal].to_s), data: { action: "change->auto-submit#submit" } %>
+  </div>
+  <div class="entry-filter">
+    <%= label_tag "dimension", "Dimensión" %>
+    <%= select_tag "dimension", options_for_select([ [ "Todas", "" ] ] + FeedbackEntry::DIMENSIONS.invert.to_a, @filters[:dimension].to_s), data: { action: "change->auto-submit#submit" } %>
+  </div>
+  <div class="entry-filter-actions">
+    <%= submit_tag "Filtrar", name: nil, class: "button", data: { auto_submit_target: "button" } %>
+    <%# «Limpiar» recorre toda la página con Turbo, sin recargar el documento, para que los selectores vuelvan a sus valores por defecto. %>
+    <%= link_to "Limpiar", feed_path, class: "button", data: { feed_clear: "", turbo_frame: "_top" } %>
+  </div>
+<% end %>
+
+<%= turbo_frame_tag "feed_results", data: { feed_results: "" } do %>
+  <% if @entries.any? %>
+    <ul class="entries feed-entries">
+      <% @entries.each do |entry| %>
+        <li class="feed-row" data-feed-entry>
+          <%# 5.3: la persona enlaza a su ficha solo con asignación activa; el detalle, siempre. %>
+          <p class="feed-person">
+            <% if @openable_person_ids.include?(entry.person_id) %>
+              <%= link_to entry.person.name, person_path(entry.person), data: { turbo_frame: "_top" } %>
+            <% else %>
+              <%= entry.person.name %>
+            <% end %>
+          </p>
+          <%= link_to feedback_entry_path(entry), class: "entry-row", data: { status: entry.status, turbo_frame: "_top" } do %>
+            <span class="entry-row-date"><%= entry_date(entry.occurred_on) %></span>
+            <span class="entry-row-status"><%= entry_status_label(entry, share_counts: @share_counts) %></span>
+            <% if entry.signal_label %><span class="entry-row-tag entry-row-signal signal-<%= entry.signal %>"><%= entry.signal_label %></span><% end %>
+            <% if entry.dimension_label %><span class="entry-row-tag entry-row-dimension"><%= entry.dimension_label %></span><% end %>
+            <span class="entry-row-text"><%= entry.context.length > 80 ? "#{entry.context.first(80)}…" : entry.context %></span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+
+    <% if @pages > 1 %>
+      <%# GL-25 (5.8, P-97): 20 por página, con los filtros conservados. %>
+      <nav class="feed-pagination" aria-label="Páginas" data-feed-pagination>
+        <% if @page > 1 %>
+          <%= link_to "← Anterior", feed_path(@filters.compact.merge(pagina: @page - 1)), rel: "prev", class: "button", data: { turbo_action: "advance" } %>
+        <% end %>
+        <span>Página <%= @page %> de <%= @pages %></span>
+        <% if @page < @pages %>
+          <%= link_to "Siguiente →", feed_path(@filters.compact.merge(pagina: @page + 1)), rel: "next", class: "button", data: { turbo_action: "advance" } %>
+        <% end %>
+      </nav>
+    <% end %>
+  <% elsif @filters == { estado: FeedController::DEFAULT_STATE, senal: nil, dimension: nil } %>
+    <p class="empty-state">Todavía no hay entradas listas para mostrar.</p>
+  <% else %>
+    <div class="empty-state">
+      <p>Ninguna entrada coincide con los filtros</p>
+      <p><%= link_to "Limpiar", feed_path, class: "button", data: { feed_clear: "", turbo_frame: "_top" } %></p>
+    </div>
+  <% end %>
+<% end %>

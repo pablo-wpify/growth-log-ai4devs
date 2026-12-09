@@ -129,6 +129,20 @@ RSpec.describe "Cobertura de autorización con sesión", type: :request do
       end,
       prepare_unauthorized: ASSIGN_TO_ADA
     },
+    # GL-25 (I6): el feed. El autor ve su entrada; otro líder asignado a la
+    # misma persona no la ve (4.11).
+    [ "GET", "/feedback" ] => {
+      request: ->(spec) { spec.get "/feedback?estado=todas" },
+      authorized: ->(spec) do
+        spec.expect(spec.response).to spec.have_http_status(:ok)
+        spec.expect(spec.response.body).to spec.include(spec.entry.context)
+      end,
+      unauthorized: ->(spec) do
+        spec.expect(spec.response).to spec.have_http_status(:ok)
+        spec.expect(spec.response.body).not_to spec.include(spec.entry.context)
+      end,
+      prepare_unauthorized: ASSIGN_TO_ADA
+    },
     [ "GET", "/" ] => {
       request: ->(spec) { spec.get "/" },
       authorized: LISTS_ASSIGNED,
