@@ -58,4 +58,6 @@ jobs en success y 821 ejemplos y 0 fallos. M871 y M872 se registraron en
 M872. M873 publicó M871 y M872 en `c48861e`, y M874 encontró su CI [48376579013](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48376579013) en
 `success` al primer intento, con los cuatro jobs en success y 821
 ejemplos y 0 fallos. M873 y M874 se registraron en M876, de
-[GL-30](../GL-30/README.md), como pidió M874.
+[GL-30](../GL-30/README.md), como pidió M874. Esos registros se publicaron
+en `59e7b3a` (M877), con el CI [48388933963](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48388933963) en `success` al primer intento y 821
+ejemplos (M878); M877 a M879 están en la etapa de GL-30.

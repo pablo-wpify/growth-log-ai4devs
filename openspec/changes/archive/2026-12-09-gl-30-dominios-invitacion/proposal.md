@@ -1,6 +1,9 @@
 # Proposal
 
-> **Implementado y verificado en local, sin commit (09/12/2026).** Fuente:
+> **Publicado y archivado, no desplegado (09/12/2026).** Publicado en
+> `6ceefd7`, con el CI remoto en verde según Pablo (4.1); la variable de
+> producción no está aplicada y el despliegue se difiere al despliegue
+> final conjunto (4.2, M879); archivado (4.3, M879). Fuente:
 > `docs/tickets/GL-30-dominios-invitacion.md`.
 
 ## Why

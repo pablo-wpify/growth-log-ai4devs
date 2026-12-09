@@ -43,7 +43,7 @@ invitada.
 - **WHEN** una administradora envía el formulario de invitación con ` Lara.Lider@Example.TEST ` y todavía no confirmó
 - **THEN** ve `lara.lider@example.test` para confirmar, y no existe ninguna cuenta nueva ni se capturó ningún correo
 
-### Requirement: Dominios corporativos permitidos
+### Requirement: Dominios permitidos
 Solo SHALL invitarse correos de dominios incluidos en una lista válida: no
 vacía y de dominios válidos. El valor único `ninguno` SHALL significar el
 retiro intencional de todos. Ausente, vacía, solo espacios, entradas
@@ -59,6 +59,10 @@ correo, sin crear la cuenta ni enviar correos.
 #### Scenario: Retiro intencional de todos los dominios
 - **WHEN** la configuración es `ninguno` y una administradora intenta invitar o reenviar
 - **THEN** la respuesta es 422, no se crea ninguna cuenta ni se envía ningún correo, y el formulario informa que no hay dominios permitidos
+
+#### Scenario: Proveedor público nombrado en la lista
+- **WHEN** la lista configurada es `example.test,auntap.com,gmail.com` y una administradora invita una dirección de `auntap.com` o de `gmail.com`
+- **THEN** se crea la cuenta invitada y se envía el correo; una dirección de `otro.test`, `mail.gmail.com` o `gmail.co` responde 422 sin crear la cuenta ni enviar correos
 
 ### Requirement: Configuración de dominios inválida
 Con una configuración inválida, la aplicación MUST bloquear invitar,

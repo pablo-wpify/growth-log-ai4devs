@@ -1,6 +1,9 @@
 # Design
 
-> Implementado y verificado en local, sin commit (09/12/2026). Fuente:
+> Publicado y archivado, no desplegado (09/12/2026). Publicado en
+> `6ceefd7`, con el CI remoto en verde según Pablo (4.1); la variable de
+> producción no está aplicada y el despliegue se difiere al despliegue
+> final conjunto (4.2, M879); archivado (4.3, M879). Fuente:
 > `docs/tickets/GL-30-dominios-invitacion.md`.
 
 ## Context
@@ -64,5 +67,15 @@ invitación.
   peticiones) pasaron desde la primera corrida, porque protegen
   comportamiento existente: no hacía falta cambiar código.
 - **Verificación local:** ver la tarea 3.1.
-- **Pendiente:** commit, push, CI remoto, aplicar la variable en Render,
-  despliegue y archivo, cada uno con autorización.
+- **Publicación (4.1):** commit `6ceefd7` (M877) y CI [48388980124](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48388980124) en `success`
+  al primer intento, con 827 ejemplos y 0 fallos en `test`, según Pablo
+  (M879).
+- **Despliegue (4.2):** diferido al despliegue final conjunto (M879). La
+  variable de producción no está aplicada y GL-30 no está desplegado.
+- **Archivo (4.3, M879):** `openspec validate --all --strict` dio 28 de 28
+  antes del archivo y 27 de 27 después. Delta aplicado a
+  `account-invitations`: 1 renombrado y 1 modificado. La spec ya existía,
+  así que no quedó un `Purpose` provisorio; el vigente ya habla de los
+  dominios permitidos y no se cambió.
+- **Pendiente:** aplicar la variable en Render, conservando `wpify.app` y
+  `lidr.co`, y el despliegue final conjunto, a cargo de Pablo.

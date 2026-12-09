@@ -3,8 +3,12 @@
 > Ticket de la entrega final de Growth Log. GL-30 es el siguiente ID libre
 > después de GL-29: no aparece en el repositorio, los cambios de OpenSpec,
 > las ramas ni el historial (comprobado el 09/12/2026, M876). Cambio de
-> OpenSpec: [`gl-30-dominios-invitacion`](../../openspec/changes/gl-30-dominios-invitacion/proposal.md).
-> **Estado (09/12/2026): implementado y verificado en local, sin commit.**
+> OpenSpec: [`gl-30-dominios-invitacion`](../../openspec/changes/archive/2026-12-09-gl-30-dominios-invitacion/proposal.md),
+> archivado (M879).
+> **Estado (09/12/2026): publicado en `6ceefd7`, con el CI remoto en verde
+> según Pablo, y archivado; la variable de producción no está aplicada y
+> GL-30 no está desplegado.** El despliegue queda para el despliegue final
+> conjunto (M879).
 > Pedido por Pablo (M875); P-114 y el alcance, aprobados por Pablo en M876,
 > después de que el asistente señalara el conflicto con P-67.
 
@@ -69,9 +73,25 @@ un proveedor público.
 - `bin/ci` en código 0, con 827 ejemplos y 0 fallos;
   `openspec validate --all --strict` en 28 de 28 con el cambio activo.
 
+## Publicación y cierre (09/12/2026)
+
+- **Commit (M877):** `6ceefd770a1fdbb030aa9a6d0297c4353f7d9df7`
+  («test(gl-30): validar dominios públicos en invitaciones»), sobre
+  `59e7b3a`, con 13 rutas de GL-30 y solo su fila de `prompts.md`.
+- **Publicación (M877):** push fast-forward `59e7b3a..6ceefd7` en
+  `growth-log-publico/feature/entrega-final-pp`, sin force y sin `origin`,
+  con la cuenta `pablo-wpify`; después se restauró `ppeuscovich-collab`.
+- **CI [48388980124](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48388980124) (M878):** `success` al primer intento, con `scan_ruby`,
+  `scan_js`, `lint` y `test` en success y 827 ejemplos y 0 fallos, según
+  el resultado informado por Pablo (M879).
+- **Despliegue:** diferido al despliegue final conjunto (M879). La
+  variable de producción **no está aplicada** y GL-30 no está desplegado.
+- **Archivo (M879):** cambio archivado en
+  [`openspec/changes/archive/2026-12-09-gl-30-dominios-invitacion`](../../openspec/changes/archive/2026-12-09-gl-30-dominios-invitacion/),
+  con el requisito «Dominios permitidos» aplicado a `account-invitations`.
+
 ## Pendiente
 
-- Commit, push y CI remoto, con autorización.
-- Aplicar el valor previsto en Render, desplegar y comprobar, a cargo de
+- Aplicar el valor previsto en Render, conservando `wpify.app` y
+  `lidr.co`, y desplegar en el despliegue final conjunto, a cargo de
   Pablo.
-- Archivo del cambio, con autorización.
