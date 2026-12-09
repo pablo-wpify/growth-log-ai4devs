@@ -54,6 +54,9 @@ RSpec.describe "Rutas protegidas por defecto", type: :request do
       [ "GET", "/administracion/cuentas/1/editar" ],
       [ "PATCH", "/administracion/cuentas/1" ],
       [ "POST", "/administracion/cuentas/1/invitacion" ],
+      # GL-26 (I7): desactivar y cambiar el rol de una cuenta.
+      [ "PATCH", "/administracion/cuentas/1/desactivar" ],
+      [ "PATCH", "/administracion/cuentas/1/rol" ],
       # T1.3 de GL-04 (P-56): personas y asignaciones en la vista de
       # administración.
       [ "GET", "/administracion/personas" ],

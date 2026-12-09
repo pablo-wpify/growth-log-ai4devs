@@ -87,6 +87,8 @@
 > sin desplegarlo, por decisión de Pablo (secciones 2, 5.10 y 6). También
 > se agregó GL-25, I6 del Anexo G, que se publicó en `5adb46f` y se
 > archivó sin desplegarlo, por decisión de Pablo (secciones 2, 5.11 y 6).
+> El 09/12/2026 se agregó GL-26, I7 del Anexo G (T7.2 a T7.4),
+> implementado en local, sin commit (secciones 2, 5.12 y 6).
 
 ## 1. Punto de partida
 
@@ -164,6 +166,7 @@
 | 11 | [GL-23](tickets/GL-23-otros-lideres-ficha.md) | Nombres de los otros líderes en la ficha (T4.2 del Anexo G; criterio 1.18, PT-12) | **publicado y archivado, no desplegado** (cambio archivado en [`2026-12-08-gl-23-otros-lideres-ficha`](../openspec/changes/archive/2026-12-08-gl-23-otros-lideres-ficha/)): pedido por Pablo el 08/12/2026, con implementación en el mismo paso, como GL-21; `bin/ci` en código 0 con 746 ejemplos y 0 fallos; P-88 a P-91 aprobadas y conformidad visual sobre la captura real de la ficha (M781); publicado en `6898279` con el CI [48161293091](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48161293091) en verde, según Pablo (4.1); no se despliega para esta entrega por decisión de Pablo, porque no es requisito para presentarla (4.2, M790), y archivado (4.3, M790) | T1.4; GL-19 (P-85, que GL-23 reemplaza en su primera parte) | P-88 a P-91 (aprobadas, M781) |
 | 12 | [GL-24](tickets/GL-24-autor-sin-asignacion.md) | Autor sin asignación: sección en «Personas» con las entradas propias sobre personas que ya no acompaña, con datos mínimos y enlace solo al detalle (I5, T5.1 del Anexo G; criterios 1.9, 3.10, 4.14 y 5.12; PT-11) | **publicado y archivado, no desplegado** (cambio archivado en [`2026-12-08-gl-24-autor-sin-asignacion`](../openspec/changes/archive/2026-12-08-gl-24-autor-sin-asignacion/)): pedido por Pablo el 08/12/2026 (M797), con implementación en el mismo paso; P-92 a P-94 decididas por Pablo; `bin/ci` en código 0 con 753 ejemplos y 0 fallos; conformidad visual de Pablo sobre la captura real de la sección (M799); publicado en `355ed01` con el CI [48183648148](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48183648148) en verde, según Pablo (4.1); no se despliega para esta entrega por decisión de Pablo (4.2, M806), y archivado (4.3, M806) | T4.5; GL-19 (detalle y revocación sin asignación, P-81, P-86) | P-92 a P-94 (decididas) |
 | 13 | [GL-25](tickets/GL-25-feed-y-filtros.md) | Feed «Feedback» con alcance, orden y paginación, y filtros sin recargar en el feed y en la ficha (I6, T6.1 y T6.2 del Anexo G; criterios 4.6, 4.7, 4.11, 5.1 a 5.5, 5.7, 5.8 y 5.10; PT-3 y PT-4 en el feed) | **publicado y archivado, no desplegado** (cambio archivado en [`2026-12-08-gl-25-feed-y-filtros`](../openspec/changes/archive/2026-12-08-gl-25-feed-y-filtros/)): pedido por Pablo el 08/12/2026 (M817), con implementación en el mismo paso; P-95 a P-97 decididas por Pablo; `bin/ci` en código 0 con 773 ejemplos y 0 fallos; conformidad visual de Pablo a 1280 px (M819), sin revisión en móvil; publicado en `5adb46f` con el CI [48213696649](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48213696649) en verde, según Pablo (4.1); no se despliega para esta entrega por decisión de Pablo, que puede reconsiderarse después (4.2, M823), y archivado (4.3, M823) | T3.1 y T5.1 (GL-07 y GL-24); alcance de entradas de GL-19 | P-95 a P-97 (decididas) |
+| 14 | [GL-26](tickets/GL-26-ciclo-de-vida-cuentas.md) | Ciclo de vida de cuentas: desactivar cuentas e invalidar sus sesiones, proteger a la última administradora y cuenta con las dos funciones (I7, T7.2 a T7.4 del Anexo G; criterios 1.11, 1.12, 1.21 y 5.11; PT-5, PT-6 y PT-9) | **implementado y verificado en local, sin commit** (cambio [`gl-26-ciclo-de-vida-cuentas`](../openspec/changes/gl-26-ciclo-de-vida-cuentas/proposal.md)): pedido por Pablo el 09/12/2026 (M828), con implementación en el mismo paso; P-98 a P-101 decididas por Pablo, incluida la decisión bloqueante del Anexo G sobre el rol; `bin/ci` en código 0 con 793 ejemplos y 0 fallos; conformidad visual de Pablo a 1280 px (M829), sin revisión en móvil | T7.2: E2 y T4.6; T7.3: T7.2; T7.4: T7.2 y T6.1 (GL-25). T7.1 es GL-18 | P-98 a P-101 (decididas) |
 | — | GL-11, tarea 3.3 | Comprobación manual de Pablo y archivo | **cerrado: comprobado, archivado y publicado**; cierre publicado en `259e6bd7086f4718b440768cda00a65661c98f9d` con el CI [47123307431](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47123307431) en verde (M572): comprobación manual de Pablo conforme (tarea 3.3, M558); 4.1 supersedida, no ejecutada según el criterio original, y 4.2 no aplicable (M560); archivo el 03/12/2026 en [`2026-12-03-gl-11-presentacion-inicio-sesion`](../openspec/changes/archive/2026-12-03-gl-11-presentacion-inicio-sesion/), con la spec nueva `sign-in-presentation` (M561). Antes: pendiente (M245); entorno local preparado para la comprobación de Pablo, y la tarea 3.3 y CA7 aclarados respecto del diseño vigente (M540) | GL-13, GL-15, GL-14, GL-17 y GL-04, si se implementan. **Cumplidas para la comprobación local (M540):** GL-13, GL-15, GL-14 y GL-17, archivados; GL-04 cumple porque T1.2 y T1.3 están implementadas, publicadas y archivadas en esta rama. En ese momento T1.2 no estaba desplegada por ADR-8 (P-71); según el estado informado por Pablo, figura en el código desplegado en Render con `a721699`, sin validación directa desde Render | — |
 
 **Para presentar la entrega (entre el 08/12/2026 y el 09/12/2026):**
@@ -192,10 +195,10 @@ ya no son diferidos.
   filtros sin recargar en el feed y en la ficha, quedaron publicados y
   archivados en GL-25, sin desplegar por decisión de Pablo. Con I6, la
   rama del feed de I4 queda cubierta.
-- **I7:** GL-18 cubrió T7.1 (baja y reactivación de personas). Siguen T7.2,
-  la desactivación de cuentas con invalidación de sus sesiones; T7.3, la
+- **I7:** GL-18 cubrió T7.1 (baja y reactivación de personas). T7.2, la
+  desactivación de cuentas con invalidación de sus sesiones; T7.3, la
   protección del último administrador, y T7.4, la cuenta con las dos
-  funciones.
+  funciones, están implementadas en local en GL-26, sin commit.
 - **I8:** T8.1, la consulta y la revocación administrativa de las
   comparticiones.
 - **I9:** GL-22 cubrió T9.2, la entrega real de invitaciones. Siguen T9.3,
@@ -235,8 +238,8 @@ cambios de OpenSpec ni las ramas. GL-19 es el siguiente después de GL-18:
 tampoco aparece en el repositorio, los cambios de OpenSpec ni las ramas.
 GL-23 es el siguiente libre después de GL-22: no aparece en el
 repositorio, los cambios de OpenSpec, las ramas ni el historial. GL-24 es
-el siguiente después de GL-23, con la misma comprobación, y GL-25, el
-siguiente después de GL-24.
+el siguiente después de GL-23, con la misma comprobación; GL-25, el
+siguiente después de GL-24, y GL-26, el siguiente después de GL-25.
 GL-21 es el siguiente libre después de GL-20, que se usó para el
 mantenimiento de una prueba de sistema de T1.3, con su propio ticket: no
 aparece en el repositorio, los cambios de OpenSpec, las ramas ni el
@@ -507,6 +510,20 @@ opciones recomendadas.
 | P-96 | En la ficha, los filtros recortan solo la cronología; el resumen por dimensión no cambia | decidida |
 | P-97 | 20 entradas por página, con «Anterior», «Siguiente» y «Página N de M», conservando los filtros | decidida |
 
+### 5.12. GL-26, I7 (decisiones de Pablo, 09/12/2026, M828)
+
+El Anexo G marcaba como bloqueante de I7 cómo se otorga o se quita el rol
+de administrador. Antes de editar, el asistente reunió en una sola
+consulta los puntos que cambiaban el alcance; Pablo eligió las opciones
+recomendadas.
+
+| # | Decisión | Estado |
+|---|---|---|
+| P-98 | El rol se cambia en la cuenta activa, desde el listado de cuentas, entre «Líder» y «Administradora», con confirmación; la última administradora activa no puede perderlo | decidida |
+| P-99 | Solo desactivar cuentas; sin reactivación en este incremento | decidida |
+| P-100 | Ninguna administradora desactiva su propia cuenta ni se quita el rol | decidida |
+| P-101 | Solo se desactivan cuentas activas; las invitadas siguen con su flujo | decidida |
+
 ## 6. Próximo paso
 
 1. GL-13: cerrado. Implementado, verificado y archivado, con el archivo
@@ -736,12 +753,20 @@ opciones recomendadas.
     entrega; puede reconsiderarse después (4.2, M823). Archivado en
     `openspec/changes/archive/2026-12-08-gl-25-feed-y-filtros/` (4.3,
     M823). Cerrado.
+17. GL-26 (I7: T7.2 a T7.4, ciclo de vida de cuentas): pedido por Pablo
+    el 09/12/2026 (M828), con P-98 a P-101 decididas por Pablo, e
+    implementado y verificado en local, sin commit: `bin/ci` en código 0
+    con 793 ejemplos y 0 fallos. Captura real del listado de cuentas,
+    fuera del repositorio, con la conformidad visual de Pablo a 1280 px
+    (M829); sin revisión en móvil. Pendiente, cada paso con su
+    autorización: commit, push y CI remoto, despliegue si Pablo lo decide
+    y archivo. No es necesario para presentar la entrega.
 
 GL-13 (M264), GL-15 (18/11/2026, pedido sin número), GL-14 (M395),
 GL-17 (M417, grupos 1 a 3), T1.2 de GL-04 (M442), T1.3 de GL-04
 (01/12/2026), GL-18 (M608), GL-19 (M638), GL-21 (M688), GL-22 (M717 y
-M719), GL-23 (08/12/2026), GL-24 (M797) y GL-25 (M817) tienen
-autorización para implementar. GL-18 y GL-19 están
+M719), GL-23 (08/12/2026), GL-24 (M797), GL-25 (M817) y GL-26 (M828)
+tienen autorización para implementar. GL-18 y GL-19 están
 publicados y archivados; GL-21 está publicado, con el CI remoto en verde,
 y archivado; GL-22 está publicado y desplegado con el envío habilitado
 (`d7a0590` y `a721699`), con la invitación y la aceptación comprobadas

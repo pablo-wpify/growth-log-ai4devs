@@ -29,6 +29,19 @@
           <%= button_to "Reenviar invitación", administration_account_invitation_path(account), form_class: "inline-form" %>
           <%= link_to "Corregir correo", administration_edit_account_path(account), class: "button" %>
         </div>
+      <% elsif account.active? && account != Current.user %>
+        <%# GL-26 (P-98, P-100, P-101): cambiar el rol y desactivar una cuenta activa ajena, cada acción con confirmación. Sin reactivación (P-99). %>
+        <div class="account-actions">
+          <% if account.admin? %>
+            <%= button_to "Quitar rol de administradora", administration_account_role_path(account, rol: "lider"), method: :patch, form_class: "inline-form",
+                  form: { data: { turbo_confirm: "¿Quitarle a #{account.name} el rol de administradora? Va a dejar de ver la administración." } } %>
+          <% else %>
+            <%= button_to "Hacer administradora", administration_account_role_path(account, rol: "administradora"), method: :patch, form_class: "inline-form",
+                  form: { data: { turbo_confirm: "¿Darle a #{account.name} el rol de administradora? Va a poder gestionar personas, cuentas y asignaciones." } } %>
+          <% end %>
+          <%= button_to "Desactivar cuenta", administration_deactivate_account_path(account), method: :patch, form_class: "inline-form",
+                form: { data: { turbo_confirm: "¿Desactivar la cuenta de #{account.name}? No va a poder iniciar sesión y sus sesiones abiertas dejan de valer. No se puede deshacer desde acá." } } %>
+        </div>
       <% end %>
     </li>
   <% end %>

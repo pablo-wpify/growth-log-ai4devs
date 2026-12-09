@@ -46,7 +46,32 @@ module Administration
       end
     end
 
+    # GL-26 (T7.2; 1.11, AM-2, P-99 a P-101): desactivar una cuenta activa
+    # ajena. Un pedido repetido vuelve al listado sin aviso.
+    def deactivate
+      account = administered_accounts.find(params[:id])
+      apply AccountAdministration.deactivate(account: account, by: Current.user),
+            notice: "Cuenta de #{account.name} desactivada. Ya no puede iniciar sesión y sus sesiones abiertas dejaron de valer."
+    end
+
+    # GL-26 (T7.3; 1.12, AM-4, P-98, P-100): «administradora» o «lider».
+    ROLES = { "administradora" => true, "lider" => false }.freeze
+    def change_role
+      account = administered_accounts.find(params[:id])
+      return render_accounts_index_with([ AccountAdministration::NOT_ACTIVE ]) unless ROLES.key?(params[:rol])
+
+      admin = ROLES.fetch(params[:rol])
+      apply AccountAdministration.change_role(account: account, by: Current.user, admin: admin),
+            notice: "#{account.name} ahora es #{admin ? "administradora" : "líder"}."
+    end
+
     private
+      def apply(result, notice:)
+        return render_accounts_index_with([ result.error ]) if result.rejected?
+
+        redirect_to administration_accounts_path, notice: (notice if result.changed?)
+      end
+
       # El rol no se asigna en masa: AccountInvitationForm lo valida contra
       # «Líder» y «Administradora» y la cuenta solo recibe `admin` desde ahí.
       def invitation_params

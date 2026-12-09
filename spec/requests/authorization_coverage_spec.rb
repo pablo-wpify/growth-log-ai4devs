@@ -222,6 +222,32 @@ RSpec.describe "Cobertura de autorización con sesión", type: :request do
         spec.expect(spec.invited_target.invitations.count).to spec.eq(1)
       end
     },
+    # GL-26 (I7): desactivar y cambiar el rol de una cuenta activa ajena. El
+    # líder sin permisos recibe 404 y la cuenta no cambia.
+    [ "PATCH", "/administracion/cuentas/:id/desactivar" ] => {
+      request: ->(spec) { spec.patch "/administracion/cuentas/#{spec.second_leader.id}/desactivar" },
+      authorized_actor: ADMIN,
+      authorized: ->(spec) do
+        spec.expect(spec.response).to spec.redirect_to("/administracion/cuentas")
+        spec.expect(spec.second_leader.reload.deactivated_at).to spec.be_present
+      end,
+      unauthorized: ->(spec) do
+        ADMIN_DENIED.call(spec)
+        spec.expect(spec.second_leader.reload.deactivated_at).to spec.be_nil
+      end
+    },
+    [ "PATCH", "/administracion/cuentas/:id/rol" ] => {
+      request: ->(spec) { spec.patch "/administracion/cuentas/#{spec.second_leader.id}/rol", params: { rol: "administradora" } },
+      authorized_actor: ADMIN,
+      authorized: ->(spec) do
+        spec.expect(spec.response).to spec.redirect_to("/administracion/cuentas")
+        spec.expect(spec.second_leader.reload).to spec.be_admin
+      end,
+      unauthorized: ->(spec) do
+        ADMIN_DENIED.call(spec)
+        spec.expect(spec.second_leader.reload).not_to spec.be_admin
+      end
+    },
     # Administración de personas y asignaciones (T1.3 de GL-04): el actor
     # autorizado es una administradora sin asignaciones; el actor sin
     # permisos recibe 404 sin cambios en personas ni asignaciones.

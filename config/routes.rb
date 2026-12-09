@@ -39,6 +39,10 @@ Rails.application.routes.draw do
     get "cuentas/:id/editar", to: "accounts#edit", as: :edit_account
     patch "cuentas/:id", to: "accounts#update", as: :account
     post "cuentas/:id/invitacion", to: "invitations#create", as: :account_invitation
+    # GL-26 (I7; P-98 a P-101): desactivar una cuenta activa y cambiar su
+    # rol, como acciones propias, sin PUT ni borrado.
+    patch "cuentas/:id/desactivar", to: "accounts#deactivate", as: :deactivate_account
+    patch "cuentas/:id/rol", to: "accounts#change_role", as: :account_role
     # T1.3 de GL-04 (P-56): personas y asignaciones. Rutas explícitas, sin
     # PUT ni borrado; terminar es una acción propia, como reenviar.
     get "personas", to: "people#index", as: :people
