@@ -92,6 +92,8 @@
 > (secciones 2, 5.12 y 6). También se agregó GL-28, I8 del Anexo G (T8.1),
 > que se publicó en `a6cb857` y se archivó; su despliegue se difiere al
 > despliegue final conjunto, por decisión de Pablo (secciones 2, 5.13 y 6).
+> También se agregó GL-29, I9 del Anexo G (T9.3 y T9.4), implementado y
+> verificado en local, sin commit (secciones 2, 5.14 y 6).
 
 ## 1. Punto de partida
 
@@ -171,6 +173,7 @@
 | 13 | [GL-25](tickets/GL-25-feed-y-filtros.md) | Feed «Feedback» con alcance, orden y paginación, y filtros sin recargar en el feed y en la ficha (I6, T6.1 y T6.2 del Anexo G; criterios 4.6, 4.7, 4.11, 5.1 a 5.5, 5.7, 5.8 y 5.10; PT-3 y PT-4 en el feed) | **publicado y archivado, no desplegado** (cambio archivado en [`2026-12-08-gl-25-feed-y-filtros`](../openspec/changes/archive/2026-12-08-gl-25-feed-y-filtros/)): pedido por Pablo el 08/12/2026 (M817), con implementación en el mismo paso; P-95 a P-97 decididas por Pablo; `bin/ci` en código 0 con 773 ejemplos y 0 fallos; conformidad visual de Pablo a 1280 px (M819), sin revisión en móvil; publicado en `5adb46f` con el CI [48213696649](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48213696649) en verde, según Pablo (4.1); no se despliega para esta entrega por decisión de Pablo, que puede reconsiderarse después (4.2, M823), y archivado (4.3, M823) | T3.1 y T5.1 (GL-07 y GL-24); alcance de entradas de GL-19 | P-95 a P-97 (decididas) |
 | 14 | [GL-26](tickets/GL-26-ciclo-de-vida-cuentas.md) | Ciclo de vida de cuentas: desactivar cuentas e invalidar sus sesiones, proteger a la última administradora y cuenta con las dos funciones (I7, T7.2 a T7.4 del Anexo G; criterios 1.11, 1.12, 1.21 y 5.11; PT-5, PT-6 y PT-9) | **publicado y archivado, no desplegado** (cambio archivado en [`2026-12-09-gl-26-ciclo-de-vida-cuentas`](../openspec/changes/archive/2026-12-09-gl-26-ciclo-de-vida-cuentas/)): pedido por Pablo el 09/12/2026 (M828), con implementación en el mismo paso; P-98 a P-101 decididas por Pablo, incluida la decisión bloqueante del Anexo G sobre el rol; `bin/ci` en código 0 con 793 ejemplos y 0 fallos; conformidad visual de Pablo a 1280 px (M829), sin revisión en móvil; publicado en `71f9876` con el CI [48280727127](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48280727127) en verde, según Pablo (4.1); no se despliega en esta entrega por decisión de Pablo (4.2, M834), y archivado (4.3, M834) | T7.2: E2 y T4.6; T7.3: T7.2; T7.4: T7.2 y T6.1 (GL-25). T7.1 es GL-18 | P-98 a P-101 (decididas) |
 | 15 | [GL-28](tickets/GL-28-revocacion-administrativa.md) | Revocación administrativa: la administración consulta las comparticiones vigentes con metadatos mínimos y revoca una con motivo obligatorio, sin leer la entrada (I8, T8.1 del Anexo G; criterio 1.13; PT-1 y PT-10) | **publicado y archivado, no desplegado** (cambio archivado en [`2026-12-09-gl-28-revocacion-administrativa`](../openspec/changes/archive/2026-12-09-gl-28-revocacion-administrativa/)): pedido por Pablo el 09/12/2026 (M849), con implementación en el mismo paso, a partir del análisis previo (M847); P-102 a P-109 aprobadas por Pablo, incluida la decisión bloqueante del Anexo G sobre los metadatos; `bin/ci` en código 0 con 818 ejemplos y 0 fallos; conformidad visual de Pablo a 1280 y 375 px y del motivo vacío a 375 px (M850); publicado en `a6cb857` con el CI [48298996951](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48298996951) en verde, según Pablo (4.1); despliegue diferido al despliegue final conjunto, por decisión de Pablo (4.2, M854), y archivado (4.3, M854) | T4.4 (GL-19) y T6.1 (GL-25) | P-102 a P-109 (decididas) |
+| 16 | [GL-29](tickets/GL-29-respaldo-y-errores.md) | Restauración probada y errores sin feedback: la restauración offline de una copia manual cifrada de la base de Render en un PostgreSQL 18.7 descartable, y los errores de base de datos registrados sin el mensaje ni la causa original (I9, T9.3 y T9.4 del Anexo G; RN-5, ADR-8) | **implementado y verificado en local, sin commit** (cambio [`gl-29-respaldo-y-errores`](../openspec/changes/gl-29-respaldo-y-errores/proposal.md)): pedido por Pablo el 09/12/2026 (M860), a partir del análisis de I9 (M855) y del plan aprobado (M859 y M860); P-110 a P-113 aprobadas por Pablo. T9.3, cumplida con alcance acotado según la verificación informada por Pablo: inventario del dump comparado con la base restaurada, sin comparar cada valor con producción | T9.1 (sigue abierta) | P-110 a P-113 (aprobadas) |
 | — | GL-11, tarea 3.3 | Comprobación manual de Pablo y archivo | **cerrado: comprobado, archivado y publicado**; cierre publicado en `259e6bd7086f4718b440768cda00a65661c98f9d` con el CI [47123307431](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/47123307431) en verde (M572): comprobación manual de Pablo conforme (tarea 3.3, M558); 4.1 supersedida, no ejecutada según el criterio original, y 4.2 no aplicable (M560); archivo el 03/12/2026 en [`2026-12-03-gl-11-presentacion-inicio-sesion`](../openspec/changes/archive/2026-12-03-gl-11-presentacion-inicio-sesion/), con la spec nueva `sign-in-presentation` (M561). Antes: pendiente (M245); entorno local preparado para la comprobación de Pablo, y la tarea 3.3 y CA7 aclarados respecto del diseño vigente (M540) | GL-13, GL-15, GL-14, GL-17 y GL-04, si se implementan. **Cumplidas para la comprobación local (M540):** GL-13, GL-15, GL-14 y GL-17, archivados; GL-04 cumple porque T1.2 y T1.3 están implementadas, publicadas y archivadas en esta rama. En ese momento T1.2 no estaba desplegada por ADR-8 (P-71); según el estado informado por Pablo, figura en el código desplegado en Render con `a721699`, sin validación directa desde Render | — |
 
 **Para presentar la entrega (entre el 08/12/2026 y el 09/12/2026):**
@@ -207,11 +210,14 @@ ya no son diferidos.
 - **I8:** T8.1, la consulta y la revocación administrativa de las
   comparticiones, quedó publicada y archivada en GL-28; se desplegará en
   el despliegue final conjunto, por decisión de Pablo.
-- **I9:** GL-22 cubrió T9.2, la entrega real de invitaciones. Siguen T9.3,
-  los backups con restauración probada, y T9.4, el seguimiento de errores
-  sin contenido de feedback. Sobre T9.1, los despliegues de esta entrega se
-  hicieron después de un CI en verde; no se probó que un CI en rojo
-  impida desplegar.
+- **I9:** GL-22 cubrió T9.2, la entrega real de invitaciones. GL-29
+  cubre T9.3, cumplida con alcance acotado (una restauración offline de
+  una copia manual en una base descartable; los respaldos periódicos, la
+  retención y el vencimiento de la base gratuita quedan fuera), y T9.4,
+  los errores de base de datos sin contenido de feedback en los logs;
+  implementado y verificado en local, sin commit. Sobre T9.1, los
+  despliegues de esta entrega se hicieron después de un CI en verde; no se
+  probó que un CI en rojo impida desplegar.
 
 El orden de lo diferido lo decide Pablo. Cada tarea recibe su ID cuando
 se planifique, sin reutilizar números.
@@ -248,7 +254,9 @@ el siguiente después de GL-23, con la misma comprobación; GL-25, el
 siguiente después de GL-24, y GL-26, el siguiente después de GL-25.
 GL-28 es el siguiente libre después de GL-27, que se usó para el
 mantenimiento de una prueba de sistema de invitaciones, con su propio
-ticket y fuera de esta secuencia, como GL-20.
+ticket y fuera de esta secuencia, como GL-20. GL-29 es el siguiente libre
+después de GL-28: no aparece en el repositorio, los cambios de OpenSpec,
+las ramas ni el historial (M860).
 GL-21 es el siguiente libre después de GL-20, que se usó para el
 mantenimiento de una prueba de sistema de T1.3, con su propio ticket: no
 aparece en el repositorio, los cambios de OpenSpec, las ramas ni el
@@ -552,6 +560,20 @@ aprobó al pedir la implementación (M849). Detalle en el
 | P-108 | Motivo en el formulario de cada fila, confirmación del navegador y 20 por página, como P-83, GL-26 y P-97 | decidida |
 | P-109 | En PT-1, la administradora queda asignada por otra administradora, porque P-58 le impide asignarse a sí misma | decidida |
 
+### 5.14. GL-29, I9 (aprobadas por Pablo, 09/12/2026, M860)
+
+El asistente analizó I9 (M855) y presentó un plan con cuatro decisiones y
+su recomendación (M859); Pablo las aprobó al pedir la implementación
+(M860). Detalle en el
+[ticket de GL-29](tickets/GL-29-respaldo-y-errores.md).
+
+| # | Decisión | Estado |
+|---|---|---|
+| P-110 | Un solo ticket, GL-29, para T9.3 y T9.4 | aprobada |
+| P-111 | Errores solo en los logs internos, sin servicio externo (ADR-8, RN-5) | aprobada |
+| P-112 | Un error de base de datos sin manejar se registra con la clase, el código de PostgreSQL, el `request_id` y el backtrace, sin el mensaje ni la causa original, y responde 500; los demás errores no cambian | aprobada |
+| P-113 | T9.3 cumplida con alcance acotado; los respaldos periódicos, la retención y el vencimiento de la base gratuita quedan fuera | aprobada |
+
 ## 6. Próximo paso
 
 1. GL-13: cerrado. Implementado, verificado y archivado, con el archivo
@@ -799,12 +821,17 @@ aprobó al pedir la implementación (M849). Detalle en el
     Pablo (4.1). **No está desplegado en producción:** Pablo decidió
     desplegarlo en el despliegue final conjunto (4.2, M854). Archivado en
     `openspec/changes/archive/2026-12-09-gl-28-revocacion-administrativa/` (4.3, M854).
+19. GL-29 (I9: T9.3 y T9.4, restauración probada y errores sin
+    feedback): pedido por Pablo el 09/12/2026 (M860), con P-110 a P-113
+    aprobadas por Pablo; implementado y verificado en local, sin commit.
+    Siguen T9.1 y, fuera de T9.3, los respaldos periódicos, la retención
+    y el vencimiento de la base gratuita de Render.
 
 GL-13 (M264), GL-15 (18/11/2026, pedido sin número), GL-14 (M395),
 GL-17 (M417, grupos 1 a 3), T1.2 de GL-04 (M442), T1.3 de GL-04
 (01/12/2026), GL-18 (M608), GL-19 (M638), GL-21 (M688), GL-22 (M717 y
 M719), GL-23 (08/12/2026), GL-24 (M797), GL-25 (M817), GL-26 (M828) y
-GL-28 (M849) tienen autorización para implementar. GL-18 y GL-19 están
+GL-28 (M849) y GL-29 (M860) tienen autorización para implementar. GL-18 y GL-19 están
 publicados y archivados; GL-21 está publicado, con el CI remoto en verde,
 y archivado; GL-22 está publicado y desplegado con el envío habilitado
 (`d7a0590` y `a721699`), con la invitación y la aceptación comprobadas

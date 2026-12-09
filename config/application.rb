@@ -36,7 +36,13 @@ module GrowthLog
     # GL-22: production_mail_settings.rb y gmail_api_delivery.rb se requieren
     # de forma explícita desde config/environments/production.rb, antes de que
     # corra Zeitwerk.
-    config.autoload_lib(ignore: %w[assets tasks production_mail_settings.rb gmail_api_delivery.rb])
+    config.autoload_lib(ignore: %w[assets tasks production_mail_settings.rb gmail_api_delivery.rb database_error_redaction.rb])
+
+    # GL-29 (I9, T9.4; P-112): los errores de base de datos se registran sin
+    # el mensaje ni la causa original, que pueden copiar la fila rechazada.
+    # Va justo debajo de DebugExceptions, que es quien escribe el log.
+    require_relative "../lib/database_error_redaction"
+    config.middleware.insert_after ActionDispatch::DebugExceptions, DatabaseErrorRedaction
 
     # Configuration for the application, engines, and railties goes here.
     #
