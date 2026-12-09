@@ -462,6 +462,18 @@ código vence a las 72 horas y sirve una sola vez.
   aceptar. `ninguno` como valor único retira todos los dominios y revoca
   para siempre las invitaciones pendientes. Después de cambiarla, reiniciá
   el servidor y abrí «Cuentas», que reconcilia la lista.
+- **Qué dominios se pueden nombrar (P-114, GL-30):** cualquier dominio
+  nombrado explícitamente en la lista, incluidos proveedores públicos como
+  `gmail.com`. Se compara el dominio completo: `gmail.com` no permite
+  `mail.gmail.com` ni `gmail.co`. Con un proveedor público, una
+  administradora puede invitar a cualquier cuenta de ese proveedor.
+- **Valor previsto para producción (GL-30), pendiente de que Pablo lo
+  aplique en Render; no está aplicado ni comprobado:**
+  `wpify.app,lidr.co,auntap.com,gmail.com`. Tiene que conservar
+  `wpify.app` y `lidr.co`: si la lista guardada los pierde, la siguiente
+  operación de invitación cierra sus períodos y revoca para siempre sus
+  invitaciones pendientes (P-67). Revisá el valor completo antes de
+  guardar; rige después del siguiente despliegue o reinicio.
 - **Correo en local:** no sale de la máquina. Queda en `tmp/mails/`, un
   archivo por destinatario, con el enlace de aceptación y el código.
   `tmp/` no se versiona.

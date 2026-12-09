@@ -16,6 +16,18 @@ RSpec.describe InvitationDomains do
       expect(configuration.allows?("equipo.example.test")).to be(false)
     end
 
+    it "permite un proveedor público solo si está nombrado, sin subdominios ni parecidos (GL-30, P-114)" do
+      configuration = described_class.configuration("example.test,auntap.com,gmail.com")
+
+      expect(configuration).to be_valid
+      expect(configuration.domains).to eq(%w[ example.test auntap.com gmail.com ])
+      expect(configuration.allows?("auntap.com")).to be(true)
+      expect(configuration.allows?("gmail.com")).to be(true)
+      %w[ otro.test mail.gmail.com gmail.co ].each do |domain|
+        expect(configuration.allows?(domain)).to be(false), "#{domain} no debería estar permitido"
+      end
+    end
+
     it "«ninguno» como valor único es el retiro intencional de todos" do
       configuration = described_class.configuration(" Ninguno ")
 

@@ -86,6 +86,33 @@ RSpec.describe "Invitaciones de cuentas", type: :request do
       expect(invitation_mails).to be_empty
     end
 
+    # GL-30 (P-114): un dominio nombrado en la lista se permite aunque sea un
+    # proveedor público. Las direcciones son ficticias y el correo queda
+    # capturado en la prueba: no sale de la aplicación.
+    context "con dominios nombrados explícitamente, incluido un proveedor público (GL-30, P-114)" do
+      before { configure_invitation_domains("example.test,auntap.com,gmail.com") }
+
+      %w[ invitacion.ficticia.gl30@auntap.com invitacion.ficticia.gl30@gmail.com ].each do |email|
+        it "invita a #{email.split('@').last}: crea la cuenta y envía el correo" do
+          expect { invite(email: email, confirmed: true) }.to change(User, :count).by(1).and change(Invitation, :count).by(1)
+
+          expect(response).to redirect_to("/administracion/cuentas")
+          expect(User.find_by!(email_address: email)).to be_invited
+          expect(invitation_mails.last.to).to eq([ email ])
+        end
+      end
+
+      %w[ lara@otro.test lara@mail.gmail.com lara@gmail.co ].each do |email|
+        it "rechaza #{email.split('@').last} con 422, sin cuenta ni correo" do
+          expect { invite(email: email, confirmed: true) }.not_to change(User, :count)
+
+          expect(response).to have_http_status(:unprocessable_content)
+          expect(page.at_css("#email_address-error").text).to include("dominio")
+          expect(invitation_mails).to be_empty
+        end
+      end
+    end
+
     it "con «ninguno» responde 422 e informa que no hay dominios permitidos" do
       configure_invitation_domains("ninguno")
 
