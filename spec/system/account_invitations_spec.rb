@@ -17,6 +17,18 @@ RSpec.describe "Invitaciones en el navegador", type: :system do
     expect(page).to have_button("Cerrar sesión")
   end
 
+  # Mantenimiento de pruebas (GL-27, como GL-20): los formularios de
+  # invitación tienen Turbo desactivado, así que cada envío carga un documento
+  # nuevo. Si una aserción con filtro de texto toma un nodo del documento
+  # anterior y el documento cambia antes de leerlo, Chrome responde «Node with
+  # given id does not belong to the document», que Capybara 3.40 no reintenta.
+  # Esta espera busca algo que solo tiene el documento nuevo, con XPath y
+  # `visible: :all`, sin consultas por nodo; cuando aparece, las aserciones
+  # siguientes ya leen el documento nuevo. Sin esperas fijas ni reintentos.
+  def expect_new_document_with(xpath)
+    expect(page).to have_xpath(xpath, visible: :all)
+  end
+
   def primary_text_color(label)
     page.evaluate_script("getComputedStyle(Array.from(document.querySelectorAll('main .button-primary')).find(e => e.textContent.trim() === #{label.to_json})).color")
   end
@@ -31,6 +43,7 @@ RSpec.describe "Invitaciones en el navegador", type: :system do
       fill_in "Correo", with: "lara.lider@example.test"
       click_button "Revisar la invitación"
 
+      expect_new_document_with("//h1[normalize-space()='Confirmar la invitación']")
       expect(page).to have_css("h1", text: "Confirmar la invitación")
       expect(page).to have_text("lara.lider@example.test")
       expect(User.where(email_address: "lara.lider@example.test")).to be_empty
@@ -38,6 +51,7 @@ RSpec.describe "Invitaciones en el navegador", type: :system do
 
       click_button "Confirmar e invitar"
 
+      expect_new_document_with("//p[contains(concat(' ', normalize-space(@class), ' '), ' flash-notice ')][normalize-space()='Invitación enviada a lara.lider@example.test.']")
       expect(page).to have_text("Invitación enviada a lara.lider@example.test.")
       expect(page).to have_css("li.account-row", text: "Lara Líder")
       expect(page.evaluate_script("document.documentElement.scrollWidth <= document.documentElement.clientWidth")).to be(true)
