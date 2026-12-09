@@ -14,6 +14,8 @@
 | M820 | 2026-12-09 02:28:38 | stage parcial y commit local | [Stage y commit local de GL-25](M820-2026-12-09-stage-commit-5adb46f.md) |
 | M821 | 2026-12-09 02:30:36 | push y consulta de solo lectura | [Publicación de 5adb46f](M821-2026-12-09-push-5adb46f.md) |
 | M822 | 2026-12-09 02:32:53 | consulta de solo lectura | [CI de 5adb46f](M822-2026-12-09-ci-5adb46f.md) |
+| M823 | 2026-12-09 02:37:59 | registro de una decisión, archivo del cambio, registro de prompts, commit, push y consulta de solo lectura | [Cierre de GL-25 sin despliegue, archivo y publicación](M823-2026-12-09-cierre-sin-despliegue.md) |
+| M825 | 2026-12-09 02:44:20 | registro de prompts | [Registro de M823 y del CI de 9218668](M825-2026-12-09-registro-m823.md) |
 
 GL-25 implementa I6 del Anexo G: el feed «Feedback» con las entradas
 visibles, más recientes primero y solo listas por defecto, con filtros
@@ -31,4 +33,8 @@ el commit `5adb46f`, M821 lo publicó (`e7f8e73..5adb46f`) y M822, escrito
 directamente en Claude Code, encontró el CI en `success`, con 773
 ejemplos y 0 fallos. En M823 Pablo decidió no desplegar GL-25 para esta
 entrega (puede reconsiderarse después), y el cambio se archivó. M820 a
-M822 se registraron en M823, que no se registra en ese paso.
+M822 se registraron en M823, que publicó el cierre en `9218668`
+(`5adb46f..9218668`). M824 repitió el texto de M822, sin registro propio;
+según informó Pablo, el CI de `9218668` terminó en `success`, con 773
+ejemplos y 0 fallos. M823 se registró en M825, y M825, en M826, que no se
+registra en ese paso.
