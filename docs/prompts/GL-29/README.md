@@ -21,6 +21,8 @@
 | M867 | 2026-12-09 18:28:52 | stage, commit y push | [Commit documental de GL-27, GL-28 y GL-29](M867-2026-12-09-commit-documental.md) |
 | M868 | 2026-12-09 18:30:31 | consulta de solo lectura y registro documental | [CI de `b63cf04`](M868-2026-12-09-ci-b63cf04.md) |
 | M870 | 2026-12-09 18:33:21 | consulta de solo lectura y registro documental | [Confirmar el CI de `b63cf04`](M870-2026-12-09-confirmar-ci-b63cf04.md) |
+| M871 | 2026-12-09 18:35:21 | stage, commit y push | [Commit de M867, M868 y M870](M871-2026-12-09-commit-m867-m870.md) |
+| M872 | 2026-12-09 18:37:44 | consulta de solo lectura y registro documental | [CI de `30324b6`](M872-2026-12-09-ci-30324b6.md) |
 
 M855 pidió analizar I9 antes de implementar, sin cambios; el asistente
 comprobó en local que un error de PostgreSQL copiaba la fila rechazada en
@@ -48,4 +50,7 @@ con `test` pendiente. M869, reenvío idéntico sin registro propio, lo
 encontró en `success` al primer intento, con los cuatro jobs en success y
 821 ejemplos y 0 fallos. M867 y M868 se registraron en M868, y M869 se
 anotó en M868. M870 confirmó ese resultado terminal del intento 1 y se
-registró en el mismo paso.
+registró en el mismo paso. M871 publicó M867, M868 y M870 en `30324b6`, y
+M872 encontró su CI [48375721442](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48375721442) en `success` al primer intento, con los cuatro
+jobs en success y 821 ejemplos y 0 fallos. M871 y M872 se registraron en
+M872.
