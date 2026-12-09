@@ -6,8 +6,12 @@
 > cambios de OpenSpec, las ramas ni el historial. Como GL-20, no se suma al
 > [plan de la entrega final](../plan-entrega-final.md) y no tiene cambio de
 > OpenSpec: toca solo una prueba y no cambia requisitos.
-> **Estado (09/12/2026): implementado y verificado en local, sin commit.**
-> Pedido por Pablo (M842).
+> **Estado (09/12/2026): publicado, con el CI remoto en verde al primer
+> intento.** Pedido por Pablo (M842). Commit `65d59e5` y CI
+> [48293159307](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48293159307)
+> en `success` (M843 y M844). **Ampliación (09/12/2026, M860):** los
+> otros dos ejemplos con envíos sin Turbo, implementada y verificada en
+> local, sin commit.
 
 ## Problema
 
@@ -56,6 +60,7 @@ reintentos.
 - Código de la aplicación: el comportamiento no cambia.
 - Los otros ejemplos del archivo. «Corregir los datos vuelve al formulario»
   tiene la misma carrera (ver Evidencia) y queda como pendiente aparte.
+  Se sumó después, a pedido de Pablo (ver «Ampliación»).
 - OpenSpec y el plan.
 
 ## Evidencia (local, 09/12/2026)
@@ -71,9 +76,55 @@ reintentos.
   - `bin/ci` en código 0, con 793 ejemplos y 0 fallos;
   - `openspec validate --all --strict`: 26 de 26.
 
+## Publicación (09/12/2026)
+
+- **Commit (M843):** `65d59e5d7c3c2b16c8359fe6f58cc67e99cf6bc6`
+  («test(gl-27): estabilizar prueba de sistema de invitaciones»), sobre
+  `234a357`, con la prueba, este ticket y los registros de prompts.
+- **Publicación (M843):** push fast-forward de un solo commit en
+  `growth-log-publico/feature/entrega-final-pp`, sin force y sin `origin`,
+  con la cuenta `pablo-wpify`; después se restauró `ppeuscovich-collab`.
+- **CI [48293159307](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48293159307) (M844, con M845 y M846):**
+  `success` al primer intento, con `scan_ruby`, `scan_js`, `lint` y
+  `test` en verde y 793 ejemplos y 0 fallos, según el resultado informado
+  por Pablo (M848).
+- **Alcance de esta evidencia:** es la primera corrida remota con el
+  ajuste. La evidencia de estabilidad adicional sigue siendo la local: 200
+  de 200 corridas de `[1:1,1:2]`.
+
+## Ampliación: los otros dos ejemplos (09/12/2026, M860)
+
+Pedida por Pablo en M860, después del plan de M859. Mismo patrón, solo en
+`spec/system/account_invitations_spec.rb`, sin cambios de código, esperas
+fijas ni reintentos:
+
+- **«Corregir los datos» vuelve al formulario con los datos (línea
+  61):** espera el título «Confirmar la invitación» después de «Revisar la
+  invitación» y el título «Invitar una cuenta» después de «Corregir los
+  datos».
+- **Corrige el correo de una cuenta invitada (línea 72):** espera el
+  título «Confirmar la corrección» después de «Revisar la corrección» y el
+  aviso «Correo corregido. Invitación enviada a …» después de «Confirmar y
+  enviar».
+
+**Evidencia local, antes del ajuste (corridas aisladas):**
+
+- «Corregir los datos»: 2 corridas con fallas de 80, con el mismo
+  `UnknownError` («Node with given id does not belong to the document»).
+- «Corrige el correo»: **no se reprodujo**, con 0 fallas en 80 corridas y
+  0 en otras 80 con todos los núcleos de la CPU ocupados. El ajuste en ese
+  ejemplo es preventivo: tiene los mismos dos envíos sin Turbo seguidos de
+  aserciones con filtro de texto.
+
+**Evidencia local, después del ajuste:**
+
+- los dos ejemplos juntos (`:61:72`): 200 de 200 corridas en verde (400
+  ejemplos);
+- archivo completo: 20 de 20 corridas en verde (120 ejemplos);
+- `bin/ci` en código 0, con 821 ejemplos y 0 fallos, junto con GL-29;
+- `openspec validate --all --strict`: 27 de 27, con el cambio de GL-29
+  activo.
+
 ## Pendiente
 
-- Commit, push y CI remoto, con autorización.
-- Estabilizar con el mismo patrón los otros ejemplos del archivo con envíos
-  sin Turbo («Corregir los datos» y «corrige el correo de una cuenta
-  invitada»), si Pablo lo decide.
+- Commit, push y CI remoto de la ampliación, con autorización.

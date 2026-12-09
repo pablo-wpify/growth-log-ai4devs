@@ -63,8 +63,10 @@ RSpec.describe "Invitaciones en el navegador", type: :system do
     fill_in "Nombre", with: "Lara Líder"
     fill_in "Correo", with: "lara.lider@example.test"
     click_button "Revisar la invitación"
+    expect_new_document_with("//h1[normalize-space()='Confirmar la invitación']")
     click_button "Corregir los datos"
 
+    expect_new_document_with("//h1[normalize-space()='Invitar una cuenta']")
     expect(page).to have_css("h1", text: "Invitar una cuenta")
     expect(page).to have_field("Nombre", with: "Lara Líder")
   end
@@ -76,9 +78,11 @@ RSpec.describe "Invitaciones en el navegador", type: :system do
 
     fill_in "Correo corregido", with: "lara.lider@example.test"
     click_button "Revisar la corrección"
+    expect_new_document_with("//h1[normalize-space()='Confirmar la corrección']")
     expect(page).to have_css("h1", text: "Confirmar la corrección")
 
     click_button "Confirmar y enviar"
+    expect_new_document_with("//p[contains(concat(' ', normalize-space(@class), ' '), ' flash-notice ')][normalize-space()='Correo corregido. Invitación enviada a lara.lider@example.test.']")
     expect(page).to have_text("Correo corregido. Invitación enviada a lara.lider@example.test.")
     expect(user.reload.email_address).to eq("lara.lider@example.test")
   end

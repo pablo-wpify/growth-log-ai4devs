@@ -12,6 +12,9 @@
 | M675 | 2026-12-06 23:08:33 | registro de un mantenimiento | [Documentar la estabilización como GL-20](M675-2026-12-06-documentar-gl-20.md) |
 | M681 | 2026-12-06 23:23:34 | seguimiento de la publicación | [Publicación de GL-20](M681-2026-12-06-publicacion-gl-20.md) |
 | M842 | 2026-12-09 11:08:22 | mantenimiento de pruebas | [Estabilizar la prueba de sistema de invitaciones (GL-27)](M842-2026-12-09-estabilizar-prueba-invitaciones.md) |
+| M843 | 2026-12-09 11:36:24 | commit y push | [Commit y publicación de GL-27](M843-2026-12-09-commit-push-gl-27.md) |
+| M844 | 2026-12-09 11:38:00 | consulta de solo lectura | [CI de GL-27](M844-2026-12-09-ci-65d59e5.md) |
+| M848 | 2026-12-09 11:46:30 | registro documental | [Registro de la publicación de GL-27](M848-2026-12-09-registro-publicacion-gl-27.md) |
 
 Mantenimiento de pruebas que no pertenece al ticket en curso, separado de
 la [etapa de seguridad de dependencias](../mantenimiento-dependencias/README.md).
@@ -51,3 +54,15 @@ CI del cierre de GL-26 y pasó al reintentar solo `test`. Se documentó como
 OpenSpec ni plan. En local: 4 corridas con fallas de 80 antes y 200 de 200
 después. Otro ejemplo del archivo, «Corregir los datos», tiene la misma
 carrera y queda pendiente. M842 se registró en el mismo paso, a pedido.
+M843 publicó GL-27 en `65d59e5`, y M844 (con M845 y M846, reenvíos
+idénticos sin registro propio) siguió su CI
+[48293159307](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48293159307) hasta `success` al primer intento, con
+793 ejemplos y 0 fallos: la primera corrida remota con el ajuste. M848
+registró la publicación; M847, el análisis de I8, queda para la etapa de
+I8. M859 y M860, registrados en la [etapa de GL-29](../GL-29/README.md)
+porque también cubren I9, pidieron y aprobaron estabilizar con el mismo
+patrón los otros dos ejemplos con envíos sin Turbo: «Corregir los datos»
+(2 corridas con fallas de 80 antes) y «corrige el correo de una cuenta
+invitada» (sin fallas en 160 corridas antes, 80 de ellas con la CPU
+cargada; ajuste preventivo). Después, 200 de 200 corridas de los dos
+ejemplos y 20 de 20 del archivo completo; sin commit.
