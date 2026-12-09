@@ -3,9 +3,13 @@
 > Ticket de la entrega final de Growth Log. GL-28 es el siguiente ID libre
 > después de GL-27: no aparece en el repositorio, los cambios de OpenSpec,
 > las ramas ni el historial. Cambio de OpenSpec:
-> [`gl-28-revocacion-administrativa`](../../openspec/changes/gl-28-revocacion-administrativa/proposal.md).
-> **Estado (09/12/2026): implementado y verificado en local, sin commit,
-> con la conformidad visual de Pablo (M850)** sobre la sección a 1280 y
+> [`gl-28-revocacion-administrativa`](../../openspec/changes/archive/2026-12-09-gl-28-revocacion-administrativa/proposal.md),
+> archivado (M854).
+> **Estado (09/12/2026): publicado en `a6cb857`, con el CI remoto en verde
+> según Pablo ([48298996951](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48298996951), 818 ejemplos y 0 fallos;
+> tarea 4.1), y archivado; no está desplegado en producción.** El
+> despliegue se hará en el despliegue final conjunto, por decisión de Pablo
+> (M854). Conformidad visual de Pablo (M850) sobre la sección a 1280 y
 > 375 px y el estado de motivo vacío a 375 px; no se revisaron otros
 > tamaños. Pedido por Pablo
 > («Implementemos I8 / T8.1 como GL-28», M849), con documentación SDD e
@@ -66,7 +70,23 @@ tenía una prueba de punta a punta que incluyera el feed.
 - Ampliar la autorización del autor o de la administración sobre entradas.
 - Despliegue: lo decide Pablo después de publicar.
 
+## Publicación y cierre (09/12/2026)
+
+- **Commit (M851):** `a6cb8579e129fcc8ece2ff6cb9cd65b7171526e3`
+  («feat(gl-28): revocar comparticiones desde la administración»), sobre
+  `65d59e5`.
+- **Publicación (M851):** push fast-forward de un solo commit en
+  `growth-log-publico/feature/entrega-final-pp`, sin force y sin `origin`,
+  con la cuenta `pablo-wpify`; después se restauró `ppeuscovich-collab`.
+- **CI [48298996951](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48298996951) (M852 y M853):** `success` al
+  primer intento, con `scan_ruby`, `scan_js` y `lint` en success y `test`
+  con 818 ejemplos y 0 fallos, según el resultado informado por Pablo
+  (M854).
+- **Despliegue:** diferido al despliegue final conjunto, por decisión de
+  Pablo (M854). No está desplegado en producción.
+- **Archivo (M854):** cambio archivado en
+  [`openspec/changes/archive/2026-12-09-gl-28-revocacion-administrativa`](../../openspec/changes/archive/2026-12-09-gl-28-revocacion-administrativa/).
+
 ## Pendiente
 
-- Commit, push y CI remoto, con autorización.
-- Despliegue y archivo, si Pablo los decide.
+- Desplegar GL-28 en el despliegue final conjunto y comprobarlo.

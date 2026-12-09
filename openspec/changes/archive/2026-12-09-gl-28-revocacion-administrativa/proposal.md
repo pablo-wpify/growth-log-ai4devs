@@ -1,8 +1,10 @@
 # Proposal
 
-> **Implementado y verificado en local, sin commit (09/12/2026).** Con la
-> conformidad visual de Pablo a 1280 y 375 px y del motivo vacío (M850).
-> Fuente:
+> **Publicado y archivado, no desplegado (09/12/2026).** Conformidad
+> visual de Pablo a 1280 y 375 px y del motivo vacío (M850). Publicado en
+> `a6cb857`, con el CI remoto en verde según Pablo (4.1); el despliegue se
+> difiere al despliegue final conjunto (4.2, M854) y el cambio está
+> archivado (4.3, M854). Fuente:
 > `docs/tickets/GL-28-revocacion-administrativa.md`.
 
 ## Why

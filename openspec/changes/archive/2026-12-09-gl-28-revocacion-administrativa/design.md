@@ -1,7 +1,9 @@
 # Design
 
-> Implementado y verificado en local, sin commit (09/12/2026), con la
-> conformidad visual de Pablo (M850). Fuente:
+> Publicado y archivado, no desplegado (09/12/2026). Conformidad visual de
+> Pablo (M850). Publicado en `a6cb857`, con el CI remoto en verde según
+> Pablo (4.1); el despliegue se difiere al despliegue final conjunto, por
+> decisión de Pablo (4.2, M854), y archivado (4.3, M854). Fuente:
 > `docs/tickets/GL-28-revocacion-administrativa.md`.
 
 ## Context
@@ -104,3 +106,12 @@ de paginación que el feed. Sin correos, por minimización de datos.
   conformidad, sin cambios pedidos. Alcance: solo esos tres casos; no se
   revisaron otros tamaños ni el motivo vacío a 1280 px.
 - **Verificación local:** ver las tareas 3.1 a 3.3.
+- **Publicación (4.1):** commit `a6cb857` (M851) y CI [48298996951](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48298996951) en
+  `success` al primer intento, con 818 ejemplos y 0 fallos en `test`, según
+  Pablo (M854).
+- **Despliegue (4.2):** diferido al despliegue final conjunto, por
+  decisión de Pablo (M854). GL-28 no está desplegado en producción.
+- **Archivo (4.3, M854):** `openspec validate --all --strict` dio 27 de 27
+  antes del archivo y 26 de 26 después, sin ajustes editoriales. Deltas
+  aplicados: `authorization` (1 modificado), `entry-sharing` (2 agregados)
+  y `people-administration` (1 modificado).
