@@ -79,7 +79,11 @@ existen.
 
 #### Scenario: Cabecera en «Personas»
 - **WHEN** un líder abre el listado «Personas»
-- **THEN** la cabecera está arriba, muestra «Growth Log», «Personas» marcado como destino actual, su nombre y «Cerrar sesión», y no muestra «Feedback» ni «Administración»
+- **THEN** la cabecera está arriba, muestra «Growth Log», «Personas» marcado como destino actual, «Feedback», su nombre y «Cerrar sesión», y no muestra «Administración»
+
+#### Scenario: Cabecera en «Feedback»
+- **WHEN** un líder abre «Feedback» (GL-25)
+- **THEN** «Feedback» queda marcado como destino actual y «Personas» no
 
 ### Requirement: Pantallas angostas
 A 375 px de ancho, toda página con sesión SHALL verse sin desplazamiento

@@ -1,7 +1,10 @@
 # Design
 
-> Implementado y verificado en local, sin commit (08/12/2026). Conformidad
-> visual de Pablo a 1280 px (M819); el móvil no se revisó. Fuente:
+> Publicado y archivado, no desplegado (09/12/2026). Conformidad
+> visual de Pablo a 1280 px (M819); el móvil no se revisó. Publicado en
+> `5adb46f`, con el CI remoto en verde según Pablo (4.1); no desplegado en
+> producción por decisión de Pablo para esta entrega (4.2) y archivado
+> (4.3, M823). Fuente:
 > `docs/tickets/GL-25-feed-y-filtros.md`.
 
 ## Context
@@ -152,3 +155,26 @@ M819); el móvil no se revisó.
   automáticas de la cabecera y del desplazamiento horizontal.
 - **Pendiente, cada paso con su autorización:** commit, push y CI remoto
   (4.1), despliegue si Pablo lo decide (4.2) y archivo (4.3).
+
+### Publicación y cierre sin despliegue (09/12/2026, tareas 4.1 y 4.2, M820 a M823)
+
+- **Stage y commit (M820):** 31 rutas de GL-25; en `prompts.md`, solo su
+  fila, separada con un parche aplicado con `git apply --cached`. Commit
+  `5adb46f` («feat(gl-25): agregar feed y filtros de feedback»).
+- **Push (M821):** `e7f8e73..5adb46f` en
+  `growth-log-publico/feature/entrega-final-pp`, sin force, con la cuenta
+  `pablo-wpify`.
+- **CI remoto, según informó Pablo (M823):**
+  [48213696649](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48213696649),
+  en `success`: `scan_ruby`, `scan_js`, `lint` y `test` en success, con
+  773 ejemplos y 0 fallos.
+- **Decisión de Pablo (M823):** GL-25 no se despliega ahora. La tarea 4.2
+  se cierra para esta entrega como decisión de alcance; el despliegue
+  puede reconsiderarse después. Está publicado y con el CI en verde, pero
+  **no está en producción**.
+- **Archivo (4.3, M823):** `openspec archive gl-25-feed-y-filtros -y`
+  creó la spec `feedback-feed` y aplicó los cambios a `people-browsing` y
+  `visual-language` (7 agregados y 3 modificados). El Purpose de la spec
+  nueva quedó con el texto provisorio y la validación estricta lo
+  rechazó; se escribió el Purpose a partir de la propuesta, sin cambiar
+  requisitos, y dio 25 de 25.

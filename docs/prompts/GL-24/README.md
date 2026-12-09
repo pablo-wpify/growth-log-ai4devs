@@ -18,6 +18,8 @@
 | M807 | 2026-12-08 23:16:34 | consulta de solo lectura | [Estado del CI de 2944f8c](M807-2026-12-08-ci-2944f8c.md) |
 | M808 | 2026-12-08 23:17:09 | consulta de solo lectura | [Seguimiento del CI de 2944f8c](M808-2026-12-08-seguimiento-ci.md) |
 | M810 | 2026-12-08 23:19:06 | registro de prompts, commit, push y consulta de solo lectura | [Registro de M806 a M808 y publicación](M810-2026-12-08-registro-m806-m808.md) |
+| M814 | 2026-12-08 23:23:36 | registro de prompts, commit, push y consulta de solo lectura | [Registro de M810 y publicación](M814-2026-12-08-registro-m810.md) |
+| M815 | 2026-12-08 23:25:14 | consulta de solo lectura | [CI de e7f8e73](M815-2026-12-08-ci-e7f8e73.md) |
 
 GL-24 implementa I5 del Anexo G (T5.1, PT-11): con la asignación
 terminada, «Personas» lista las entradas propias sobre esa persona con los
@@ -44,4 +46,6 @@ fallos. M806 a M808 se registraron en M810, que los publicó en `d42c0f4`
 (`2944f8c..d42c0f4`). M811, M812 y M813 repitieron el texto de M808 y no
 tienen registro propio: en las dos primeras `test` seguía en ejecución, y
 en M813 el CI terminó en `success`, con 753 ejemplos y 0 fallos. M810 se
-registró en M814, que no se registra en ese paso.
+registró en M814, que lo publicó en `e7f8e73` (`d42c0f4..e7f8e73`). M815
+(«tests?») encontró ese CI en ejecución, y M816, otra repetición de M808
+sin registro propio, también. M814 y M815 se registraron en M819.

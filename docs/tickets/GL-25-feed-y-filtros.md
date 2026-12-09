@@ -3,14 +3,18 @@
 > Ticket de la entrega final de Growth Log. GL-25 es el siguiente ID libre
 > después de GL-24: no aparece en el repositorio, los cambios de OpenSpec,
 > las ramas ni el historial. Cambio de OpenSpec:
-> [`gl-25-feed-y-filtros`](../../openspec/changes/gl-25-feed-y-filtros/proposal.md).
-> **Estado (08/12/2026): implementado y verificado en local, sin commit.**
+> [`gl-25-feed-y-filtros`](../../openspec/changes/archive/2026-12-08-gl-25-feed-y-filtros/proposal.md),
+> archivado (M823).
+> **Estado (09/12/2026): publicado en `5adb46f`, con el CI remoto en verde
+> según Pablo ([48213696649](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48213696649), 773 ejemplos y 0
+> fallos; tarea 4.1), y archivado; no está en producción.**
 > Pedido por Pablo («Implementemos I6 del Anexo G: T6.1 (feed) y T6.2
 > (filtros)»), con documentación SDD e implementación en el mismo paso.
 > P-95 a P-97 son respuestas de Pablo a una sola consulta del asistente.
 > Conformidad visual de Pablo a 1280 px sobre las capturas del feed y de
-> los filtros de la ficha (M819); el móvil no se revisó. Faltan commit,
-> push, CI remoto y archivo.
+> los filtros de la ficha (M819); el móvil no se revisó. **No está en
+> producción:** Pablo decidió no desplegarlo para esta entrega (M823); el
+> despliegue puede reconsiderarse después. El cambio está archivado.
 
 ## Problema
 

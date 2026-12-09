@@ -1,8 +1,10 @@
 # Proposal
 
-> **Implementado y verificado en local, sin commit (08/12/2026).** Pedido
+> **Publicado y archivado, no desplegado (09/12/2026).** Pedido
 > por Pablo; P-95 a P-97 decididas por Pablo; conformidad visual a 1280 px
-> (M819). Fuente:
+> (M819). Publicado en `5adb46f`, con el CI remoto en verde según Pablo
+> (4.1); no desplegado en producción por decisión de Pablo para esta
+> entrega (4.2) y archivado (4.3, M823). Fuente:
 > `docs/tickets/GL-25-feed-y-filtros.md`.
 
 ## Why

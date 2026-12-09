@@ -9,8 +9,8 @@ fuera del alcance, de solo lectura y sin funciones que todavía no existen.
 
 ### Requirement: Navegación con sesión
 Toda página con sesión SHALL mostrar una cabecera con el nombre de la
-aplicación, el enlace «Personas», el nombre de la cuenta y la acción
-«Cerrar sesión». Solo para una cuenta administradora activa, la cabecera
+aplicación, los enlaces «Personas» y «Feedback» (GL-25), el nombre de la
+cuenta y la acción «Cerrar sesión». Solo para una cuenta administradora activa, la cabecera
 SHALL mostrar además el enlace «Administración», que lleva a la
 administración de personas. Las páginas sin sesión
 MUST NOT mostrarla. Tras iniciar sesión, la página de inicio SHALL ser el
@@ -18,7 +18,7 @@ listado «Personas».
 
 #### Scenario: Después de iniciar sesión
 - **WHEN** una cuenta activa inicia sesión
-- **THEN** llega al listado «Personas» y la cabecera muestra «Personas», su nombre y «Cerrar sesión»
+- **THEN** llega al listado «Personas» y la cabecera muestra «Personas», «Feedback», su nombre y «Cerrar sesión»
 
 #### Scenario: Página de inicio de sesión
 - **WHEN** se pide el formulario de inicio de sesión sin sesión
@@ -26,7 +26,7 @@ listado «Personas».
 
 #### Scenario: Cabecera de una administradora
 - **WHEN** una administradora abre «Personas»
-- **THEN** la cabecera muestra «Personas», «Administración», su nombre y «Cerrar sesión»
+- **THEN** la cabecera muestra «Personas», «Feedback», «Administración», su nombre y «Cerrar sesión»
 
 #### Scenario: Cabecera de un líder
 - **WHEN** un líder sin rol de administrador abre «Personas»
@@ -134,10 +134,10 @@ de la persona, también cuando se pide por URL directa.
 El listado «Personas» MUST NOT ofrecer formularios ni acciones salvo
 «Cerrar sesión», la búsqueda, el filtro, el orden, «Limpiar filtros» y
 «Registrar la primera». La ficha MUST NOT ofrecer más acciones que
-«Cerrar sesión», «Captura rápida», «+ Feedback» con su formulario y los
-enlaces de la cronología al detalle de cada entrada visible. Crear,
-editar o asignar personas, solo en la administración. Ninguna de las dos
-MUST ofrecer compartir, filtros de entradas ni feed.
+«Cerrar sesión», «Captura rápida», «+ Feedback» con su formulario, los
+filtros de la cronología (GL-25) y los enlaces de la cronología al
+detalle de cada entrada visible. Crear, editar o asignar personas, solo
+en la administración. Ninguna de las dos MUST ofrecer compartir.
 
 #### Scenario: Acciones disponibles
 - **WHEN** un líder abre el listado «Personas»
@@ -145,7 +145,7 @@ MUST ofrecer compartir, filtros de entradas ni feed.
 
 #### Scenario: Acciones disponibles en la ficha
 - **WHEN** un líder abre una ficha
-- **THEN** el único formulario es «Cerrar sesión», los accesos para registrar feedback son «Captura rápida» y «+ Feedback», y no hay compartir, filtros ni enlaces de administración
+- **THEN** el único formulario es «Cerrar sesión», los accesos para registrar feedback son «Captura rápida» y «+ Feedback», y los filtros de la cronología no son un formulario, y no hay compartir ni enlaces de administración
 
 ### Requirement: Aviso de privacidad en la ficha
 La ficha de una persona del alcance SHALL mostrar una sola vez, con un
@@ -432,3 +432,20 @@ entrada. MUST NOT enlazar a la ficha ni mostrar otros datos de ella.
 #### Scenario: Reasignación
 - **WHEN** el líder vuelve a quedar asignado a la persona
 - **THEN** sus entradas sobre ella salen de la sección y vuelven a la ficha
+
+### Requirement: Filtros de la cronología de la ficha
+La cronología de la ficha SHALL ofrecer filtros por estado («Todos»,
+«Listas», «Borradores»), señal y dimensión, que actúan en el navegador
+sobre las entradas que el servidor ya mostró con el alcance de la cuenta,
+sin recargar la página (4.6, P-96). Por defecto SHALL mostrar todas. Con
+algún filtro activo SHALL ofrecer «Limpiar filtros» (4.7). Los filtros
+MUST NOT cambiar el resumen por dimensión. Sin JavaScript, los controles
+quedan ocultos y se ve la cronología completa.
+
+#### Scenario: Filtrar la cronología
+- **WHEN** un líder con una entrada lista positiva de Entrega y un borrador elige «Listas» y después la señal «Positivo»
+- **THEN** la cronología muestra solo la entrada lista, sin recargar la página, y el resumen no cambia
+
+#### Scenario: Limpiar y sin resultados
+- **WHEN** los filtros no dejan ninguna entrada y el líder usa «Limpiar filtros»
+- **THEN** primero ve «Ninguna entrada coincide con los filtros» y después la cronología completa

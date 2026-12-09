@@ -11,6 +11,9 @@
 | M817 | 2026-12-08 23:26:36 | fase documental e implementación (SDD) | [Feed y filtros (GL-25, I6, T6.1 y T6.2)](M817-2026-12-08-feed-y-filtros.md) |
 | M818 | 2026-12-09 02:23:13 | consulta | [Ubicación de las capturas de GL-25](M818-2026-12-09-ubicacion-capturas.md) |
 | M819 | 2026-12-09 02:25:51 | conformidad visual y registro de prompts | [Conformidad visual de GL-25 y registros pendientes](M819-2026-12-09-conformidad-visual.md) |
+| M820 | 2026-12-09 02:28:38 | stage parcial y commit local | [Stage y commit local de GL-25](M820-2026-12-09-stage-commit-5adb46f.md) |
+| M821 | 2026-12-09 02:30:36 | push y consulta de solo lectura | [Publicación de 5adb46f](M821-2026-12-09-push-5adb46f.md) |
+| M822 | 2026-12-09 02:32:53 | consulta de solo lectura | [CI de 5adb46f](M822-2026-12-09-ci-5adb46f.md) |
 
 GL-25 implementa I6 del Anexo G: el feed «Feedback» con las entradas
 visibles, más recientes primero y solo listas por defecto, con filtros
@@ -23,5 +26,9 @@ puntos que cambiaban el alcance, y Pablo eligió las opciones recomendadas
 la revisión visual. M817 se registró en el mismo paso, a pedido. M818
 preguntó dónde estaban las capturas, y en M819 Pablo dio su conformidad
 visual a las dos, a 1280 px (tarea 3.2); el móvil no se revisó. M818 y
-M819 se registraron en M819, junto con M814 y M815 en GL-24. Faltan
-commit, push, CI remoto y archivo.
+M819 se registraron en M819, junto con M814 y M815 en GL-24. M820 creó
+el commit `5adb46f`, M821 lo publicó (`e7f8e73..5adb46f`) y M822, escrito
+directamente en Claude Code, encontró el CI en `success`, con 773
+ejemplos y 0 fallos. En M823 Pablo decidió no desplegar GL-25 para esta
+entrega (puede reconsiderarse después), y el cambio se archivó. M820 a
+M822 se registraron en M823, que no se registra en ese paso.
