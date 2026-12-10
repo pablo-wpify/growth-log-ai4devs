@@ -89,5 +89,9 @@ dirigida de `addressable` a la primera versión corregida, sin tocar el
 - **Archivo (M918):** cambio archivado en
   [`openspec/changes/archive/2026-12-09-gl-31-addressable-2-10-0`](../../openspec/changes/archive/2026-12-09-gl-31-addressable-2-10-0/),
   sin deltas de specs.
+- **Commit documental del cierre (M920):** `130c25e`, con el CI
+  [48443093314](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48443093314) en `success` (M921): los cuatro
+  jobs en verde, con 827 ejemplos y 0 fallos.
 - **Registro de prompts:** [GL-31](../prompts/GL-31/README.md) (M913, M914,
-  M918 y M920; numeración corregida en M920 con la opción A de M366).
+  M918, M920, M922 y M923; numeración corregida en M920 con la opción A de
+  M366).

@@ -70,7 +70,19 @@ Después del push, consulta una vez el CI de este commit. Si no aparece o sigue 
 - **CI de `c63903d`:** se conserva lo ya registrado (48441144115, los
   cuatro jobs en success, 827 ejemplos y 0 fallos), sin volver a
   consultarlo.
-- **Commit, push y CI de este cierre:** este registro forma parte del
-  commit que el pedido autoriza, así que su SHA y su CI no pueden figurar
-  acá. Quedan para un registro posterior.
+- **Commit, push y CI de este cierre:** este registro formó parte del
+  commit que el pedido autorizó, así que su resultado se agregó después
+  (M922):
+  - **Commit:** `130c25e3eb7caeff41abeff3ca1403e5d1377ad1` («docs(gl-31):
+    archivar mantenimiento de addressable»), padre `c63903d`, con 12
+    archivos; publicado con push fast-forward `c63903d..130c25e` en
+    `growth-log-publico/feature/entrega-final-pp`, con la cuenta
+    `pablo-wpify` verificada con `gh api user`, y después se restauró
+    `ppeuscovich-collab`.
+  - **CI:** la consulta única de M920, después del push, no encontró
+    ejecuciones. La consulta de M921, con `pablo-wpify` y restaurando
+    después `ppeuscovich-collab`, encontró [48443093314](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48443093314)
+    sobre `130c25e` en `success`: `scan_ruby`, `scan_js`, `lint` y `test`
+    en success, con 827 ejemplos y 0 fallos. No es el CI de `c63903d`
+    (48441144115).
 - **Sin hacer:** pruebas de código, deploy ni cambios en Render o la base.

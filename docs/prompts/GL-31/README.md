@@ -12,6 +12,8 @@
 | M914 | 2026-12-10 00:34:35 | stage, commit, push y consulta del CI | [Cierre local, commit y publicación de GL-31](M914-2026-12-10-commit-push-gl-31.md) |
 | M918 | 2026-12-10 00:40:30 | registro de resultados y archivo del cambio | [Cierre documental y archivo de GL-31](M918-2026-12-10-cierre-archivo-gl-31.md) |
 | M920 | 2026-12-10 00:47:42 | corrección del registro, stage, commit, push y consulta del CI | [Corrección de la numeración y publicación del cierre de GL-31](M920-2026-12-10-correccion-numeracion-gl-31.md) |
+| M922 | 2026-12-10 00:53:14 | registro de resultados | [Registro del CI del cierre de GL-31](M922-2026-12-10-ci-cierre-gl-31.md) |
+| M923 | 2026-12-10 00:55:00 | stage, commit, push y consulta del CI | [Commit documental del registro del CI de GL-31](M923-2026-12-10-commit-registro-ci-gl-31.md) |
 
 M912 («termino el ci?», sin registro propio) encontró en `failure` los CI
 [48436070402](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48436070402) de `0e6667c` y [48439244825](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48439244825) de `ac17049`, solo
@@ -25,8 +27,12 @@ terminado en `success`
 ([48441144115](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48441144115), 827 ejemplos y 0 fallos), y M917 se
 respondió sin consultar de nuevo. M918 registró ese resultado y archivó
 el cambio. M913, M914 y M918 se registraron en M918. M920 corrigió su
-numeración y autorizó el commit de este cierre; se registró en el mismo
-paso.
+numeración y publicó el commit de este cierre, `130c25e`; se registró en
+el mismo paso. M921 («termino el ci?», sin registro propio) encontró su
+CI [48443093314](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48443093314) en `success`, con 827 ejemplos y 0
+fallos, y M922 registró ese resultado.
+M923 autorizó el commit de ese registro; se registró en el mismo paso, y
+su commit y su CI quedan para un registro posterior.
 
 **Numeración.** El número sale de la posición en la transcripción,
 contada desde M879 (último registrado, 2026-12-09 19:46:36 UTC), con la
@@ -49,7 +55,7 @@ pedido de M920:
 Con esas reglas, M880 a M882 son los pedidos posteriores a M879
 (autorización del commit de `66247bc`, consulta de su CI y «ahora?») y
 M883 a M911, los pedidos de la demo y del README. M880 a M912, M915 a
-M917 y M919 no tienen registro propio. M919 autorizó el commit de este
+M917, M919 y M921 no tienen registro propio. M919 autorizó el commit de este
 cierre; se detuvo antes del commit porque la numeración aplicada en M918
 contradecía la opción A.
 

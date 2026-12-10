@@ -881,6 +881,8 @@ Detalle en el [ticket de GL-30](tickets/GL-30-dominios-invitacion.md).
     [48441144115](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48441144115) en verde y 827 ejemplos
     (M916), y archivado en
     `openspec/changes/archive/2026-12-09-gl-31-addressable-2-10-0/` (M918).
+    El cierre documental se publicó en `130c25e` (M920), con el CI
+    [48443093314](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48443093314) en verde y 827 ejemplos (M921).
     Sin deploy: la gema está solo en el grupo `:test`.
 
 GL-13 (M264), GL-15 (18/11/2026, pedido sin número), GL-14 (M395),
