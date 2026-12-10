@@ -8,11 +8,15 @@ Proyecto final de AI4Devs de Pablo Peuscovich.
 
 **Esta es la rama de trabajo de la entrega final,
 `feature/entrega-final-pp`.** La entrega 2 quedó en
-`feature/entrega-2-pp` (`13d6c5a`). Sobre esa base, la entrega final suma
-por ahora la dirección visual (GL-13), implementada, las mejoras del
-listado «Personas» (GL-14) y Ruby 4.0.10 (GL-16), publicadas y
-archivadas; el resto del alcance de la entrega final sigue en
-preparación ([plan](docs/plan-entrega-final.md)).
+`feature/entrega-2-pp` (`13d6c5a`). Sobre esa base, la entrega final
+implementó el alcance previsto del MVP, y el deploy final de Render llegó
+a `66247bc`, según lo informado por Pablo. I9 sigue diferido en parte:
+T9.2, T9.3 y T9.4 están completadas; T9.1 sigue pendiente, y los
+respaldos periódicos, su retención y el vencimiento de la base gratuita
+siguen diferidos. Siguen abiertas las comprobaciones manuales en Render
+de las tareas 4.2 de GL-23, GL-24, GL-25, GL-26, GL-28, GL-29 y GL-30; en
+GL-30 falta además verificar la variable de dominios de invitación
+([plan](docs/plan-entrega-final.md)).
 
 **Recorrido núcleo (desde la entrega 2):**
 
@@ -24,9 +28,11 @@ preparación ([plan](docs/plan-entrega-final.md)).
 
 **En pocas palabras:** el recorrido núcleo funciona de punta a punta desde
 la entrega 2 y está cubierto por pruebas automatizadas,
-incluidas dos en un navegador real, en local y en el CI. Las cuentas, las
-personas y las asignaciones se preparan con datos ficticios, porque la
-administración por interfaz está diferida. Hay una **demo temporal en
+incluidas dos en un navegador real, en local y en el CI. La
+administración por interfaz desarrollada en esta entrega está
+implementada: invitaciones, personas y asignaciones, ciclo de vida de
+cuentas y revocación de comparticiones. Para la revisión local, los datos
+de partida se preparan con datos ficticios. Hay una **demo temporal en
 Render** con cuentas y datos de demostración ficticios (GL-10), que no
 reemplaza la revisión local.
 
