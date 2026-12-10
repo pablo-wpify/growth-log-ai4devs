@@ -1,7 +1,8 @@
 # Proposal
 
-> **Pedido por Pablo e implementado en local el 10/12/2026, sin stage,
-> commit, push ni deploy.**
+> **Pedido por Pablo (M913) e implementado en local el 10/12/2026;
+> publicado en `c63903d` (M914), con el CI en verde (M916), y archivado
+> (M918). Sin deploy.**
 
 ## Why
 

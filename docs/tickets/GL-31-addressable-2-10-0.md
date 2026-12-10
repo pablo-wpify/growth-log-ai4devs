@@ -6,11 +6,12 @@
 > cambios de OpenSpec, las ramas ni el historial (comprobado el
 > 10/12/2026). Lugar en la secuencia: [plan de la entrega
 > final](../plan-entrega-final.md). Cambio de OpenSpec:
-> [`gl-31-addressable-2-10-0`](../../openspec/changes/gl-31-addressable-2-10-0/proposal.md).
-> **Estado (10/12/2026): implementado y verificado en local; publicación
-> autorizada por Pablo en un commit propio, con el CI remoto pendiente
-> hasta consultarlo.** Pedido por Pablo, con la documentación SDD y la
-> actualización en el mismo pedido. Sin deploy y sin archivar.
+> [`gl-31-addressable-2-10-0`](../../openspec/changes/archive/2026-12-09-gl-31-addressable-2-10-0/proposal.md),
+> archivado (M918).
+> **Estado (10/12/2026): cerrado y archivado.** Pedido por Pablo en M913,
+> con la documentación SDD y la actualización en el mismo pedido.
+> Publicado en `c63903d` (M914), con el CI [48441144115](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48441144115)
+> en `success` (M916). Sin deploy: la gema está solo en el grupo `:test`.
 
 ## Problema
 
@@ -38,7 +39,7 @@ dirigida de `addressable` a la primera versión corregida, sin tocar el
 - `Gemfile.lock`: `addressable` de 2.9.2 a 2.10.0, con
   `bundle update addressable --conservative`, y su checksum.
 - Evaluación de la exposición de la aplicación a los avisos, en el
-  [diseño del cambio](../../openspec/changes/gl-31-addressable-2-10-0/design.md).
+  [diseño del cambio](../../openspec/changes/archive/2026-12-09-gl-31-addressable-2-10-0/design.md).
 
 ## Fuera de alcance
 
@@ -74,16 +75,19 @@ dirigida de `addressable` a la primera versión corregida, sin tocar el
 - `bin/ci` en código 0: estilo, auditoría de gemas, auditoría de
   importmap y Brakeman en verde; 827 ejemplos y 0 fallos.
 
-## Pendiente
+## Publicación y cierre
 
-- CI remoto del commit que publica GL-31 (criterio 5 y tarea 3.1 del
-  cambio); se registra al conocer su resultado.
-- Archivo del cambio, después del CI remoto en verde y con autorización
-  de Pablo.
-- **Registro de prompts:** los dos pedidos de GL-31 (10/12/2026,
-  00:28:46 y 00:34:35 UTC) no tienen registro propio. Su texto, hora y
-  SHA-256 se pueden verificar en la transcripción, pero su número M no:
-  entre M879 y estos pedidos hay entradas que las reglas registradas no
-  resuelven (dos mensajes enviados mientras el asistente trabajaba, una
-  imagen pegada y comandos `/chrome`), y M880 a M882 tampoco tienen
-  registro. Falta una decisión de Pablo sobre esas entradas.
+- **Commit (M914):** `c63903d4510886a4b9e07daa7320e5cffbe90ffb`
+  («fix(gl-31): actualizar addressable por avisos de seguridad»),
+  publicado con push fast-forward en `feature/entrega-final-pp` con la
+  cuenta `pablo-wpify`.
+- **CI (M914 a M916):** [48441144115](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48441144115) en `success` al primer
+  intento: `scan_ruby`, `scan_js`, `lint` y `test` en success, con 827
+  ejemplos y 0 fallos. Lo consultó el asistente: en M914 todavía no
+  aparecía, en M915 estaba en curso y en M916 había terminado. Cumple el
+  criterio 5.
+- **Archivo (M918):** cambio archivado en
+  [`openspec/changes/archive/2026-12-09-gl-31-addressable-2-10-0`](../../openspec/changes/archive/2026-12-09-gl-31-addressable-2-10-0/),
+  sin deltas de specs.
+- **Registro de prompts:** [GL-31](../prompts/GL-31/README.md) (M913, M914,
+  M918 y M920; numeración corregida en M920 con la opción A de M366).

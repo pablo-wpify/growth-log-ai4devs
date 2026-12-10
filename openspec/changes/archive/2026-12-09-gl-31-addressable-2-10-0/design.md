@@ -1,7 +1,8 @@
 # Design
 
-> **Pedido por Pablo e implementado en local el 10/12/2026, sin stage,
-> commit, push ni deploy.** Fuente:
+> **Pedido por Pablo (M913) e implementado en local el 10/12/2026;
+> publicado en `c63903d` (M914), con el CI en verde (M916), y archivado
+> (M918). Sin deploy.** Fuente:
 > `docs/tickets/GL-31-addressable-2-10-0.md`.
 
 ## Context
@@ -73,7 +74,10 @@ por versión y bloquea `bin/ci`. Los avisos se tomaron de la base de
 - `bin/ci` en código 0, con 827 ejemplos y 0 fallos.
 - `openspec validate --all --strict`: ver tareas.
 
-## Pendiente
+## Publicación y archivo
 
-- Stage, commit, push y CI remoto, con autorización de Pablo.
-- Archivo del cambio después del CI remoto en verde.
+- Commit `c63903d` publicado en `feature/entrega-final-pp` (M914); CI
+  [48441144115](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48441144115) en `success`, con los cuatro jobs en verde y
+  827 ejemplos y 0 fallos (M916).
+- Archivado en M918, sin deltas de specs. Sin deploy: la gema está solo en
+  el grupo `:test`.

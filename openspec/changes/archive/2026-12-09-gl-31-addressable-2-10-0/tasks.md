@@ -1,8 +1,8 @@
 # Tasks
 
 Documentación SDD y actualización dirigida pedidas por Pablo el
-10/12/2026, en el mismo pedido. Publicación en un commit propio
-autorizada por Pablo el mismo día. Sin deploy ni archivo.
+10/12/2026, en el mismo pedido (M913). Publicación en un commit propio
+autorizada en M914 y archivo en M918. Sin deploy.
 
 ## 0. Documentación
 
@@ -24,5 +24,5 @@ autorizada por Pablo el mismo día. Sin deploy ni archivo.
 
 ## 3. Publicación y cierre (cada paso con su autorización)
 
-- [ ] 3.1 Commit y push; CI remoto con enlace y SHA. Autorizado por Pablo el 10/12/2026; queda abierta hasta conocer el resultado del CI remoto
-- [ ] 3.2 Archivo del cambio, después del CI remoto en verde y con autorización de Pablo
+- [x] 3.1 Commit y push; CI remoto con enlace y SHA. Evidencia (M914 a M916): commit `c63903d4510886a4b9e07daa7320e5cffbe90ffb` («fix(gl-31): actualizar addressable por avisos de seguridad»), publicado con push fast-forward en `feature/entrega-final-pp` con la cuenta `pablo-wpify` (M914). CI [48441144115](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48441144115) en `success` al primer intento, con `scan_ruby`, `scan_js`, `lint` y `test` en success y 827 ejemplos y 0 fallos: la consulta de M914 no encontró la ejecución, la de M915 la encontró en curso y la de M916, terminada. M917 repitió la pregunta y se respondió sin consultar de nuevo
+- [x] 3.2 Archivo del cambio, autorizado por Pablo en M918, con `openspec archive --skip-specs` porque el cambio no tiene deltas (`skip_specs: true`)
