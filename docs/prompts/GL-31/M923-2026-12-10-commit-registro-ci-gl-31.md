@@ -62,8 +62,20 @@ No ejecutes pruebas de código ni despliegues. No toques Render, la base de dato
   `prompts.md`, ticket y plan) y `.claude/` sin seguimiento.
 - **Registro:** este archivo, con el texto y el SHA-256 verificados contra
   la transcripción. El run 48443093314 no se volvió a consultar.
-- **Commit, push y CI:** este registro forma parte del commit que el
-  pedido autoriza, así que su SHA, el push y su CI no pueden figurar acá.
-  Quedan para un registro posterior.
+- **Commit, push y CI:** este registro formó parte del commit que el
+  pedido autorizó, así que su resultado se agregó después (M928):
+  - **Commit:** `9b2a72d1ba94562aabd184395bc129f0109289be` («docs(gl-31):
+    registrar el CI del cierre»), padre `130c25e`, con 7 archivos;
+    publicado con push fast-forward `130c25e..9b2a72d` en
+    `growth-log-publico/feature/entrega-final-pp`, con la cuenta
+    `pablo-wpify` verificada con `gh api user`, y después se restauró
+    `ppeuscovich-collab`.
+  - **CI:** la consulta única de M923, después del push, no encontró
+    ejecuciones. En las respuestas a M924, M925 y M926 («termino el ci?»,
+    sin registro propio), [48444003144](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48444003144) seguía en curso, con
+    `scan_ruby`, `scan_js` y `lint` en success. En la respuesta a M927
+    había terminado en `success`: `scan_ruby`, `scan_js`, `lint` y `test`
+    en success, con 827 ejemplos y 0 fallos. Cada consulta se hizo con
+    `pablo-wpify`, y después se restauró `ppeuscovich-collab`.
 - **Sin hacer:** pruebas de código, deploy ni cambios en Render, la base o
   `.claude/`.

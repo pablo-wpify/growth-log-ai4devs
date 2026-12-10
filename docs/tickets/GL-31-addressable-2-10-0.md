@@ -92,6 +92,9 @@ dirigida de `addressable` a la primera versión corregida, sin tocar el
 - **Commit documental del cierre (M920):** `130c25e`, con el CI
   [48443093314](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48443093314) en `success` (M921): los cuatro
   jobs en verde, con 827 ejemplos y 0 fallos.
+- **Commit del registro del CI (M923):** `9b2a72d`, con el CI
+  [48444003144](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48444003144) en `success` (M927): los cuatro
+  jobs en verde, con 827 ejemplos y 0 fallos.
 - **Registro de prompts:** [GL-31](../prompts/GL-31/README.md) (M913, M914,
-  M918, M920, M922 y M923; numeración corregida en M920 con la opción A de
-  M366).
+  M918, M920, M922, M923, M928 y M929; numeración corregida en M920 con
+  la opción A de M366).
