@@ -6,11 +6,11 @@ evaluaciones con evidencia acumulada en lugar de memoria. Privacidad por
 defecto: lo que escribe un líder es suyo hasta que decida compartirlo.
 Proyecto final de AI4Devs de Pablo Peuscovich.
 
-**Esta es la rama de trabajo de la entrega final,
-`feature/entrega-final-pp`.** La entrega 2 quedó en
-`feature/entrega-2-pp` (`13d6c5a`). Sobre esa base, la entrega final
-implementó el alcance previsto del MVP, y el deploy final de Render llegó
-a `66247bc`, según lo informado por Pablo. I9 sigue diferido en parte:
+**Rama para evaluar:** [`finalproject-PP`](https://github.com/pablo-wpify/growth-log-ai4devs/tree/finalproject-PP),
+creada desde la rama de trabajo `feature/entrega-final-pp`. La entrega 2
+quedó en `feature/entrega-2-pp` (`13d6c5a`). Sobre esa base, la entrega
+final implementó el alcance previsto del MVP, y el deploy final de Render
+llegó a `66247bc`, según lo informado por Pablo. I9 sigue diferido en parte:
 T9.2, T9.3 y T9.4 están completadas; T9.1 sigue pendiente, y los
 respaldos periódicos, su retención y el vencimiento de la base gratuita
 siguen diferidos. Siguen abiertas las comprobaciones manuales en Render
@@ -46,9 +46,14 @@ las comparticiones.
 
 ## Cómo revisar esta entrega
 
-**Entrega final.** La rama de trabajo es `feature/entrega-final-pp`.
-Según lo observado por Pablo, el Typeform permite elegir «Entrega final»
-y pide el enlace de la rama.
+**Entrega final.** Para la evaluación, usá la rama
+[`finalproject-PP`](https://github.com/pablo-wpify/growth-log-ai4devs/tree/finalproject-PP),
+con el formato `finalproject-[iniciales]` que pide el formulario. La rama
+de trabajo de origen es `feature/entrega-final-pp`. El Typeform pide el
+enlace directo a la rama. En esta rama están [README.md](README.md),
+[Prompts.md](Prompts.md), la documentación y el código funcional. El
+registro cronológico completo de prompts sigue en
+[prompts.md](prompts.md).
 
 **Entrega 2.** Fue la rama `feature/entrega-2-pp`, enviada por Typeform;
 no requería un pull request. El despliegue es opcional: el funcionamiento
@@ -192,6 +197,11 @@ administradora se publica por autorización explícita de Pablo.
 4. Opcional: usá **Captura rápida** para guardar una nota ficticia como
    borrador. No edites ni borres las entradas de ejemplo; la demo es
    compartida.
+5. Cerrá sesión e ingresá con la cuenta de administración. En
+   **Administración › Cuentas** y **Administración › Comparticiones**,
+   revisá las cuentas y los metadatos de las comparticiones. Hacelo en modo
+   consulta: no invites, cambies roles, desactives cuentas ni revoques una
+   compartición. El contenido del feedback no se muestra en esa sección.
 
 **Qué incluye:** el código desplegado (`66247bc`) incluye las
 funcionalidades publicadas en esta rama hasta GL-30, entre ellas
