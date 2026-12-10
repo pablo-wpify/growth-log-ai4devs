@@ -57,8 +57,20 @@ Valida también enlaces locales y `openspec validate --all --strict`. No ejecute
   `prompts.md` y ticket) y `.claude/` sin seguimiento.
 - **Registro:** este archivo, con el texto y el SHA-256 verificados contra
   la transcripción; los literales y hashes de M923 y M928 sin cambios.
-- **Commit, push y CI:** este registro forma parte del commit que el
-  pedido autoriza, así que su SHA, el push y su CI no pueden figurar acá.
-  Quedan para un registro posterior.
+- **Commit, push y CI:** este registro formó parte del commit que el
+  pedido autorizó, así que su resultado se agregó después (M932):
+  - **Commit:** `541c3eb9588ba81c5a6abed96755958f6fd06c1c` («docs(gl-31):
+    registrar el CI de 9b2a72d»), padre `9b2a72d`, con 6 archivos y sin
+    trailers (lo verificó M930); publicado con push fast-forward
+    `9b2a72d..541c3eb` en `growth-log-publico/feature/entrega-final-pp`,
+    con la cuenta `pablo-wpify` verificada con `gh api user`, y después
+    se restauró `ppeuscovich-collab`.
+  - **CI:** la consulta única de M929, después del push, no encontró
+    ejecuciones. La consulta de la respuesta a M931 («termino el ci?»,
+    sin registro propio), con `pablo-wpify` y restaurando después
+    `ppeuscovich-collab`, encontró [48444962493](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48444962493) sobre
+    `541c3eb` en `success`: `scan_ruby`, `scan_js`, `lint` y `test` en
+    success, con 827 ejemplos y 0 fallos. No es ninguno de los CI
+    anteriores de GL-31 (48441144115, 48443093314 ni 48444003144).
 - **Sin hacer:** pruebas de código, deploy ni cambios en Render, la base o
   `.claude/`.
