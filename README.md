@@ -27,20 +27,28 @@ la entrega 2 y está cubierto por pruebas automatizadas,
 incluidas dos en un navegador real, en local y en el CI. Las cuentas, las
 personas y las asignaciones se preparan con datos ficticios, porque la
 administración por interfaz está diferida. Hay una **demo temporal en
-Render** con datos exclusivamente ficticios (GL-10), que no reemplaza la
-revisión local.
+Render** con cuentas y datos de demostración ficticios (GL-10), que no
+reemplaza la revisión local.
+
+**Video de la demo.** [Ver demo](docs/demo/growth-log-demo.mp4) (MP4,
+1280 × 720, sin audio, 1 min 53 s). Se grabó el 09/12/2026 en la
+instalación local (`localhost:3000`) con datos ficticios, no en Render:
+Elena Boceto consulta la ficha de Ada Ejemplo y una entrada privada; Tomás
+Borrador ve solo la entrada que Elena le compartió y recibe un 404 al
+abrir la privada por URL; Ana Admin revisa las cuentas y los metadatos de
+las comparticiones.
 
 ## Cómo revisar esta entrega
 
 **Entrega final.** La rama de trabajo es `feature/entrega-final-pp`.
 Según lo observado por Pablo, el Typeform permite elegir «Entrega final»
-y pide el enlace de la rama. **Pendiente de confirmar con Julio:** la
-fecha de la entrega y los criterios concretos de revisión de la demo.
+y pide el enlace de la rama.
 
 **Entrega 2.** Fue la rama `feature/entrega-2-pp`, enviada por Typeform;
 no requería un pull request. El despliegue es opcional: el funcionamiento
 se comprueba con el CI público o en local. Además hay una demo temporal
-(punto 5), que todavía sirve el código de la entrega 2.
+(punto 5), que sirve el código de esta rama (último deploy confirmado:
+`66247bc`).
 
 **1. CI público.** El CI ejecuta estilo, auditorías de seguridad y la
 suite completa, incluidas las pruebas en navegador.
@@ -52,11 +60,12 @@ suite completa, incluidas las pruebas en navegador.
   en `13d6c5a`, con CI
   [44203145873](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/44203145873)
   en verde.
-- Entrega final: el workflow no corre en los push a
-  `feature/entrega-final-pp`, solo en pull requests. La última ejecución
-  sobre esta rama es la
-  [43939186173](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/43939186173),
-  sobre `68f74cc` (PR #9), en verde.
+- Entrega final: corre en cada push a `feature/entrega-final-pp` (desde
+  GL-15) y en los pull requests
+  ([ejecuciones](https://github.com/pablo-wpify/growth-log-ai4devs/actions/workflows/ci.yml?query=branch%3Afeature%2Fentrega-final-pp)).
+  La ejecución sobre `66247bc`, el commit desplegado, es la
+  [48398270887](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48398270887),
+  en verde, con 827 ejemplos.
 
 **2. Instalar en local, desde un clon limpio.** Hace falta Ruby 4.0.10
 (declarada en `.ruby-version` y `.tool-versions`), Docker para PostgreSQL
@@ -130,27 +139,42 @@ manual registrada.
 
 **5. Demo temporal en Render (opcional).** En
 <https://growth-log-ai4devs.onrender.com> hay una instancia editable con
-datos exclusivamente ficticios: dos líderes demo asignados a la misma
-persona, con un borrador y entradas listas de ejemplo (GL-10). **Sirve
-`cad6afe`, el código de la entrega 2: no incluye GL-13 ni corre el
-código de esta rama.** Falta decidir si se actualiza para la entrega
-final. Es temporal (plan Free):
+dos líderes demo asignados a la misma persona ficticia, Paula Ejemplo,
+con un borrador y entradas listas de ejemplo (GL-10). Es temporal (plan
+Free):
 - el primer acceso tras 15 minutos sin uso puede tardar alrededor de un minuto;
 - la base vence alrededor del 14/12/2026.
 No reemplaza la revisión local.
 
-**Acceso a la demo.** Son credenciales públicas de demostración, para dos
-cuentas con datos exclusivamente ficticios: cualquier persona que lea este
-README puede iniciar sesión y modificar los datos de la demo, así que no
-cargues información real. Las contraseñas se configuran como variables
-secretas de Render (P-29); publicarlas aquí es la forma elegida para
-compartirlas con quienes evalúen (P-30). El inicio de sesión en Render con
-estas dos cuentas se verificó el 17/11/2026.
+- **Código desplegado:** el último deploy confirmado es `66247bc`, el
+  HEAD actual de esta rama (fecha del deploy no verificada).
+- **Datos:** el contenido de la demo (Lucía, Martín y Paula) es ficticio,
+  pero la base no es exclusivamente ficticia: también tiene cuentas fuera
+  del conjunto demo. No se verificó el contenido completo de la base.
+
+**Aviso sobre el navegador (09/12/2026).** En la sesión de Google Chrome
+que usó Claude, Chrome mostró una advertencia de seguridad de Navegación
+segura al navegar por la demo; la causa no está diagnosticada. El mismo
+día, Pablo inició sesión desde Brave con las tres cuentas de abajo sin
+problemas. No es un bloqueo general comprobado. Si tu navegador muestra
+una advertencia, no la omitas: usá la revisión local, que es la de
+referencia.
+
+**Acceso a la demo.** Son credenciales públicas de demostración:
+cualquier persona que lea este README puede iniciar sesión y modificar los
+datos de la demo, así que no cargues información real. Las contraseñas se
+configuran como variables secretas de Render (P-29); publicarlas aquí es
+la forma elegida para compartirlas con quienes evalúen (P-30). La cuenta
+administradora se publica por autorización explícita de Pablo.
+**Verificación: Pablo inició sesión desde Brave con las tres cuentas el
+09/12/2026** (antes, el 17/11/2026, con las dos de líder).
 
 - Inicio de sesión: <https://growth-log-ai4devs.onrender.com/session/new>
-- Usuarios: `lucia.demo@ficticio.example.test` y
-  `martin.demo@ficticio.example.test`
-- Contraseña de ambas cuentas: `123456789123456789`
+- **Líder:** `lucia.demo@ficticio.example.test` (Lucía Demo).
+- **Líder:** `martin.demo@ficticio.example.test` (Martín Demo).
+- **Administración:** `ppeuscovich@auntap.com`.
+- Contraseña de las tres cuentas: `123456789123456789`. Es una contraseña
+  ficticia de esta demo; no es la contraseña del correo.
 
 **Recorrido sugerido en la demo.**
 
@@ -163,9 +187,11 @@ estas dos cuentas se verificó el 17/11/2026.
    borrador. No edites ni borres las entradas de ejemplo; la demo es
    compartida.
 
-**Qué no incluye:** invitaciones, administración por interfaz, compartir,
-filtros, feed y despliegue productivo (ADR-7). Siguen siendo requisitos pendientes
-([plan](docs/plan-entrega-2.md)).
+**Qué incluye:** el código desplegado (`66247bc`) incluye las
+funcionalidades publicadas en esta rama hasta GL-30, entre ellas
+invitaciones, administración por interfaz, compartir, filtros y feed. En
+la demo no se comprobaron una por una; el estado de cada una está en el
+[plan de la entrega final](docs/plan-entrega-final.md).
 
 ## Estado actual
 
@@ -185,27 +211,36 @@ indican en qué rama está cada cambio.
 | **Integrado, con verificación en navegador parcial** | Captura rápida, completar y marcar como lista (GL-06): entradas de feedback privadas del autor, con lectura por autoría, escritura con asignación y persona activas y 404 por URL directa; integrado en `feature/entrega-2-pp` con el [PR #4](https://github.com/pablo-wpify/growth-log-ai4devs/pull/4) (merge commit `8c2f2ad`, 14/11/2026) y archivado como `2026-11-14-gl-06-captura-rapida`. Gate local del 14/11/2026 con 291 ejemplos. Verificado con pruebas automatizadas, gate local y CI remoto; la comprobación en navegador (F17) quedó **parcial** por decisión de Pablo (asistida por Claude Code, 375 px solo con `iframe` y la sesión vencida en el navegador solo como simulación sin cookie). PT-11: la interpretación de su rama de lectura está aclarada, pero PT-11 no está completo (compartir, revocar y reasignación fuera; listado de AM-1 pendiente) | [ticket](docs/tickets/GL-06-captura-rapida.md); CI [43609790733](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/43609790733) sobre `d65a66a` (head del PR) y CI [43610547250](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/43610547250) sobre el merge `8c2f2ad` |
 | **Integrado** | Resumen por dimensión, vista cronológica y conteo de entradas listas en «Personas» (GL-07): solo entradas propias; el resumen y el conteo solo cuentan las listas; integrado en `feature/entrega-2-pp` con el [PR #5](https://github.com/pablo-wpify/growth-log-ai4devs/pull/5) (merge commit `b835bde`, 14/11/2026) y archivado como `2026-11-14-gl-07-resumen-cronologia`. Gate local del 14/11/2026 con 315 ejemplos. Verificado con pruebas automatizadas, mutaciones, gate local y CI remoto; el resumen y la cronología se verifican en navegador con GL-09; el conteo, no | [ticket](docs/tickets/GL-07-resumen-cronologia.md); CI [43631292881](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/43631292881) sobre `8f36845` (head del PR) y CI [43632097169](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/43632097169) sobre el merge `b835bde` |
 | **Integrado: hito «recorrido núcleo»** | Verificación E2E del recorrido núcleo (GL-09, P-4): pruebas en navegador (Capybara y `selenium-webdriver`, Chrome sin interfaz) del recorrido de un líder (inicio de sesión, ficha, captura, completar, marcar como lista, resumen y cronología) y de la rama negativa de otro líder de la misma persona (ficha y URL directa con 404); integrado en `feature/entrega-2-pp` con el [PR #6](https://github.com/pablo-wpify/growth-log-ai4devs/pull/6) (merge commit `e0ceb4e`, 14/11/2026) y archivado como `2026-11-14-gl-09-e2e-recorrido-nucleo`. Gate local con 317 ejemplos. En verde en el CI remoto: alcanza el hito «recorrido núcleo» del plan, que **no equivale** al «primer recorrido usable» del Anexo G ni cubre lo diferido. La forma de entrega (esta rama, enviada por Typeform; deploy opcional; revisión local) la contrastó Pablo con la plataforma del curso (M208) | [ticket](docs/tickets/GL-09-e2e-recorrido-nucleo.md); CI [43634781960](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/43634781960) sobre `2f192ab` (head del PR) y CI [43635205495](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/43635205495) sobre el merge `e0ceb4e` |
-| **Desplegado: demo temporal** | Demo temporal en Render, editable y con datos exclusivamente ficticios (GL-10): tarea demo propia e idempotente en el build, con dos cuentas demo asignadas a la misma persona. Integrada con el [PR #7](https://github.com/pablo-wpify/growth-log-ai4devs/pull/7) (merge commit `6177aef`) y archivada como `2026-11-15-gl-10-demo-temporal-render`. Desplegada el 15/11/2026; el último deploy es `cad6afe`, el código de la entrega 2, sin GL-13. La comprobación manual en Render quedó **parcial**: falta el recorrido completo, la rama negativa por URL directa y la separación entre líderes, que sí cubren las pruebas automatizadas. Las contraseñas demo se configuran como variables secretas de Render (P-29) y sus credenciales se publican en este README, en [Demo temporal en Render](#cómo-revisar-esta-entrega) (P-30); el inicio de sesión con ambas cuentas se verificó el 17/11/2026. La base Free vence alrededor del 14/12/2026 | [ticket](docs/tickets/GL-10-demo-temporal-render.md); CI [43660510488](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/43660510488) sobre el merge `6177aef` |
-| **Desplegado, sin archivar** | Presentación de la página de inicio de sesión (GL-11, P-32 y P-33): etiquetas sobre los campos, ancho máximo de 24 rem, foco visible y aviso genérico accesible, sin cambios en la autenticación. Publicado en `4e5c3ef` y desplegado; verificado en la demo a 1280 y 375 px. **Falta la comprobación manual de Pablo** (tarea 3.3), por eso no se archivó | [ticket](docs/tickets/GL-11-presentacion-inicio-sesion.md); CI [43730010839](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/43730010839) sobre `cad6afe` |
+| **Desplegado: demo temporal** | Demo temporal en Render, editable, con cuentas y datos de demostración ficticios (GL-10): tarea demo propia e idempotente en el build, con dos cuentas demo asignadas a la misma persona. La base también tiene cuentas fuera del conjunto demo, y su contenido completo no se verificó. Integrada con el [PR #7](https://github.com/pablo-wpify/growth-log-ai4devs/pull/7) (merge commit `6177aef`) y archivada como `2026-11-15-gl-10-demo-temporal-render`. Desplegada el 15/11/2026; el último deploy confirmado es `66247bc` (fecha no verificada). La comprobación manual en Render quedó **parcial**: falta el recorrido completo, la rama negativa por URL directa y la separación entre líderes, que sí cubren las pruebas automatizadas. Las contraseñas demo se configuran como variables secretas de Render (P-29) y sus credenciales se publican en este README, en [Demo temporal en Render](#cómo-revisar-esta-entrega) (P-30); el inicio de sesión con las dos cuentas de líder se verificó el 17/11/2026, y con las tres cuentas (líderes y administradora), desde Brave, el 09/12/2026. La base Free vence alrededor del 14/12/2026 | [ticket](docs/tickets/GL-10-demo-temporal-render.md); CI [43660510488](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/43660510488) sobre el merge `6177aef` |
+| **Desplegado y archivado** | Presentación de la página de inicio de sesión (GL-11, P-32 y P-33): etiquetas sobre los campos, ancho máximo de 24 rem, foco visible y aviso genérico accesible, sin cambios en la autenticación. Publicado en `4e5c3ef` y desplegado; verificado en la demo a 1280 y 375 px. Comprobación manual de Pablo conforme (tarea 3.3, M558) y archivado el 03/12/2026 como `2026-12-03-gl-11-presentacion-inicio-sesion`; cierre publicado en `259e6bd` ([plan](docs/plan-entrega-final.md)) | [ticket](docs/tickets/GL-11-presentacion-inicio-sesion.md); CI [43730010839](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/43730010839) sobre `cad6afe` |
 | **Integrado y desplegado** | `msgpack` 1.8.7 y Puma 8.0.3 por los avisos de seguridad de noviembre de 2026 (GL-12). Publicado en `cef5d80`, desplegado con Puma 8.0.3 y archivado como `2026-11-15-gl-12-avisos-msgpack-puma` | [ticket](docs/tickets/GL-12-avisos-msgpack-puma.md); CI [43730010839](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/43730010839) sobre `cad6afe` |
-| **Implementado, verificado y archivado (entrega final)** | Dirección visual (GL-13): paleta, tipografía alojada en la aplicación, cabecera y aviso de privacidad en la ficha, sin cambiar el comportamiento. Implementado en `c7d4165` y archivado como `2026-11-16-gl-13-direccion-visual`, con el archivo en `68f74cc`. Se mergeó en `feature/entrega-2-pp` con el [PR #8](https://github.com/pablo-wpify/growth-log-ai4devs/pull/8) (`e6fce0b`) y se retiró de esa rama con el revert `3dc4e90`: está solo en `feature/entrega-final-pp`. No está en la demo | [ticket](docs/tickets/GL-13-direccion-visual.md); CI [43939186173](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/43939186173) sobre `68f74cc` ([PR #9](https://github.com/pablo-wpify/growth-log-ai4devs/pull/9), cerrado sin merge) |
+| **Implementado, verificado y archivado (entrega final)** | Dirección visual (GL-13): paleta, tipografía alojada en la aplicación, cabecera y aviso de privacidad en la ficha, sin cambiar el comportamiento. Implementado en `c7d4165` y archivado como `2026-11-16-gl-13-direccion-visual`, con el archivo en `68f74cc`. Se mergeó en `feature/entrega-2-pp` con el [PR #8](https://github.com/pablo-wpify/growth-log-ai4devs/pull/8) (`e6fce0b`) y se retiró de esa rama con el revert `3dc4e90`: está solo en `feature/entrega-final-pp`. Está en la demo: el último deploy confirmado, `66247bc`, lo incluye | [ticket](docs/tickets/GL-13-direccion-visual.md); CI [43939186173](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/43939186173) sobre `68f74cc` ([PR #9](https://github.com/pablo-wpify/growth-log-ai4devs/pull/9), cerrado sin merge) |
 | **Publicado y archivado (entrega final)** | Mejoras del listado «Personas» (GL-14): conteos neutrales, «Último hecho», «Registrar la primera», búsqueda, filtro y orden en el navegador, total y aviso de privacidad. Publicado en `ca2d5da` y archivado como `2026-11-21-gl-14-mejoras-listado-personas` | [ticket](docs/tickets/GL-14-mejoras-listado-personas.md); CI [44938564609](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/44938564609) sobre `ca2d5da` |
 | | Ruby 4.0.10 por la advertencia de Brakeman 8.1.1 (GL-16). Publicado en `d2c6db4` y archivado como `2026-11-21-gl-16-ruby-4-0-10` | [ticket](docs/tickets/GL-16-ruby-4-0-10.md); CI [44938564609](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/44938564609) sobre `ca2d5da` |
-| **Siguiente** | La entrega 2 se cerró con GL-09 a GL-12. En la entrega final quedan decidir si se actualiza la demo, confirmar con Julio la fecha y los criterios de revisión de la demo, la comprobación manual de GL-11 (y su archivo) y el alcance diferido (fila «Pendiente») | [plan de la entrega final](docs/plan-entrega-final.md) |
-| **Pendiente** | Todo el alcance diferido (invitaciones, administración, compartir, feed, despliegue productivo) | [plan de la entrega 2](docs/plan-entrega-2.md) |
 
-Lo pendiente sigue siendo requisito: diferirlo no lo elimina. GL-06 registra
-feedback privado; GL-07 suma el resumen, la cronología y el conteo, y GL-09
-verifica el recorrido núcleo en un navegador. El resto del alcance del MVP
-sigue pendiente.
+GL-06 registra feedback privado; GL-07 suma el resumen, la cronología y el
+conteo, y GL-09 verifica el recorrido núcleo en un navegador. La
+implementación del alcance del MVP previsto para esta entrega se completó
+en la entrega final, salvo I9, y el deploy final de Render llegó a
+`66247bc`. Quedan pendientes:
+- la comprobación en Render de las tareas 4.2 de GL-23, GL-24, GL-25,
+  GL-26, GL-28, GL-29 y GL-30: el deploy está registrado, pero no la
+  comprobación de cada funcionalidad. En GL-30, además, no se confirmó la
+  configuración de `GROWTH_LOG_INVITATION_DOMAINS` en Render;
+- I9, que sigue diferido en parte: T9.2 (GL-22), T9.3 y T9.4 (GL-29) están
+  completadas; **T9.1 sigue pendiente** (un CI en rojo no debe permitir un
+  despliegue), y los respaldos periódicos, su retención y el vencimiento
+  de la base gratuita de Render siguen diferidos.
+
+Detalle en el [plan](docs/plan-entrega-final.md).
 
 ## Dónde está cada cosa
 
 | Para | Ir a |
 |---|---|
 | Instalar y ejecutar en local | [docs/desarrollo.md](docs/desarrollo.md) |
-| Secuencia vigente, alcance diferido y decisiones pendientes | [docs/plan-entrega-2.md](docs/plan-entrega-2.md) (fuente única) |
-| Tickets de la entrega 2 | [docs/tickets/](docs/tickets/) |
+| Secuencia y decisiones de la entrega final | [docs/plan-entrega-final.md](docs/plan-entrega-final.md) (fuente única); entrega 2 en [docs/plan-entrega-2.md](docs/plan-entrega-2.md) |
+| Tickets | [docs/tickets/](docs/tickets/) |
 | Requisitos vigentes (specs) | [openspec/specs/](openspec/specs/); cambios archivados en [openspec/changes/archive/](openspec/changes/archive/) |
 | Decisiones del producto | [docs/decisiones/](docs/decisiones/) |
 | Contexto para asistentes de IA | [CLAUDE.md](CLAUDE.md) |
@@ -224,7 +259,7 @@ títulos se conservan para que los enlaces de los anexos sigan funcionando.
 | 0.1. Nombre completo | Pablo Peuscovich |
 | 0.2. Nombre del proyecto | Growth Log. Proyecto personal de Pablo Peuscovich, autor de la idea. |
 | 0.3. Descripción breve | Bitácora para que varios líderes registren feedback concreto sobre las personas que acompañan y lo usen en 1:1 y evaluaciones, con privacidad por defecto y compartición explícita. |
-| 0.4. URL del proyecto | Demo temporal en Render, con datos ficticios: <https://growth-log-ai4devs.onrender.com>. Las credenciales de sus dos cuentas ficticias son públicas y están en [Cómo revisar esta entrega](#cómo-revisar-esta-entrega), punto 5 (P-30); cualquier persona puede modificar los datos de la demo. La base vence alrededor del 14/12/2026. La revisión principal sigue siendo la local: [Cómo revisar esta entrega](#cómo-revisar-esta-entrega). |
+| 0.4. URL del proyecto | Demo temporal en Render, con cuentas y datos de demostración ficticios: <https://growth-log-ai4devs.onrender.com>. Las credenciales de sus dos cuentas de líder ficticias y de la cuenta administradora son públicas y están en [Cómo revisar esta entrega](#cómo-revisar-esta-entrega), punto 5 (P-30); cualquier persona puede modificar los datos de la demo. La base vence alrededor del 14/12/2026. La revisión principal sigue siendo la local: [Cómo revisar esta entrega](#cómo-revisar-esta-entrega). |
 | 0.5. Repositorio | [github.com/pablo-wpify/growth-log-ai4devs](https://github.com/pablo-wpify/growth-log-ai4devs). Entrega 1: [`feature/entrega-1-pp`](https://github.com/pablo-wpify/growth-log-ai4devs/tree/feature/entrega-1-pp). Entrega 2: [`feature/entrega-2-pp`](https://github.com/pablo-wpify/growth-log-ai4devs/tree/feature/entrega-2-pp). Entrega final, rama de trabajo: [`feature/entrega-final-pp`](https://github.com/pablo-wpify/growth-log-ai4devs/tree/feature/entrega-final-pp). |
 
 ## 1. Descripción general del producto
@@ -285,11 +320,13 @@ decisiones), `openspec/` (specs y cambios), `anexos/` y `ensayo/`
 ### 2.4. Infraestructura y despliegue
 
 Sin despliegue productivo (ADR-7 abierta). Hay una demo temporal en
-Render Free (GL-10): un servicio web con despliegue manual de
-`feature/entrega-2-pp` y una base PostgreSQL Free que vence alrededor del
-14/12/2026, sin backups. No es el despliegue de ADR-7. CI en GitHub
-Actions en cada push a `feature/entrega-2-pp` y en cada pull request; los
-push a `feature/entrega-final-pp` no lo disparan.
+Render Free (GL-10): un servicio web que despliega
+`feature/entrega-final-pp` (último deploy confirmado: `66247bc`) y una base PostgreSQL Free que vence alrededor del
+14/12/2026, sin backups automáticos: hay una copia manual cifrada con su
+restauración probada (T9.3, GL-29), y los respaldos periódicos siguen
+diferidos. No es el despliegue de ADR-7. CI en GitHub
+Actions en cada push a `feature/entrega-2-pp` y a
+`feature/entrega-final-pp`, y en cada pull request.
 [Propuesta, 2.4](propuesta-mvp.md#24-infraestructura-y-despliegue).
 
 ### 2.5. Seguridad
@@ -324,8 +361,9 @@ Implementado ([db/schema.rb](db/schema.rb)): `users`, `sessions` y
 `feedback_entries` (GL-06): autor, persona, fecha del hecho, contexto,
 estado (`draft` o `ready`), señal, dimensión, evidencia, impacto y
 confianza, con restricciones `CHECK` para los valores permitidos y para
-exigir señal y dimensión en una entrada lista. La compartición, las
-invitaciones y lo demás del modelo conceptual siguen pendientes:
+exigir señal y dimensión en una entrada lista. La compartición (GL-19), las
+invitaciones (GL-04) y el resto del modelo se sumaron en la entrega final;
+el modelo conceptual está en la
 [propuesta, sección 3](propuesta-mvp.md#3-modelo-de-datos).
 
 ### 3.1. Diagrama del modelo de datos
@@ -405,24 +443,32 @@ y [Anexo B](anexos/anexo-b-matriz-confiabilidad.md). Implementado hasta hoy,
 todo de forma parcial respecto de la matriz:
 
 - límite de intentos de inicio de sesión (capa 1);
+- restauración probada de una copia manual cifrada de la base de Render en
+  una base descartable (capa 3, T9.3 de GL-29); los respaldos periódicos,
+  su retención y el vencimiento de la base gratuita siguen diferidos;
 - índices de entradas por autor y por persona (capa 4);
 - chequeo de salud (capa 5);
 - CI en cada pull request y push (capa 6; sin despliegue productivo, solo la
-  demo temporal de GL-10);
-- feedback filtrado de los logs de peticiones y consultas (capa 8, sin
+  demo temporal de GL-10). **T9.1 sigue pendiente:** un CI en rojo todavía
+  no impide un despliegue;
+- feedback filtrado de los logs de peticiones y consultas, y errores de base
+  de datos registrados sin el mensaje ni la causa original, solo en los
+  logs internos (capa 8, T9.4 de GL-29; sin servicio externo de
   seguimiento de errores);
 - autorización en el servidor que deniega por defecto, con consultas con
   alcance y pruebas de acceso permitido y denegado (capa 9, sin Row Level
   Security);
-- autenticación (capa 10, sin invitaciones ni desactivación por interfaz).
+- autenticación, con invitaciones (GL-04 y GL-22) y desactivación de
+  cuentas por interfaz (GL-26) (capa 10).
 
 ## 9. Decisiones abiertas y riesgos
 
 Decisiones de privacidad, ADR y riesgos:
 [propuesta, sección 9](propuesta-mvp.md#9-decisiones-abiertas-y-riesgos).
 Las decisiones tomadas después de la entrega 1 están en
-[docs/decisiones/](docs/decisiones/) y las pendientes, en el
-[plan](docs/plan-entrega-2.md#6-decisiones-pendientes-de-aprobación).
+[docs/decisiones/](docs/decisiones/) y en los planes de la
+[entrega 2](docs/plan-entrega-2.md) y de la
+[entrega final](docs/plan-entrega-final.md).
 
 ### 9.1. Decisiones de privacidad
 

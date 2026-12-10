@@ -7,14 +7,17 @@
 > archivado (M823).
 > **Estado (09/12/2026): publicado en `5adb46f`, con el CI remoto en verde
 > según Pablo ([48213696649](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48213696649), 773 ejemplos y 0
-> fallos; tarea 4.1), y archivado; no está en producción.**
+> fallos; tarea 4.1), y archivado. Desplegado después en `66247bc`,
+> según Pablo.**
 > Pedido por Pablo («Implementemos I6 del Anexo G: T6.1 (feed) y T6.2
 > (filtros)»), con documentación SDD e implementación en el mismo paso.
 > P-95 a P-97 son respuestas de Pablo a una sola consulta del asistente.
 > Conformidad visual de Pablo a 1280 px sobre las capturas del feed y de
-> los filtros de la ficha (M819); el móvil no se revisó. **No está en
-> producción:** Pablo decidió no desplegarlo para esta entrega (M823); el
-> despliegue puede reconsiderarse después. El cambio está archivado.
+> los filtros de la ficha (M819); el móvil no se revisó. Pablo había
+> decidido no desplegarlo para esta entrega (M823); **después, según
+> Pablo, el deploy final de Render llegó a `66247bc`, que lo incluye**
+> (fecha del deploy no verificada). La comprobación en Render no está
+> registrada. El cambio está archivado.
 
 ## Problema
 

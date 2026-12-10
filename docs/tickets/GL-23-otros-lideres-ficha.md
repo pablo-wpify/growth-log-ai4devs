@@ -10,9 +10,11 @@
 > Pedido por Pablo («Implementemos I4 / T4.2 de Anexo G»), con
 > documentación SDD e implementación en el mismo paso, como GL-21. Pablo
 > aprobó P-88 a P-91 y dio su conformidad visual sobre la captura real de
-> la ficha (M781). **No está desplegado en producción:** Pablo decidió no
-> desplegarlo para esta entrega, porque no es un requisito para
-> presentarla (M790). El cambio está archivado.
+> la ficha (M781). Pablo había decidido no desplegarlo para esta entrega,
+> porque no es un requisito para presentarla (M790). **Después, según
+> Pablo, el deploy final de Render llegó a `66247bc`, que lo incluye**
+> (fecha del deploy no verificada); la comprobación en Render no está
+> registrada. El cambio está archivado.
 
 ## Problema
 

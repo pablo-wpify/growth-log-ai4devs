@@ -7,13 +7,16 @@
 > archivado (M806).
 > **Estado (08/12/2026): publicado en `355ed01`, con el CI remoto en verde
 > según Pablo ([48183648148](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48183648148), 753 ejemplos y 0
-> fallos; tarea 4.1), y archivado; no desplegado en producción.**
+> fallos; tarea 4.1), y archivado. Desplegado después en `66247bc`,
+> según Pablo.**
 > Pedido por Pablo («Implementemos I5 / T5.1 del Anexo G»), con
 > documentación SDD e implementación en el mismo paso, como GL-21 y GL-23.
 > Las decisiones P-92 a P-94 son respuestas de Pablo a las preguntas del
 > asistente. Conformidad visual de Pablo sobre la captura real de la
-> sección (M799). **No está desplegado en producción:** Pablo decidió no
-> desplegarlo para esta entrega (M806). El cambio está archivado.
+> sección (M799). Pablo había decidido no desplegarlo para esta entrega
+> (M806); **después, según Pablo, el deploy final de Render llegó a
+> `66247bc`, que lo incluye** (fecha del deploy no verificada). La
+> comprobación en Render no está registrada. El cambio está archivado.
 
 ## Problema
 

@@ -7,9 +7,9 @@
 > archivado (M854).
 > **Estado (09/12/2026): publicado en `a6cb857`, con el CI remoto en verde
 > según Pablo ([48298996951](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48298996951), 818 ejemplos y 0 fallos;
-> tarea 4.1), y archivado; no está desplegado en producción.** El
-> despliegue se hará en el despliegue final conjunto, por decisión de Pablo
-> (M854). Conformidad visual de Pablo (M850) sobre la sección a 1280 y
+> tarea 4.1), archivado y desplegado en `66247bc`, según Pablo.** El
+> despliegue se hizo en el despliegue final conjunto, por decisión de
+> Pablo (M854); la comprobación de GL-28 en Render no está registrada. Conformidad visual de Pablo (M850) sobre la sección a 1280 y
 > 375 px y el estado de motivo vacío a 375 px; no se revisaron otros
 > tamaños. Pedido por Pablo
 > («Implementemos I8 / T8.1 como GL-28», M849), con documentación SDD e
@@ -83,7 +83,7 @@ tenía una prueba de punta a punta que incluyera el feed.
   con 818 ejemplos y 0 fallos, según el resultado informado por Pablo
   (M854).
 - **Despliegue:** diferido al despliegue final conjunto, por decisión de
-  Pablo (M854). No está desplegado en producción.
+  Pablo (M854). Según Pablo, el deploy final de Render llegó a `66247bc` desde `feature/entrega-final-pp`, que lo incluye (fecha del deploy no verificada).
 - **Archivo (M854):** cambio archivado en
   [`openspec/changes/archive/2026-12-09-gl-28-revocacion-administrativa`](../../openspec/changes/archive/2026-12-09-gl-28-revocacion-administrativa/).
 - **Cierre documental (M854):** commit `75d7255` («docs(gl-28): archivar
@@ -93,4 +93,5 @@ tenía una prueba de punta a punta que incluyera el feed.
 
 ## Pendiente
 
-- Desplegar GL-28 en el despliegue final conjunto y comprobarlo.
+- Comprobar GL-28 en Render: ya está desplegado en `66247bc`, pero la
+  comprobación no está registrada.

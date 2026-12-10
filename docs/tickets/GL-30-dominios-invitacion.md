@@ -6,9 +6,9 @@
 > OpenSpec: [`gl-30-dominios-invitacion`](../../openspec/changes/archive/2026-12-09-gl-30-dominios-invitacion/proposal.md),
 > archivado (M879).
 > **Estado (09/12/2026): publicado en `6ceefd7`, con el CI remoto en verde
-> según Pablo, y archivado; la variable de producción no está aplicada y
-> GL-30 no está desplegado.** El despliegue queda para el despliegue final
-> conjunto (M879).
+> según Pablo, archivado y desplegado en `66247bc`, según Pablo; no se
+> verificó si la variable de producción está aplicada.** El despliegue se
+> hizo en el despliegue final conjunto (M879).
 > Pedido por Pablo (M875); P-114 y el alcance, aprobados por Pablo en M876,
 > después de que el asistente señalara el conflicto con P-67.
 
@@ -84,14 +84,14 @@ un proveedor público.
 - **CI [48388980124](https://github.com/pablo-wpify/growth-log-ai4devs/actions/runs/48388980124) (M878):** `success` al primer intento, con `scan_ruby`,
   `scan_js`, `lint` y `test` en success y 827 ejemplos y 0 fallos, según
   el resultado informado por Pablo (M879).
-- **Despliegue:** diferido al despliegue final conjunto (M879). La
-  variable de producción **no está aplicada** y GL-30 no está desplegado.
+- **Despliegue:** diferido al despliegue final conjunto (M879). Según Pablo, el deploy final de Render llegó a `66247bc` desde `feature/entrega-final-pp`, que lo incluye (fecha del deploy no verificada).
+  **No se verificó** si la variable de producción está aplicada.
 - **Archivo (M879):** cambio archivado en
   [`openspec/changes/archive/2026-12-09-gl-30-dominios-invitacion`](../../openspec/changes/archive/2026-12-09-gl-30-dominios-invitacion/),
   con el requisito «Dominios permitidos» aplicado a `account-invitations`.
 
 ## Pendiente
 
-- Aplicar el valor previsto en Render, conservando `wpify.app` y
-  `lidr.co`, y desplegar en el despliegue final conjunto, a cargo de
-  Pablo.
+- Verificar que el valor previsto esté aplicado en Render, conservando
+  `wpify.app` y `lidr.co`, y comprobar GL-30 allí, a cargo de Pablo. El
+  código ya está desplegado en `66247bc`.

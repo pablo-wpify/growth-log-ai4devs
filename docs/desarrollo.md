@@ -30,12 +30,14 @@ guía explica cada paso en orden:
 ## 0. Clonar la rama de la entrega
 
 ```sh
-git clone --branch feature/entrega-2-pp https://github.com/pablo-wpify/growth-log-ai4devs.git
+git clone --branch feature/entrega-final-pp https://github.com/pablo-wpify/growth-log-ai4devs.git
 cd growth-log-ai4devs
 ```
 
 La rama por defecto del repositorio es la de la entrega 1, que solo tiene
-documentación: hay que clonar o cambiar a `feature/entrega-2-pp`.
+documentación: hay que clonar o cambiar a `feature/entrega-final-pp`, la
+rama de la entrega final y la que despliega Render. La de la entrega 2
+(`feature/entrega-2-pp`) queda como referencia histórica.
 
 ## Prerrequisitos
 

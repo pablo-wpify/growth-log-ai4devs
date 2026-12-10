@@ -6,9 +6,10 @@
 > OpenSpec: [`gl-29-respaldo-y-errores`](../../openspec/changes/archive/2026-12-09-gl-29-respaldo-y-errores/proposal.md),
 > archivado (M866).
 > **Estado (09/12/2026): publicado en `4ecc443`, con el CI remoto en verde
-> según Pablo (tarea 4.1, M861 a M865), y archivado; no está desplegado en
-> producción.** El despliegue se hará en el despliegue final conjunto, por
-> decisión de Pablo (M866).
+> según Pablo (tarea 4.1, M861 a M865), archivado y desplegado en
+> `66247bc`, según Pablo.** El despliegue se hizo en el despliegue final
+> conjunto, por decisión de Pablo (M866); la comprobación de GL-29 en
+> Render no está registrada.
 > Pedido por Pablo («Implementá el plan aprobado para I9 y GL-27», M860),
 > a partir del análisis de I9 (M855) y del plan del asistente, aprobados
 > con sus recomendaciones (P-110 a P-113). La restauración de T9.3 la hizo
@@ -120,11 +121,12 @@
   fallos, según el resultado informado por Pablo (M865).
 
 - **Despliegue:** diferido al despliegue final conjunto, por decisión de
-  Pablo (M866). No está desplegado en producción.
+  Pablo (M866). Según Pablo, el deploy final de Render llegó a `66247bc` desde `feature/entrega-final-pp`, que lo incluye (fecha del deploy no verificada).
 - **Archivo (M866):** cambio archivado en
   [`openspec/changes/archive/2026-12-09-gl-29-respaldo-y-errores`](../../openspec/changes/archive/2026-12-09-gl-29-respaldo-y-errores/),
   con la spec nueva `error-logging`.
 
 ## Pendiente
 
-- Desplegar GL-29 en el despliegue final conjunto y comprobarlo.
+- Comprobar GL-29 en Render: ya está desplegado en `66247bc`, pero la
+  comprobación no está registrada.
